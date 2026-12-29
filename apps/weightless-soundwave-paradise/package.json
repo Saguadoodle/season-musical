@@ -1,0 +1,26 @@
+{
+  "name": "weightless-soundwave-paradise",
+  "version": "1.1.0",
+  "private": false,
+  "description": "声浪失重乐园 · 校四季音乐剧团期末展演流行专场电子场刊 (Weightless Soundwave Paradise)",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@edgeone/pages-blob": "^0.0.21",
+    "lucide-react": "^0.511.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.1.2",
+    "@types/react-dom": "^19.1.2",
+    "@vitejs/plugin-react": "^4.4.1",
+    "typescript": "~5.8.3",
+    "vite": "^6.3.5"
+  }
+}

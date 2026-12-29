@@ -1,0 +1,84 @@
+:root {
+  --klein: #0015d6;
+  --klein-deep: #000ea0;
+  --klein-bright: #4568ff;
+  --klein-mist: #d9dfee;
+  --klein-glow: rgba(0, 21, 214, 0.44);
+  --klein-tint: rgba(69, 104, 255, 0.14);
+
+  /* 100% zero-network system & iOS/Android native editorial font stacks (no Google Fonts, instant load without VPN) */
+  --font-display: 'Songti SC', 'STSong', 'Noto Serif SC', 'SimSun', Georgia, serif;
+  --font-calligraphy: 'Kaiti SC', 'STKaiti', 'KaiTi', 'BiauKai', 'Songti SC', serif;
+  --font-editorial-serif: 'Baskerville', 'Didot', 'Bodoni 72', 'Songti SC', Georgia, serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --radius-xs: 2px;
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-pill: 999px;
+
+  --scroll-y: 0px;
+  --scroll-progress: 0;
+}
+
+/* 剧场暗场护眼模式（默认：由页面自行绘制深色，不依赖系统深浅色反色） */
+:root[data-theme='theater'] {
+  color-scheme: only light;
+  --bg-canvas: #050712;
+  --bg-elevated: #0b0e1e;
+  --bg-card: #101428;
+  --bg-card-hover: #151b35;
+  --bg-glass: rgba(7, 10, 24, 0.84);
+  --bg-playlist: #0015d6;
+  --bg-playlist-spine: #06070d;
+  --bg-playlist-row-hover: rgba(255, 255, 255, 0.1);
+
+  --text-primary: #eef1fa;
+  --text-secondary: #a7b0ca;
+  --text-muted: #707996;
+  --text-on-klein: #f7f9ff;
+  --text-on-klein-muted: rgba(247, 249, 255, 0.74);
+
+  --border-subtle: rgba(255, 255, 255, 0.1);
+  --border-strong: rgba(255, 255, 255, 0.22);
+  --border-klein: rgba(69, 104, 255, 0.52);
+
+  --photo-filter: grayscale(100%) contrast(1.08) brightness(0.84);
+  --backdrop-wave: rgba(145, 168, 255, 0.24);
+  --backdrop-grid: rgba(255, 255, 255, 0.032);
+  --ghost-num: rgba(255, 255, 255, 0.048);
+  --shadow-elevated: 0 26px 68px rgba(0, 0, 0, 0.68);
+}
+
+/* 海报画报模式（致敬最终版海报：雾白银灰 × 钴蓝 × 暗脊装帧，强制不受系统深色模式反色影响） */
+:root[data-theme='editorial'] {
+  color-scheme: only light;
+  --bg-canvas: #edf0f8;
+  --bg-elevated: #ffffff;
+  --bg-card: #ffffff;
+  --bg-card-hover: #f2f5ff;
+  --bg-glass: rgba(237, 240, 248, 0.88);
+  --bg-playlist: #0015d6;
+  --bg-playlist-spine: #07080e;
+  --bg-playlist-row-hover: rgba(255, 255, 255, 0.14);
+
+  --text-primary: #0f1322;
+  --text-secondary: #3f4760;
+  --text-muted: #68718d;
+  --text-on-klein: #ffffff;
+  --text-on-klein-muted: rgba(255, 255, 255, 0.78);
+
+  --border-subtle: rgba(0, 21, 214, 0.12);
+  --border-strong: rgba(0, 21, 214, 0.26);
+  --border-klein: rgba(0, 21, 214, 0.45);
+
+  --photo-filter: grayscale(100%) contrast(1.12) brightness(0.98);
+  --backdrop-wave: rgba(0, 21, 214, 0.18);
+  --backdrop-grid: rgba(0, 21, 214, 0.045);
+  --ghost-num: rgba(0, 21, 214, 0.068);
+  --shadow-elevated: 0 22px 54px rgba(0, 16, 110, 0.16);
+}

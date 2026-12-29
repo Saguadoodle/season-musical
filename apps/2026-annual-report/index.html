@@ -1,0 +1,693 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <title>上海电力大学四季音乐剧团 2026 年度音乐报告</title>
+  <link rel="icon" type="image/png" href="./favicon.png" />
+  <style>
+    :root {
+      --bg: #090b16;
+      --bg2: #12152a;
+      --wine: #7d2638;
+      --gold: #d8b56d;
+      --gold2: #f4dfaa;
+      --text: #f6f1e8;
+      --muted: rgba(246, 241, 232, .68);
+      --line: rgba(244, 223, 170, .22);
+      --card: rgba(255,255,255,.075);
+      --shadow: 0 24px 80px rgba(0,0,0,.42);
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body { margin: 0; height: 100%; overflow: hidden; background: #05060d; color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; }
+    body { display: grid; place-items: center; }
+    .phone {
+      position: relative; width: min(100vw, 430px); height: 100dvh; max-height: 932px; overflow: hidden;
+      background: radial-gradient(circle at 50% 8%, rgba(125,38,56,.55), transparent 34%), radial-gradient(circle at 80% 80%, rgba(216,181,109,.16), transparent 36%), linear-gradient(160deg, #101326, #070811 58%, #120b12);
+      box-shadow: 0 0 90px rgba(0,0,0,.65);
+    }
+    .phone::before {
+      content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 2; opacity: .16;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.45'/%3E%3C/svg%3E");
+      mix-blend-mode: soft-light;
+    }
+    .progress { position: absolute; top: 0; left: 0; height: 2px; width: 0; background: linear-gradient(90deg, var(--wine), var(--gold2)); z-index: 20; transition: width .5s ease; }
+    .topbar { position: absolute; top: 18px; left: 22px; right: 22px; z-index: 10; display: flex; justify-content: space-between; align-items: center; font-size: 11px; letter-spacing: .18em; color: var(--muted); }
+    .sound { border: 1px solid var(--line); background: rgba(0,0,0,.18); color: var(--gold2); border-radius: 999px; padding: 7px 11px; font-size: 11px; cursor: pointer; }
+    .stage { position: absolute; inset: 0; overflow-y: auto; scroll-snap-type: y mandatory; scroll-behavior: smooth; z-index: 1; }
+    .page { min-height: 100%; scroll-snap-align: start; padding: 76px 28px 92px; display: flex; flex-direction: column; justify-content: center; position: relative; }
+    .page.tall { justify-content: flex-start; padding-bottom: 48px; }
+    .page.tall .hint { position: static; transform: none; margin-top: 18px; text-align: center; animation: none; }
+    .eyebrow { color: var(--gold); font-size: 12px; letter-spacing: .24em; margin: 0 0 16px; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { font-family: "Songti SC", "STSong", serif; font-size: clamp(34px, 9vw, 48px); line-height: 1.22; font-weight: 600; letter-spacing: .04em; margin-bottom: 18px; }
+    h2 { font-family: "Songti SC", "STSong", serif; font-size: 31px; line-height: 1.35; font-weight: 600; margin-bottom: 18px; }
+    .lead { color: var(--muted); font-size: 15px; line-height: 2; }
+    .quote { font-family: "Songti SC", "STSong", serif; font-size: 21px; line-height: 1.9; color: #fff7e8; }
+    .gold { color: var(--gold2); }
+    .btn { appearance: none; border: 1px solid rgba(244,223,170,.55); background: linear-gradient(135deg, rgba(125,38,56,.9), rgba(82,27,42,.9)); color: #fff8e9; border-radius: 999px; padding: 14px 24px; font-size: 15px; letter-spacing: .08em; cursor: pointer; box-shadow: 0 12px 34px rgba(0,0,0,.28); transition: transform .2s, opacity .2s; }
+    .btn:active { transform: scale(.97); }
+    .btn.ghost { background: rgba(255,255,255,.06); color: var(--gold2); }
+    .btn-row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
+    .hint { position: absolute; bottom: 26px; left: 50%; transform: translateX(-50%); color: rgba(246,241,232,.45); font-size: 11px; letter-spacing: .18em; white-space: nowrap; animation: float 1.8s ease-in-out infinite; }
+    @keyframes float { 0%,100% { transform: translate(-50%, 0); } 50% { transform: translate(-50%, 6px); } }
+    .record { width: 210px; height: 210px; margin: 8px auto 30px; border-radius: 50%; position: relative; background: repeating-radial-gradient(circle, #0b0c13 0 2px, #171927 3px 5px); box-shadow: 0 24px 70px rgba(0,0,0,.55), inset 0 0 0 1px rgba(255,255,255,.08); animation: spin 14s linear infinite; }
+    .record::before { content: ""; position: absolute; inset: 72px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #b94d62, #6e2033 58%, #32101b); box-shadow: inset 0 0 0 1px rgba(255,255,255,.18); }
+    .record::after { content: ""; position: absolute; inset: 98px; border-radius: 50%; background: #080910; box-shadow: 0 0 0 4px rgba(244,223,170,.18); }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .spot { position: absolute; width: 340px; height: 340px; top: -150px; left: 50%; transform: translateX(-50%); background: radial-gradient(circle, rgba(244,223,170,.2), transparent 66%); pointer-events: none; }
+    .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 26px; }
+    .stat { border: 1px solid var(--line); background: var(--card); border-radius: 20px; padding: 18px 16px; backdrop-filter: blur(10px); }
+    .num { font-family: Georgia, serif; font-size: 34px; color: var(--gold2); line-height: 1; margin-bottom: 9px; }
+    .stat b { display: block; font-size: 14px; margin-bottom: 6px; }
+    .stat span { color: var(--muted); font-size: 12px; line-height: 1.6; }
+    .month-tabs { display: flex; gap: 8px; margin: 20px 0 16px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
+    .month-tabs::-webkit-scrollbar { display: none; }
+    .month-tab { flex: 0 0 auto; border: 1px solid var(--line); background: rgba(255,255,255,.05); color: var(--muted); border-radius: 999px; padding: 9px 15px; font-size: 13px; cursor: pointer; }
+    .month-tab.active { color: #1b1014; background: linear-gradient(135deg, var(--gold2), var(--gold)); border-color: transparent; font-weight: 700; }
+    .events { display: grid; gap: 16px; }
+    .event-card { border: 1px solid var(--line); background: rgba(255,255,255,.065); border-radius: 22px; overflow: hidden; box-shadow: 0 16px 44px rgba(0,0,0,.22); }
+    .event-head { padding: 17px 17px 13px; display: grid; grid-template-columns: 64px 1fr; gap: 13px; align-items: start; }
+    .date { color: var(--gold); font-family: Georgia, serif; font-size: 13px; line-height: 1.55; }
+    .event-title { font-family: "Songti SC", "STSong", serif; font-size: 18px; line-height: 1.45; margin: 0 0 7px; }
+    .event-summary { color: var(--muted); font-size: 13px; line-height: 1.8; margin: 0; }
+    .photo-main { position: relative; margin: 0 17px; aspect-ratio: 16/10; border-radius: 16px; overflow: hidden; border: 1px dashed rgba(244,223,170,.38); background: linear-gradient(135deg, rgba(125,38,56,.22), rgba(255,255,255,.045)); display: grid; place-items: center; text-align: center; padding: 18px; }
+    .photo-main img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .photo-placeholder { color: rgba(246,241,232,.52); font-size: 12px; line-height: 1.8; }
+    .photo-placeholder b { display: block; color: var(--gold2); font-size: 14px; margin-bottom: 5px; font-weight: 600; }
+    .photo-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 10px 17px 0; }
+    .photo-thumb { aspect-ratio: 1/1; border-radius: 12px; overflow: hidden; border: 1px dashed rgba(244,223,170,.28); background: rgba(255,255,255,.04); display: grid; place-items: center; color: rgba(246,241,232,.38); font-size: 10px; text-align: center; padding: 5px; }
+    .photo-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .event-body { padding: 14px 17px 17px; }
+    .event-meta { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; }
+    .tag { border: 1px solid rgba(244,223,170,.2); color: rgba(244,223,170,.82); background: rgba(216,181,109,.07); border-radius: 999px; padding: 5px 9px; font-size: 11px; }
+    .event-note { border-left: 2px solid var(--gold); padding: 10px 13px; background: rgba(216,181,109,.08); color: rgba(246,241,232,.82); font-size: 13px; line-height: 1.85; border-radius: 0 12px 12px 0; }
+    .event-toggle { width: 100%; border: 0; border-top: 1px solid rgba(244,223,170,.14); background: rgba(255,255,255,.035); color: var(--gold2); padding: 12px; font-size: 12px; letter-spacing: .08em; cursor: pointer; }
+    .event-more { display: none; }
+    .event-card.open .event-more { display: block; }
+    .event-card.open .event-toggle { background: rgba(216,181,109,.1); }
+    .album-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 22px; }
+    .album { aspect-ratio: 1/1.15; border-radius: 18px; overflow: hidden; position: relative; border: 1px solid var(--line); background: linear-gradient(145deg, rgba(125,38,56,.75), rgba(20,24,48,.95)); padding: 16px; display: flex; flex-direction: column; justify-content: flex-end; box-shadow: var(--shadow); }
+    .album:nth-child(2) { background: linear-gradient(145deg, rgba(184,139,69,.65), rgba(20,24,48,.95)); }
+    .album:nth-child(3) { background: linear-gradient(145deg, rgba(54,83,126,.75), rgba(12,14,29,.95)); }
+    .album:nth-child(4) { background: linear-gradient(145deg, rgba(91,47,88,.72), rgba(12,14,29,.95)); }
+    .album::before { content: ""; position: absolute; width: 92px; height: 92px; border-radius: 50%; right: -24px; top: -24px; border: 1px solid rgba(255,255,255,.22); box-shadow: 0 0 0 12px rgba(255,255,255,.04); }
+    .album b { font-size: 14px; line-height: 1.5; }
+    .album span { color: var(--muted); font-size: 11px; margin-top: 6px; line-height: 1.5; }
+    .player { margin-top: 24px; border: 1px solid var(--line); border-radius: 24px; padding: 22px 18px; background: rgba(255,255,255,.07); box-shadow: var(--shadow); }
+    .comments { margin-top: 18px; display: grid; gap: 10px; }
+    .comment { border-radius: 16px; padding: 13px 14px; background: rgba(255,255,255,.055); border: 1px solid rgba(255,255,255,.08); }
+    .comment b { color: var(--gold2); font-size: 12px; display: block; margin-bottom: 6px; }
+    .comment p { margin: 0; color: rgba(246,241,232,.78); font-size: 13px; line-height: 1.75; }
+    .quiz-card { border: 1px solid var(--line); border-radius: 24px; padding: 22px 18px; background: linear-gradient(160deg, rgba(125,38,56,.28), rgba(255,255,255,.055)); margin-top: 20px; min-height: 260px; display: flex; flex-direction: column; }
+    .q-index { color: var(--gold); font-size: 12px; letter-spacing: .18em; margin-bottom: 12px; }
+    .q-title { font-family: "Songti SC", serif; font-size: 22px; line-height: 1.55; margin-bottom: 18px; }
+    .options { display: grid; gap: 10px; }
+    .option { text-align: left; border: 1px solid var(--line); background: rgba(255,255,255,.06); color: var(--text); border-radius: 15px; padding: 14px 15px; font-size: 14px; line-height: 1.5; cursor: pointer; transition: .2s; }
+    .option:hover, .option.selected { border-color: var(--gold); background: rgba(216,181,109,.14); }
+    .result { text-align: center; }
+    .result-badge { width: 118px; height: 118px; margin: 0 auto 18px; border-radius: 50%; display: grid; place-items: center; border: 1px solid rgba(244,223,170,.55); background: radial-gradient(circle, rgba(216,181,109,.28), rgba(125,38,56,.18)); font-family: "Songti SC", serif; font-size: 22px; color: var(--gold2); box-shadow: 0 0 45px rgba(216,181,109,.18); }
+    .poster { margin-top: 22px; border-radius: 24px; padding: 28px 22px; background: linear-gradient(155deg, #1b1730, #5a2031 58%, #120d18); border: 1px solid rgba(244,223,170,.35); box-shadow: var(--shadow); position: relative; overflow: hidden; }
+    .poster::after { content: "♪"; position: absolute; right: -18px; bottom: -38px; font-size: 150px; color: rgba(244,223,170,.08); }
+    .poster .small { color: var(--gold); letter-spacing: .22em; font-size: 11px; }
+    .poster h3 { font-family: "Songti SC", serif; font-size: 30px; line-height: 1.35; margin: 14px 0; }
+    .poster p { color: rgba(246,241,232,.75); font-size: 13px; line-height: 1.9; }
+    .qr { width: 104px; height: 104px; margin: 18px auto 8px; border-radius: 14px; background: white; padding: 10px; display: grid; place-items: center; }
+    .qr svg { width: 100%; height: 100%; }
+    .end-mark { font-family: Georgia, serif; font-size: 54px; color: rgba(244,223,170,.35); margin-bottom: 18px; }
+    .letter { position: relative; margin-top: 20px; padding: 24px 20px 22px; border-radius: 24px; background: linear-gradient(160deg, rgba(255,248,232,.96), rgba(239,226,199,.94)); color: #3d241d; box-shadow: 0 22px 60px rgba(0,0,0,.34); overflow: hidden; }
+    .letter::before { content: ""; position: absolute; inset: 9px; border: 1px solid rgba(125,38,56,.24); border-radius: 18px; pointer-events: none; }
+    .letter .letter-kicker { color: #7d2638; font-size: 11px; letter-spacing: .22em; margin-bottom: 12px; }
+    .letter h3 { font-family: "Songti SC", "STSong", serif; font-size: 22px; line-height: 1.5; margin-bottom: 16px; color: #4a2028; }
+    .letter p { font-size: 13px; line-height: 2; margin-bottom: 13px; text-align: justify; }
+    .letter .sign { margin-top: 18px; text-align: right; font-family: "Songti SC", "STSong", serif; font-size: 13px; line-height: 1.9; color: #5b3028; }
+    .letter .sign span { display: block; color: rgba(61,36,29,.62); font-size: 11px; }
+    .wish-page { justify-content: flex-start; }
+    .wish-stage { position: relative; height: 220px; margin: 18px 0 16px; border-radius: 24px; overflow: hidden; border: 1px solid rgba(244,223,170,.24); background: radial-gradient(circle at 50% 12%, rgba(125,38,56,.55), transparent 42%), linear-gradient(160deg, rgba(255,255,255,.07), rgba(255,255,255,.025)); }
+    .wish-stage::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 58px; background: linear-gradient(transparent, rgba(7,8,17,.82)); pointer-events: none; }
+    .danmaku { position: absolute; left: 0; white-space: nowrap; padding: 8px 13px; border-radius: 999px; border: 1px solid rgba(244,223,170,.22); background: rgba(9,11,22,.72); color: rgba(255,248,232,.92); font-size: 12px; line-height: 1.4; backdrop-filter: blur(8px); animation: flyDanmaku linear forwards; will-change: transform; }
+    .danmaku .who { color: var(--gold2); margin-right: 6px; font-weight: 600; }
+    @keyframes flyDanmaku { from { transform: translateX(100%); } to { transform: translateX(-115%); } }
+    .wish-form { border: 1px solid var(--line); border-radius: 22px; padding: 16px; background: rgba(255,255,255,.065); }
+    .wish-form label { display: block; color: var(--gold2); font-size: 12px; letter-spacing: .12em; margin-bottom: 10px; }
+    .wish-input { width: 100%; min-height: 76px; resize: none; border: 1px solid rgba(244,223,170,.22); border-radius: 15px; background: rgba(0,0,0,.2); color: var(--text); padding: 13px; font: inherit; font-size: 14px; line-height: 1.7; outline: none; }
+    .wish-input:focus { border-color: var(--gold); }
+    .wish-input::placeholder { color: rgba(246,241,232,.38); }
+    .wish-actions { display: flex; gap: 10px; margin-top: 12px; }
+    .wish-actions .btn { flex: 1; padding: 12px 14px; font-size: 13px; }
+    .wish-tip { margin: 12px 2px 0; color: var(--muted); font-size: 11px; line-height: 1.7; }
+    .fade-up { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
+    .page.active .fade-up { opacity: 1; transform: translateY(0); }
+    .page.active .fade-up:nth-child(2) { transition-delay: .08s; }
+    .page.active .fade-up:nth-child(3) { transition-delay: .16s; }
+    .page.active .fade-up:nth-child(4) { transition-delay: .24s; }
+    @media (max-height: 720px) {
+      .page { padding-top: 64px; padding-bottom: 70px; }
+      .record { width: 150px; height: 150px; margin-bottom: 18px; }
+      .record::before { inset: 52px; }
+      .record::after { inset: 70px; }
+      h1 { font-size: 34px; }
+      h2 { font-size: 27px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="phone" id="phone">
+    <div class="progress" id="progress"></div>
+    <div class="topbar">
+      <span>上海电力大学四季音乐剧团 · 2026</span>
+      <button class="sound" id="soundBtn" type="button">♪ 音乐关</button>
+    </div>
+
+    <section class="stage" id="stage">
+      <article class="page active" data-title="开场">
+        <div class="spot"></div>
+        <div class="record fade-up"></div>
+        <p class="eyebrow fade-up">ANNUAL MUSIC REPORT</p>
+        <h1 class="fade-up">这一年，<br>我们把热爱唱成了舞台。</h1>
+        <p class="lead fade-up">上海电力大学四季音乐剧团 2026 下半年年度音乐报告。<br>从九月的第一声问候，到十二月的最后一次谢幕。</p>
+        <div class="btn-row fade-up">
+          <button class="btn" data-next>开启这一年的旋律</button>
+        </div>
+        <div class="hint">向上滑动，进入回忆</div>
+      </article>
+
+      <article class="page" data-title="年度数据">
+        <p class="eyebrow fade-up">YOUR STAGE FOOTPRINT</p>
+        <h2 class="fade-up">19 次舞台足迹，<br>每一次都有回响。</h2>
+        <p class="lead fade-up">从迎新晚会到年终表彰，从校园舞台到跨校交流，我们把歌声留在了不同的现场。</p>
+        <div class="stats fade-up">
+          <div class="stat"><div class="num" data-count="19">0</div><b>场舞台足迹</b><span>覆盖晚会、仪式、赛事、表彰等场景</span></div>
+          <div class="stat"><div class="num" data-count="6">0</div><b>类演出场景</b><span>晚会、快闪、党课、校庆、赛事、表彰</span></div>
+          <div class="stat"><div class="num" data-count="4">0</div><b>个月份陪伴</b><span>九月启航，十二月圆满收官</span></div>
+          <div class="stat"><div class="num">∞</div><b>次排练与坚持</b><span>聚光灯之外，是反复磨合的日常</span></div>
+        </div>
+        <div class="hint">继续向上，查看月度记忆</div>
+      </article>
+
+      <article class="page tall" data-title="月度时间轴">
+        <p class="eyebrow fade-up">MONTHLY MEMORIES</p>
+        <h2 class="fade-up">每个月，都有一段旋律。</h2>
+        <div class="month-tabs fade-up" id="monthTabs">
+          <button class="month-tab active" data-month="9">9 月</button>
+          <button class="month-tab" data-month="10">10 月</button>
+          <button class="month-tab" data-month="11">11 月</button>
+          <button class="month-tab" data-month="12">12 月</button>
+        </div>
+        <div class="events fade-up" id="eventList"></div>
+        <div class="hint">点击活动，查看照片与详细回顾</div>
+      </article>
+
+      <article class="page" data-title="年度高光">
+        <p class="eyebrow fade-up">HIGHLIGHT MOMENTS</p>
+        <h2 class="fade-up">有些瞬间，<br>会被反复想起。</h2>
+        <p class="lead fade-up">可能是校庆舞台上的一次合唱，可能是比赛前的最后一次合练，也可能是谢幕时响起的掌声。</p>
+        <div class="album-grid fade-up">
+          <div class="album"><b>75 周年校庆</b><span>与学校荣光同频的舞台</span></div>
+          <div class="album"><b>临港文艺党课</b><span>用旋律讲述初心与信仰</span></div>
+          <div class="album"><b>大艺展舞台</b><span>在更专业的平台上成长</span></div>
+          <div class="album"><b>五校戏剧大赛</b><span>跨校交流，以艺会友</span></div>
+        </div>
+        <div class="hint">继续向上，读一封写给你的信</div>
+      </article>
+
+      <article class="page tall" data-title="老师的信">
+        <p class="eyebrow fade-up">A LETTER FROM OUR TEACHER</p>
+        <h2 class="fade-up">写给每一位<br>认真发光的你。</h2>
+        <div class="letter fade-up">
+          <div class="letter-kicker">致上海电力大学四季音乐剧团的各位“舞台搭子”</div>
+          <h3>这一年，我们一起把热爱唱成了舞台。</h3>
+          <p>亲爱的同学们：</p>
+          <p>这一年，我们一起经历了很多“第一次”：第一次紧张到忘词，第一次在后台疯狂找话筒，第一次灯光亮起时，大家突然安静，然后一起把歌唱完。</p>
+          <p>你们一边赶课、赶作业、赶排练，一边还能把一场又一场活动认真完成，真的很厉害。</p>
+          <p>剧团最珍贵的，不只是台上的高光，还有幕后的那些瞬间：有人反复调伴奏，有人整理服装，有人默默数时间，也有人明明很累，却还是笑着说“再来一遍”。</p>
+          <p>谢谢你们把热爱交给这里，也谢谢你们让“我们”变成了更有力量的词。毕竟，能把热爱坚持到现在的人，本身就已经很会发光了。</p>
+          <p>舞台会落幕，但你们的勇敢、默契和坚持不会消失。希望以后继续大胆唱、尽情演，允许自己偶尔紧张，也允许自己慢慢成长。</p>
+          <p>下一个四季，我们继续一起打怪升级，把好听的歌、好看的舞台和难忘的回忆，统统留在四季。</p>
+          <div class="sign">
+            四季 NPC 黛姐
+            <span>2026 年 12 月</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="page" data-title="音乐人格">
+        <p class="eyebrow fade-up">YOUR STAGE IDENTITY</p>
+        <h2 class="fade-up">如果把下半年写成一首歌，<br>你是哪一种角色？</h2>
+        <div class="quiz-card fade-up" id="quizCard"></div>
+      </article>
+
+      <article class="page" data-title="年度海报">
+        <p class="eyebrow fade-up">YOUR ANNUAL POSTER</p>
+        <h2 class="fade-up">这是属于你的<br>年度音乐记忆。</h2>
+        <div class="poster fade-up" id="poster">
+          <div class="small">上海电力大学四季音乐剧团 · 2026</div>
+          <h3 id="posterTitle">年度合唱者</h3>
+          <p id="posterText">你让声音汇聚成河，也让每一次合唱都有了温度。</p>
+          <p>19 场舞台足迹 · 从九月到十二月<br>热爱不停，旋律不止。</p>
+          <div class="qr" aria-label="二维码占位">
+            <svg viewBox="0 0 100 100" shape-rendering="crispEdges">
+              <rect width="100" height="100" fill="#fff"/>
+              <g fill="#111">
+                <rect x="6" y="6" width="24" height="24"/><rect x="12" y="12" width="12" height="12" fill="#fff"/>
+                <rect x="70" y="6" width="24" height="24"/><rect x="76" y="12" width="12" height="12" fill="#fff"/>
+                <rect x="6" y="70" width="24" height="24"/><rect x="12" y="76" width="12" height="12" fill="#fff"/>
+                <rect x="38" y="8" width="6" height="6"/><rect x="50" y="8" width="6" height="6"/><rect x="38" y="20" width="12" height="6"/>
+                <rect x="58" y="20" width="6" height="12"/><rect x="36" y="38" width="8" height="8"/><rect x="50" y="38" width="6" height="14"/>
+                <rect x="64" y="40" width="12" height="6"/><rect x="82" y="38" width="6" height="12"/><rect x="38" y="56" width="6" height="6"/>
+                <rect x="50" y="58" width="14" height="6"/><rect x="72" y="56" width="6" height="14"/><rect x="84" y="62" width="8" height="8"/>
+                <rect x="38" y="74" width="8" height="8"/><rect x="52" y="76" width="6" height="18"/><rect x="64" y="82" width="12" height="6"/><rect x="82" y="82" width="8" height="12"/>
+              </g>
+            </svg>
+          </div>
+          <p style="text-align:center;font-size:11px;">替换为剧团公众号 / 招新二维码</p>
+        </div>
+        <div class="btn-row fade-up">
+          <button class="btn" id="savePoster">保存年度海报</button>
+          <button class="btn ghost" data-next>继续写下愿望</button>
+        </div>
+      </article>
+
+      <article class="page tall wish-page" data-title="写给2027">
+        <p class="eyebrow fade-up">TO 2027 · LEAVE A WISH</p>
+        <h2 class="fade-up">送给 2027 年的自己。</h2>
+        <p class="lead fade-up">把此刻的期待写成一条弹幕，让它穿过时间，在下一个四季再次响起。</p>
+        <div class="wish-stage fade-up" id="wishStage" aria-label="祝福弹幕展示区"></div>
+        <div class="wish-form fade-up">
+          <label for="wishName">你的昵称</label>
+          <input class="wish-input" id="wishName" type="text" maxlength="12" placeholder="例如：四季 NPC 黛姐" style="min-height:44px;margin-bottom:12px;" />
+          <label for="wishText">想对 2027 年的自己说</label>
+          <textarea class="wish-input" id="wishText" maxlength="80" placeholder="例如：希望明年的我，依然敢站上舞台，也依然愿意为热爱多试一次。"></textarea>
+          <div class="wish-actions">
+            <button class="btn" id="sendWish">发射弹幕</button>
+            <button class="btn ghost" id="clearWish">清空输入</button>
+          </div>
+          <p class="wish-tip">Demo 中留言仅保存在当前浏览器；正式上线后可接入留言接口、审核和云端展示。</p>
+        </div>
+      </article>
+
+      <article class="page" data-title="收尾">
+        <div class="end-mark fade-up">♪</div>
+        <p class="eyebrow fade-up">TO NEXT SEASON</p>
+        <h2 class="fade-up">这一年的旋律暂时落幕，<br>但热爱不会停。</h2>
+        <p class="lead fade-up">下一个四季，我们继续以声为伴，艺路同行。</p>
+        <div class="btn-row fade-up">
+          <button class="btn" id="restart">重新回顾</button>
+          <button class="btn ghost" id="shareBtn">分享年报</button>
+        </div>
+        <div class="hint">上海电力大学四季音乐剧团 · 2026 年度音乐报告</div>
+      </article>
+    </section>
+  </main>
+
+  <audio id="bgm" preload="none" loop>
+    <source src="seasons-of-love.mp3" type="audio/mpeg">
+    <source src="seasons-of-love.m4a" type="audio/mp4">
+    您的浏览器不支持音频播放。
+  </audio>
+
+  <script>
+    const stage = document.getElementById('stage');
+    const pages = [...document.querySelectorAll('.page')];
+    const progress = document.getElementById('progress');
+
+    const events = {
+      9: [
+        {
+          date: '9.14', title: '文科迎新晚会', summary: '为新声开场，唱响新学期。',
+          tags: ['迎新晚会', '舞台演出', '新生见面'],
+          detail: '这里补充演出曲目、参演人数、现场氛围和幕后故事。建议照片：全体合影、舞台全景、演员特写、观众互动。',
+          photos: []
+        },
+        {
+          date: '9.21', title: '学校快闪视频录制', summary: '用旋律定格校园里的美好瞬间。',
+          tags: ['校园快闪', '视频录制', '青春氛围'],
+          detail: '这里补充拍摄地点、曲目安排、拍摄花絮和团队配合。建议照片：快闪现场、拍摄花絮、成员合影、视频截图。',
+          photos: []
+        },
+        {
+          date: '9.23', title: '第八届邻里节启动仪式', summary: '走出校园，把歌声唱给更多人听。',
+          tags: ['邻里节', '校外舞台', '社会服务'],
+          detail: '这里补充活动地点、演出曲目、观众反馈和参演感受。建议照片：仪式现场、演出全景、与观众互动、集体合影。',
+          photos: []
+        }
+      ],
+      10: [
+        {
+          date: '10.16', title: '临港文艺党课竞演', summary: '奏响初心旋律，谱写临港颂歌。',
+          tags: ['文艺党课', '主题演出', '竞演'],
+          detail: '这里补充节目名称、演出形式、排练过程、评委反馈和演出意义。建议照片：舞台全景、合唱特写、候场花絮、证书或现场画面。',
+          photos: []
+        },
+        {
+          date: '10.17', title: '校庆 Live 与 75 周年校庆', summary: '双舞台连唱，见证学校荣光。',
+          tags: ['75 周年校庆', '校庆 Live', '重点演出'],
+          detail: '这里补充校庆当天的演出安排、曲目顺序、舞台点位和难忘瞬间。建议照片：校庆主舞台、Live 现场、灯光全景、演员与校徽同框。',
+          photos: []
+        },
+        {
+          date: '10.18', title: '滴水湖活动', summary: '湖畔的歌声，吹进每一个人的心里。',
+          tags: ['滴水湖', '户外演出', '城市文化'],
+          detail: '这里补充活动主题、演出曲目、户外舞台情况和现场反响。建议照片：湖畔舞台、演员侧影、观众席、活动合影。',
+          photos: []
+        }
+      ],
+      11: [
+        {
+          date: '11.10—11', title: '运动会开幕式', summary: '用音乐为运动健儿加油。',
+          tags: ['运动会', '开幕式', '氛围表演'],
+          detail: '这里补充演出形式、排练周期、现场节奏和师生反响。建议照片：开幕式全景、方阵表演、舞台特写、后台准备。',
+          photos: []
+        },
+        {
+          date: '11.15', title: '大艺展', summary: '登台竞技，展现剧团实力。',
+          tags: ['大学生艺术展演', '比赛', '专业舞台'],
+          detail: '这里补充参赛作品、节目时长、成员分工、备赛过程和最终成绩。建议照片：比赛现场、节目剧照、候场合影、获奖或证书画面。',
+          photos: []
+        },
+        {
+          date: '11.26', title: '曼语声声配音大赛', summary: '用声音塑造更多可能。',
+          tags: ['配音大赛', '声音表演', '跨界尝试'],
+          detail: '这里补充参赛片段、角色分配、配音排练和舞台呈现。建议照片：配音现场、话筒特写、团队合影、比赛海报。',
+          photos: []
+        },
+        {
+          date: '11.27', title: '艺术团联合展演', summary: '与伙伴们同台，共赴艺术之约。',
+          tags: ['联合展演', '艺术团', '协作舞台'],
+          detail: '这里补充联合演出节目、跨团队协作、舞台调度和演出亮点。建议照片：联合舞台、谢幕合影、后台交流、节目剧照。',
+          photos: []
+        }
+      ],
+      12: [
+        {
+          date: '12.1', title: '社团文化节闭幕式', summary: '为社团年度画上圆满句号。',
+          tags: ['社团文化节', '闭幕式', '年度收官'],
+          detail: '这里补充演出曲目、节目编排、现场反响和年度回顾。建议照片：闭幕式全景、演员谢幕、观众席、社团合影。',
+          photos: []
+        },
+        {
+          date: '12.3', title: '临港团工活动、经管表彰大会', summary: '舞台之上，亦有荣光。',
+          tags: ['团工活动', '表彰大会', '演出保障'],
+          detail: '这里补充两场活动的演出内容、时间安排、团队分工和现场反馈。建议照片：活动现场、表彰环节、舞台表演、工作人员合影。',
+          photos: []
+        },
+        {
+          date: '12.11', title: '“水成杯”高校外文歌曲大赛', summary: '以歌会友，在交流中成长。',
+          tags: ['水成杯', '外文歌曲', '跨校交流'],
+          detail: '这里补充参赛曲目、语言风格、参赛成员、获奖情况和交流收获。建议照片：比赛舞台、选手特写、颁奖画面、跨校合影。',
+          photos: []
+        },
+        {
+          date: '12.17', title: '五校戏剧大赛', summary: '跨校竞技，让舞台连接更多热爱。',
+          tags: ['五校戏剧大赛', '戏剧舞台', '跨校交流'],
+          detail: '这里补充剧目名称、角色安排、排练故事、舞台呈现和比赛结果。建议照片：剧目剧照、后台准备、演员特写、集体谢幕。',
+          photos: []
+        },
+        {
+          date: '12.23 / 28', title: '学部表彰大会', summary: '用歌声致敬每一份努力。',
+          tags: ['学部表彰', '年终演出', '致敬成长'],
+          detail: '这里补充演出曲目、表彰主题、参演人员和年终感受。建议照片：表彰现场、合唱画面、颁奖瞬间、演员与师生合影。',
+          photos: []
+        }
+      ]
+    };
+
+    function photoBlock(src, label, className = '') {
+      if (src) {
+        return `<div class="${className}"><img src="${src}" alt="${label}"></div>`;
+      }
+      return `<div class="${className}"><div class="photo-placeholder"><b>${label}</b>照片位置<br>可替换为现场图、剧照或合影</div></div>`;
+    }
+
+    function renderMonth(month) {
+      const list = document.getElementById('eventList');
+      list.innerHTML = events[month].map((item, i) => {
+        const mainPhoto = item.photos[0] || '';
+        const thumbs = [1, 2, 3].map(index => item.photos[index] || '');
+        return `
+          <article class="event-card" data-event="${i}">
+            <div class="event-head">
+              <div class="date">${item.date}</div>
+              <div>
+                <h3 class="event-title">${item.title}</h3>
+                <p class="event-summary">${item.summary}</p>
+              </div>
+            </div>
+            ${photoBlock(mainPhoto, '主图位置')}
+            <div class="photo-grid">
+              ${thumbs.map((src, index) => photoBlock(src, `照片 ${index + 1}`, 'photo-thumb')).join('')}
+            </div>
+            <div class="event-more">
+              <div class="event-body">
+                <div class="event-meta">${item.tags.map(tag => `<span class="tag">${tag}</span>`).join('')}</div>
+                <div class="event-note">${item.detail}</div>
+              </div>
+            </div>
+            <button class="event-toggle" type="button">展开详细回顾</button>
+          </article>
+        `;
+      }).join('');
+
+      list.querySelectorAll('.event-card').forEach(card => {
+        const toggle = card.querySelector('.event-toggle');
+        toggle.addEventListener('click', () => {
+          const open = card.classList.toggle('open');
+          toggle.textContent = open ? '收起详细回顾' : '展开详细回顾';
+        });
+      });
+    }
+    renderMonth(9);
+
+    document.querySelectorAll('.month-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.month-tab').forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        renderMonth(tab.dataset.month);
+      });
+    });
+
+    const quiz = [
+      {
+        q: '你最难忘的舞台是？',
+        options: ['迎新晚会', '校庆 Live', '大艺展或比赛', '表彰大会'],
+        scores: [2, 3, 4, 1]
+      },
+      {
+        q: '你在剧团更像哪一种角色？',
+        options: ['主唱 / 表演者', '幕后统筹', '灯光、话筒或道具组', '正在成长的新成员'],
+        scores: [4, 2, 1, 3]
+      },
+      {
+        q: '你对下一年的期待是？',
+        options: ['站上更大的舞台', '把作品打磨得更好', '认识更多同频的人', '继续享受唱歌本身'],
+        scores: [4, 3, 2, 1]
+      }
+    ];
+    let qIndex = 0;
+    let score = 0;
+    const quizCard = document.getElementById('quizCard');
+
+    function renderQuestion() {
+      const item = quiz[qIndex];
+      quizCard.innerHTML = `
+        <div class="q-index">QUESTION ${qIndex + 1} / ${quiz.length}</div>
+        <div class="q-title">${item.q}</div>
+        <div class="options">
+          ${item.options.map((opt, i) => `<button class="option" data-score="${item.scores[i]}">${opt}</button>`).join('')}
+        </div>
+      `;
+      quizCard.querySelectorAll('.option').forEach(btn => {
+        btn.addEventListener('click', () => {
+          score += Number(btn.dataset.score);
+          qIndex++;
+          if (qIndex < quiz.length) renderQuestion();
+          else renderResult();
+        });
+      });
+    }
+
+    function renderResult() {
+      let title = '年度合唱者';
+      let text = '你让声音汇聚成河，也让每一次合唱都有了温度。';
+      if (score >= 10) {
+        title = '年度主唱';
+        text = '你把每一次开口，都唱成了舞台的光。';
+      } else if (score >= 8) {
+        title = '舞台守夜人';
+        text = '观众看见的是灯光，你守住的是整场演出。';
+      } else if (score >= 6) {
+        title = '成长新星';
+        text = '从第一次紧张，到下一次从容，你一直在发光。';
+      }
+      document.getElementById('posterTitle').textContent = title;
+      document.getElementById('posterText').textContent = text;
+      quizCard.innerHTML = `
+        <div class="result">
+          <div class="result-badge">${title}</div>
+          <div class="q-title">你的年度音乐人格已生成</div>
+          <p class="lead">${text}</p>
+          <button class="btn" id="goPoster">查看年度海报</button>
+        </div>
+      `;
+      document.getElementById('goPoster').addEventListener('click', () => goToPage(7));
+    }
+    renderQuestion();
+
+    const wishStage = document.getElementById('wishStage');
+    const wishName = document.getElementById('wishName');
+    const wishText = document.getElementById('wishText');
+    const wishKey = 'four-seasons-wishes-2027';
+    const seedWishes = [
+      { name: '黛姐', text: '愿明年的你们，依然敢唱、敢演、敢发光。' },
+      { name: '舞台搭子', text: '希望 2027 年的我，还能和大家一起把热爱坚持下去。' },
+      { name: '幕后选手', text: '愿每一次灯光亮起，都有我们认真准备的身影。' },
+      { name: '新成员', text: '明年也要勇敢站上舞台，把紧张变成掌声。' }
+    ];
+
+    function loadWishes() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(wishKey) || '[]');
+        return Array.isArray(saved) && saved.length ? saved : seedWishes;
+      } catch (e) {
+        return seedWishes;
+      }
+    }
+
+    function saveWishes(wishes) {
+      try { localStorage.setItem(wishKey, JSON.stringify(wishes.slice(-30))); } catch (e) {}
+    }
+
+    function escapeHtml(value) {
+      return String(value).replace(/[&<>"']/g, char => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[char]));
+    }
+
+    function launchDanmaku(wish, seed = false) {
+      const item = document.createElement('div');
+      item.className = 'danmaku';
+      const top = 12 + Math.floor(Math.random() * 132);
+      const duration = 10 + Math.random() * 5;
+      item.style.top = `${top}px`;
+      item.style.animationDuration = `${duration}s`;
+      item.innerHTML = `<span class="who">${escapeHtml(wish.name || '匿名同学')}：</span>${escapeHtml(wish.text)}`;
+      wishStage.appendChild(item);
+      setTimeout(() => item.remove(), duration * 1000 + 300);
+    }
+
+    let wishes = loadWishes();
+    wishes.forEach((wish, index) => {
+      setTimeout(() => launchDanmaku(wish, true), index * 900);
+    });
+
+    document.getElementById('sendWish').addEventListener('click', () => {
+      const text = wishText.value.trim();
+      if (!text) {
+        wishText.focus();
+        wishText.placeholder = '先写一句送给 2027 年的自己吧～';
+        return;
+      }
+      const wish = {
+        name: wishName.value.trim() || '匿名同学',
+        text,
+        time: Date.now()
+      };
+      wishes.push(wish);
+      saveWishes(wishes);
+      launchDanmaku(wish);
+      wishText.value = '';
+      wishText.focus();
+    });
+
+    document.getElementById('clearWish').addEventListener('click', () => {
+      wishText.value = '';
+      wishName.focus();
+    });
+
+    function goToPage(index) {
+      const target = pages[Math.max(0, Math.min(index, pages.length - 1))];
+      const top = target.offsetTop - stage.scrollTop;
+      stage.scrollBy({ top, behavior: 'smooth' });
+    }
+
+    document.querySelectorAll('[data-next]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const current = pages.findIndex(p => p.classList.contains('active'));
+        goToPage(current >= 0 ? current + 1 : 0);
+      });
+    });
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        pages.forEach(p => p.classList.remove('active'));
+        entry.target.classList.add('active');
+        const index = pages.indexOf(entry.target);
+        progress.style.width = `${((index + 1) / pages.length) * 100}%`;
+        if (index === 1) animateCounters();
+      });
+    }, { root: stage, threshold: .55 });
+    pages.forEach(p => observer.observe(p));
+
+    let counted = false;
+    function animateCounters() {
+      if (counted) return;
+      counted = true;
+      document.querySelectorAll('[data-count]').forEach(el => {
+        const target = Number(el.dataset.count);
+        const start = performance.now();
+        function tick(now) {
+          const p = Math.min((now - start) / 900, 1);
+          el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
+          if (p < 1) requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+      });
+    }
+
+    document.getElementById('restart').addEventListener('click', () => {
+      qIndex = 0; score = 0; renderQuestion(); goToPage(0);
+    });
+
+    document.getElementById('shareBtn').addEventListener('click', async () => {
+      const data = { title: '上海电力大学四季音乐剧团 2026 年度音乐报告', text: '这一年，我们把热爱唱成了舞台。', url: location.href };
+      if (navigator.share) {
+        try { await navigator.share(data); } catch (e) {}
+      } else {
+        navigator.clipboard?.writeText(location.href);
+        alert('链接已复制，可粘贴分享。');
+      }
+    });
+
+    document.getElementById('savePoster').addEventListener('click', () => {
+      alert('Demo 中可先截图保存海报；正式版可接入 html2canvas 生成图片下载。');
+    });
+
+    const bgm = document.getElementById('bgm');
+    const soundBtn = document.getElementById('soundBtn');
+    bgm.volume = 0.32;
+
+    function updateSoundButton() {
+      soundBtn.textContent = bgm.paused ? '♪ 音乐关' : '♪ 音乐开';
+    }
+
+    async function toggleBgm() {
+      if (bgm.paused) {
+        try {
+          await bgm.play();
+        } catch (error) {
+          soundBtn.textContent = '♪ 点击播放';
+          alert('背景音乐还未加载成功。请把《Seasons of Love》音频文件命名为 seasons-of-love.mp3，放在 index.html 同一文件夹中。');
+        }
+      } else {
+        bgm.pause();
+      }
+    }
+
+    soundBtn.addEventListener('click', toggleBgm);
+    bgm.addEventListener('play', updateSoundButton);
+    bgm.addEventListener('pause', updateSoundButton);
+    bgm.addEventListener('error', updateSoundButton);
+  </script>
+</body>
+</html>
