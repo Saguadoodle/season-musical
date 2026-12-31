@@ -1343,11 +1343,65 @@
 
     .poster-controls {
       margin: 10px 0 14px;
+      display: grid;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .poster-ctrl-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
+    }
+
+    .poster-roll-actions {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .poster-roll-btn {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      border: 1px solid rgba(244, 223, 170, .26);
+      background: rgba(255, 255, 255, .048);
+      color: var(--gold2);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 11.5px;
+      font-family: var(--font-serif);
+      letter-spacing: .04em;
+      cursor: pointer;
+      transition: border-color .22s ease, background-color .22s ease, transform .18s var(--ease-expo);
+    }
+
+    .poster-roll-btn:hover {
+      border-color: var(--gold2);
+      background: rgba(244, 223, 170, .12);
+    }
+
+    .poster-roll-btn:active {
+      transform: scale(.94);
+    }
+
+    .poster-wish-tools {
+      display: inline-flex;
+      align-items: center;
       gap: 10px;
-      flex-shrink: 0;
+    }
+
+    .poster-serial {
+      margin-top: 10px;
+      font-family: var(--font-en-display);
+      font-size: 10px;
+      letter-spacing: .2em;
+      color: var(--p-accent);
+      text-align: center;
     }
 
     .poster-studio-page .btn-row {
@@ -2221,17 +2275,26 @@
         <p class="eyebrow fade-up">YOUR ANNUAL POSTER</p>
         <h2 class="fade-up" style="margin-bottom:8px;">这是属于你的<br>年度音乐记忆。</h2>
 
-        <div class="poster-controls fade-up" aria-label="切换海报配色">
-          <span class="poster-ctrl-label">海报配色</span>
-          <div class="poster-palette-pills" id="posterPaletteSwatches">
-            <button type="button" class="palette-pill active" data-palette="burgundy">
-              <span class="palette-dot palette-dot--burgundy" aria-hidden="true"></span>
-              <span>勃艮第丝绒</span>
-            </button>
-            <button type="button" class="palette-pill" data-palette="parchment">
-              <span class="palette-dot palette-dot--parchment" aria-hidden="true"></span>
-              <span>古卷宣纸</span>
-            </button>
+        <div class="poster-controls fade-up" aria-label="定制海报配色、编号与寄语">
+          <div class="poster-ctrl-row">
+            <span class="poster-ctrl-label">海报配色</span>
+            <div class="poster-palette-pills" id="posterPaletteSwatches">
+              <button type="button" class="palette-pill active" data-palette="burgundy">
+                <span class="palette-dot palette-dot--burgundy" aria-hidden="true"></span>
+                <span>勃艮第丝绒</span>
+              </button>
+              <button type="button" class="palette-pill" data-palette="parchment">
+                <span class="palette-dot palette-dot--parchment" aria-hidden="true"></span>
+                <span>古卷宣纸</span>
+              </button>
+            </div>
+          </div>
+          <div class="poster-ctrl-row">
+            <span class="poster-ctrl-label">典藏定制</span>
+            <div class="poster-roll-actions">
+              <button type="button" class="poster-roll-btn" id="rollSerialBtn">🎲 换个编号</button>
+              <button type="button" class="poster-roll-btn" id="rollQuoteBtn">✦ 换句寄语</button>
+            </div>
           </div>
         </div>
 
@@ -2252,11 +2315,14 @@
 
             <div class="poster-wish-box">
               <div class="poster-wish-label">
-                <span>✦ TO 2027 · MY WISH</span>
-                <button type="button" class="poster-wish-edit" id="editWishLink">去写弹幕</button>
+                <span id="posterWishBadge">✦ TO 2027 · 四季留声盲盒</span>
+                <span class="poster-wish-tools">
+                  <button type="button" class="poster-wish-edit" id="rollWishQuoteBtn">换一句</button>
+                  <button type="button" class="poster-wish-edit" id="editWishLink">写我的弹幕</button>
+                </span>
               </div>
               <p class="poster-wish-quote" id="posterWishText">“愿 2027 年的我们，依旧能让歌声穿过四季，让所有热爱都有回响。”</p>
-              <div class="poster-wish-author" id="posterWishAuthor">—— 四季舞台搭子</div>
+              <div class="poster-wish-author" id="posterWishAuthor">—— 摘自《四季 NPC 的信》</div>
             </div>
           </div>
 
@@ -2266,7 +2332,7 @@
               <div class="poster-recap-stat"><strong>3</strong><span>场期末展演</span></div>
               <div class="poster-recap-stat"><strong>3–12月</strong><span>全年热爱</span></div>
             </div>
-            <p class="poster-recap-line">从五四春日舞台到《失重声波乐园》《第二人生剧场》<br>40 帧定格瞬间 · 心之所向，步履所往</p>
+            <p class="poster-recap-line" id="posterRecapLine">从五四春日舞台到《失重声波乐园》《第二人生剧场》<br>40 帧定格瞬间 · 心之所向，步履所往</p>
           </div>
 
           <div class="poster-qrs">
@@ -2283,6 +2349,7 @@
               <span class="poster-qr-cap">扫码重温年度报告</span>
             </div>
           </div>
+          <div class="poster-serial" id="posterSerial">LIMITED VINYL EDITION · NO. FS26-2026</div>
           <div class="poster-foot-url">2026report.season-musical.com.cn</div>
         </div>
 
@@ -3076,11 +3143,61 @@
 
     const identityKey = 'four-seasons-identity-2026';
     const myWishKey = 'four-seasons-my-wish-2027';
+    const serialKey = 'four-seasons-poster-serial-2026';
+
+    // Curated blind-box wishes shown when the user hasn't posted their own 2027 danmaku yet
+    const SEASON_WISH_BLINDBOX = [
+      { text: '愿 2027 年的我们，依旧能让歌声穿过四季，让所有热爱都有回响。', author: '摘自《四季 NPC 的信》' },
+      { text: '允许自己偶尔紧张，也允许自己慢慢成长，舞台永远为认真发光的人留灯。', author: '2026 四季留声机' },
+      { text: '当幕布再次拉开、伴奏响起，愿你在聚光灯下唱出更自在的第二人生。', author: '《第二人生剧场》纪念' },
+      { text: '在失重的声波里大胆呼吸，愿来年的每一次合唱都有最温暖的回音。', author: '《失重声波乐园》纪念' },
+      { text: '能把热爱坚持到现在的人，本身就已经很会发光。2027，继续闪耀吧。', author: '四季 2026 岁末安可' },
+      { text: '把今年后台的笑声与台上的心跳都装进黑胶，新的一年继续并肩高歌。', author: '四季舞台搭子纪念' },
+      { text: '哪怕排练到深夜也笑着说“再来一遍”的我们，明年一定会遇见更大的舞台。', author: '2026 四季留声机' },
+      { text: '心之所向，步履所往。愿你在 2027 年依然敢上台、敢开口、敢追光。', author: '摘自《四季 NPC 的信》' },
+      { text: '人生本来就值得被歌颂，愿下一个四季，旋律不停，同频的人常在身旁。', author: '四季 2026 岁末安可' },
+      { text: '这一年的每一次谢幕都不是终点，而是下一首主打歌的前奏。', author: '2026 四季留声机' }
+    ];
+
+    // Randomized recap mottos below the 3-column stats so no two posters feel identical
+    const SEASON_RECAP_MOTTOS = [
+      '40 帧定格瞬间 · 心之所向，步履所往',
+      '聚光灯之外，是无数次笑着说“再来一遍”的日常',
+      '三十次登台与谢幕，把这一年唱成了闪闪发光的音乐剧',
+      '能把热爱坚持到现在的人，本身就已经很会发光',
+      '当伴奏响起、幕布拉开，我们在歌声里拥有了第二人生',
+      '四季更迭，旋律不止；愿每一次开口都有同频回音',
+      '40 帧幕后与舞台星光 · 热爱不停，歌声长明',
+      '以声为伴，艺路同行；下一束追光亮起时，我们依然在场'
+    ];
+
+    function randomInt(max) {
+      if (window.crypto && window.crypto.getRandomValues) {
+        const arr = new Uint32Array(1);
+        window.crypto.getRandomValues(arr);
+        return arr[0] % max;
+      }
+      return Math.floor(Math.random() * max);
+    }
+
+    function generatePosterSerial(prevSerial = '') {
+      let next = '';
+      for (let i = 0; i < 8; i++) {
+        const num = String(1 + randomInt(9999)).padStart(4, '0');
+        next = `NO. FS26-${num}`;
+        if (next !== prevSerial) break;
+      }
+      return next;
+    }
+
     let userIdentity = {
       title: '年度合唱者',
       text: '你让声音汇聚成河，也让每一次合唱都有了温度。'
     };
     let userMyWish = null;
+    let posterSerial = '';
+    let blindboxIdx = randomInt(SEASON_WISH_BLINDBOX.length);
+    let recapMottoIdx = randomInt(SEASON_RECAP_MOTTOS.length);
 
     try {
       const savedId = JSON.parse(localStorage.getItem(identityKey) || 'null');
@@ -3090,32 +3207,107 @@
       const savedW = JSON.parse(localStorage.getItem(myWishKey) || 'null');
       if (savedW && savedW.text) userMyWish = savedW;
     } catch {}
+    try {
+      const savedSerial = localStorage.getItem(serialKey) || '';
+      if (/^NO\. FS26-\d{4}$/.test(savedSerial)) posterSerial = savedSerial;
+    } catch {}
+    if (!posterSerial) {
+      posterSerial = generatePosterSerial();
+      try { localStorage.setItem(serialKey, posterSerial); } catch {}
+    }
 
     const posterEl = document.getElementById('poster');
     const posterTitleEl = document.getElementById('posterTitle');
     const posterTextEl = document.getElementById('posterText');
+    const posterWishBadgeEl = document.getElementById('posterWishBadge');
     const posterWishTextEl = document.getElementById('posterWishText');
     const posterWishAuthorEl = document.getElementById('posterWishAuthor');
+    const posterRecapLineEl = document.getElementById('posterRecapLine');
+    const posterSerialEl = document.getElementById('posterSerial');
+    const rollWishQuoteBtn = document.getElementById('rollWishQuoteBtn');
     const editWishLink = document.getElementById('editWishLink');
+    const rollSerialBtn = document.getElementById('rollSerialBtn');
+    const rollQuoteBtn = document.getElementById('rollQuoteBtn');
     let posterPalette = 'burgundy';
+    let serialRollTimer = 0;
+
+    function getActivePosterWish() {
+      if (userMyWish && userMyWish.text) {
+        return {
+          isMine: true,
+          badgeWeb: '✦ TO 2027 · MY WISH',
+          badgeCanvas: '✦  TO 2027  ·  MY WISH DANMAKU',
+          text: userMyWish.text,
+          author: userMyWish.name || '四季舞台搭子'
+        };
+      }
+      const pick = SEASON_WISH_BLINDBOX[blindboxIdx % SEASON_WISH_BLINDBOX.length];
+      return {
+        isMine: false,
+        badgeWeb: '✦ TO 2027 · 四季留声盲盒',
+        badgeCanvas: '✦  TO 2027  ·  SEASON\'S ENCORE',
+        text: pick.text,
+        author: pick.author
+      };
+    }
+
+    function getActiveRecapMotto() {
+      return SEASON_RECAP_MOTTOS[recapMottoIdx % SEASON_RECAP_MOTTOS.length];
+    }
 
     function syncPosterPreview() {
       if (posterTitleEl) posterTitleEl.textContent = userIdentity.title;
       if (posterTextEl) posterTextEl.textContent = userIdentity.text;
-      if (posterWishTextEl && posterWishAuthorEl) {
-        if (userMyWish && userMyWish.text) {
-          posterWishTextEl.textContent = `“${userMyWish.text}”`;
-          posterWishAuthorEl.textContent = `—— ${userMyWish.name || '四季舞台搭子'}`;
-          if (editWishLink) editWishLink.textContent = '修改弹幕';
-        } else {
-          posterWishTextEl.textContent = '“愿 2027 年的我们，依旧能让歌声穿过四季，让所有热爱都有回响。”';
-          posterWishAuthorEl.textContent = '—— 四季舞台搭子';
-          if (editWishLink) editWishLink.textContent = '去写弹幕';
-        }
+      const w = getActivePosterWish();
+      if (posterWishBadgeEl) posterWishBadgeEl.textContent = w.badgeWeb;
+      if (posterWishTextEl) posterWishTextEl.textContent = `“${w.text}”`;
+      if (posterWishAuthorEl) posterWishAuthorEl.textContent = `—— ${w.author}`;
+      if (rollWishQuoteBtn) rollWishQuoteBtn.style.display = w.isMine ? 'none' : 'inline-block';
+      if (editWishLink) editWishLink.textContent = w.isMine ? '修改弹幕' : '写我的弹幕';
+      if (posterRecapLineEl) {
+        posterRecapLineEl.innerHTML = `从五四春日舞台到《失重声波乐园》《第二人生剧场》<br>${escapeHtml(getActiveRecapMotto())}`;
+      }
+      if (posterSerialEl) {
+        posterSerialEl.textContent = `LIMITED VINYL EDITION · ${posterSerial}`;
       }
       if (posterEl) {
         posterEl.dataset.palette = posterPalette;
       }
+    }
+
+    function rollNewSerialAnimated() {
+      clearInterval(serialRollTimer);
+      const finalSerial = generatePosterSerial(posterSerial);
+      let ticks = 0;
+      if (prefersReducedMotion) {
+        posterSerial = finalSerial;
+        try { localStorage.setItem(serialKey, posterSerial); } catch {}
+        syncPosterPreview();
+        return;
+      }
+      serialRollTimer = window.setInterval(() => {
+        ticks++;
+        if (ticks >= 7) {
+          clearInterval(serialRollTimer);
+          serialRollTimer = 0;
+          posterSerial = finalSerial;
+          try { localStorage.setItem(serialKey, posterSerial); } catch {}
+          syncPosterPreview();
+          return;
+        }
+        const temp = `NO. FS26-${String(1 + randomInt(9999)).padStart(4, '0')}`;
+        if (posterSerialEl) posterSerialEl.textContent = `LIMITED VINYL EDITION · ${temp}`;
+      }, 42);
+    }
+
+    function rollNewQuotes(onlyWishBlindbox = false) {
+      if (!userMyWish || !userMyWish.text) {
+        blindboxIdx = (blindboxIdx + 1 + randomInt(SEASON_WISH_BLINDBOX.length - 1)) % SEASON_WISH_BLINDBOX.length;
+      }
+      if (!onlyWishBlindbox) {
+        recapMottoIdx = (recapMottoIdx + 1 + randomInt(SEASON_RECAP_MOTTOS.length - 1)) % SEASON_RECAP_MOTTOS.length;
+      }
+      syncPosterPreview();
     }
 
     document.getElementById('posterPaletteSwatches').addEventListener('click', (e) => {
@@ -3125,6 +3317,10 @@
       document.querySelectorAll('#posterPaletteSwatches .palette-pill').forEach(b => b.classList.toggle('active', b === btn));
       syncPosterPreview();
     });
+
+    if (rollSerialBtn) rollSerialBtn.addEventListener('click', rollNewSerialAnimated);
+    if (rollQuoteBtn) rollQuoteBtn.addEventListener('click', () => rollNewQuotes(false));
+    if (rollWishQuoteBtn) rollWishQuoteBtn.addEventListener('click', () => rollNewQuotes(true));
 
     if (editWishLink) editWishLink.addEventListener('click', () => goToPage(6));
     const wishToPosterBtn = document.getElementById('wishToPosterBtn');
@@ -3445,17 +3641,14 @@
       ctx.stroke();
       ctx.restore();
 
+      const activeWish = getActivePosterWish();
       ctx.textAlign = 'left';
       ctx.fillStyle = pal.accent;
       ctx.font = '600 19px "Cinzel", Georgia, serif';
-      ctx.fillText('✦  TO 2027  ·  MY WISH DANMAKU', wishX + 34, wishY + 52);
+      ctx.fillText(activeWish.badgeCanvas, wishX + 34, wishY + 52);
 
-      const rawWishText = (userMyWish && userMyWish.text)
-        ? `“${userMyWish.text}”`
-        : '“愿 2027 年的我们，依旧能让歌声穿过四季，让所有热爱都有回响。”';
-      const rawWishAuthor = (userMyWish && userMyWish.text)
-        ? `—— ${userMyWish.name || '四季舞台搭子'}`
-        : '—— 四季舞台搭子';
+      const rawWishText = `“${activeWish.text}”`;
+      const rawWishAuthor = `—— ${activeWish.author}`;
 
       ctx.fillStyle = pal.ink;
       ctx.font = '400 33px "Kaiti SC", "STKaiti", "Songti SC", serif';
@@ -3470,7 +3663,7 @@
       ctx.font = '500 24px "Songti SC", "STSong", serif';
       ctx.fillText(rawWishAuthor, wishX + wishW - 34, wishY + wishH - 30);
 
-      // 5. Compact Summary Strip (distilled highlights from previous chapters)
+      // 5. Compact Summary Strip (distilled highlights + randomized motto)
       const sumTop = 856;
       ctx.strokeStyle = pal.innerBorder;
       ctx.lineWidth = 1;
@@ -3508,7 +3701,7 @@
       ctx.fillText('从五四春日舞台到《失重声波乐园》《第二人生剧场》', W / 2, sumTop + 148);
       ctx.fillStyle = pal.accentSoft;
       ctx.font = '400 21px "Songti SC", "STSong", serif';
-      ctx.fillText('40 帧定格瞬间 · 心之所向，步履所往', W / 2, sumTop + 186);
+      ctx.fillText(getActiveRecapMotto(), W / 2, sumTop + 186);
 
       ctx.strokeStyle = pal.innerBorder;
       ctx.beginPath();
@@ -3517,9 +3710,9 @@
       ctx.stroke();
 
       // 6. Dual QR Codes Side-by-Side (Official Account + 2026 Report Site)
-      const qrSize = 216;
-      const qrY = 1122;
-      const gap = 112;
+      const qrSize = 212;
+      const qrY = 1110;
+      const gap = 114;
       const leftQrX = W / 2 - gap / 2 - qrSize;
       const rightQrX = W / 2 + gap / 2;
 
@@ -3548,16 +3741,21 @@
         ctx.textAlign = 'center';
         ctx.fillStyle = pal.accentSoft;
         ctx.font = '500 22px "Songti SC", "STSong", serif';
-        ctx.fillText(caption, x + qrSize / 2, y + qrSize + 40);
+        ctx.fillText(caption, x + qrSize / 2, y + qrSize + 38);
       }
 
       drawQrBox(qrOfficial, leftQrX, qrY, '四季音乐剧团公众号');
       drawQrBox(qrSite, rightQrX, qrY, '扫码重温年度报告');
 
+      // Limited Vinyl Edition Serial Number + domain footer
       ctx.textAlign = 'center';
+      ctx.fillStyle = pal.accent;
+      ctx.font = '600 21px "Cinzel", Georgia, serif';
+      ctx.fillText(`LIMITED VINYL EDITION  ·  ${posterSerial}`, W / 2, 1428);
+
       ctx.fillStyle = pal.accentSoft;
-      ctx.font = '600 21px "Cormorant Garamond", Georgia, serif';
-      ctx.fillText('2026report.season-musical.com.cn', W / 2, 1456);
+      ctx.font = '600 20px "Cormorant Garamond", Georgia, serif';
+      ctx.fillText('2026report.season-musical.com.cn', W / 2, 1468);
 
       return canvas.toDataURL('image/png');
     }
