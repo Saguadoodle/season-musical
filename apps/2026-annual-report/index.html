@@ -36,7 +36,22 @@
     .sound { border: 1px solid var(--line); background: rgba(0,0,0,.18); color: var(--gold2); border-radius: 999px; padding: 7px 11px; font-size: 11px; cursor: pointer; }
     .stage { position: absolute; inset: 0; overflow-y: auto; scroll-snap-type: y mandatory; scroll-behavior: smooth; z-index: 1; }
     .page { min-height: 100%; scroll-snap-align: start; padding: 76px 28px 92px; display: flex; flex-direction: column; justify-content: center; position: relative; }
-    .page.tall { justify-content: flex-start; padding-bottom: 48px; }
+    .page.tall { justify-content: flex-start; padding-bottom: 42px; }
+    @media (max-height: 760px) {
+      .page { padding-top: 62px; padding-bottom: 30px; }
+      h2 { font-size: 25px; margin-bottom: 12px; }
+      .month-card { padding: 16px 2px 12px; }
+      .month-card-head { grid-template-columns: 82px 1fr; gap: 14px; padding-bottom: 13px; margin-bottom: 6px; }
+      .month-card-head::after { left: 82px; }
+      .month-card-head .month-big { font-size: 44px; }
+      .month-card-head .month-meta b { font-size: 16px; }
+      .month-list { padding-left: 18px; }
+      .month-row { grid-template-columns: 54px 1fr; gap: 10px; padding: 10px 0; }
+      .month-row::before { left: -18px; top: 17px; width: 8px; height: 8px; }
+      .month-row .name { font-size: 14px; }
+      .month-switch { margin-top: 13px; }
+      .month-switch button { padding: 10px 6px; }
+    }
     .page.tall .hint { position: static; transform: none; margin-top: 18px; text-align: center; animation: none; }
     .eyebrow { color: var(--gold); font-size: 12px; letter-spacing: .24em; margin: 0 0 16px; }
     h1, h2, h3, p { margin-top: 0; }
@@ -61,39 +76,93 @@
     .num { font-family: Georgia, serif; font-size: 34px; color: var(--gold2); line-height: 1; margin-bottom: 9px; }
     .stat b { display: block; font-size: 14px; margin-bottom: 6px; }
     .stat span { color: var(--muted); font-size: 12px; line-height: 1.6; }
-    .month-tabs { display: flex; gap: 8px; margin: 20px 0 16px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
-    .month-tabs::-webkit-scrollbar { display: none; }
-    .month-tab { flex: 0 0 auto; border: 1px solid var(--line); background: rgba(255,255,255,.05); color: var(--muted); border-radius: 999px; padding: 9px 15px; font-size: 13px; cursor: pointer; }
-    .month-tab.active { color: #1b1014; background: linear-gradient(135deg, var(--gold2), var(--gold)); border-color: transparent; font-weight: 700; }
-    .events { display: grid; gap: 16px; }
-    .event-card { border: 1px solid var(--line); background: rgba(255,255,255,.065); border-radius: 22px; overflow: hidden; box-shadow: 0 16px 44px rgba(0,0,0,.22); }
-    .event-head { padding: 17px 17px 13px; display: grid; grid-template-columns: 64px 1fr; gap: 13px; align-items: start; }
-    .date { color: var(--gold); font-family: Georgia, serif; font-size: 13px; line-height: 1.55; }
-    .event-title { font-family: "Songti SC", "STSong", serif; font-size: 18px; line-height: 1.45; margin: 0 0 7px; }
-    .event-summary { color: var(--muted); font-size: 13px; line-height: 1.8; margin: 0; }
-    .photo-main { position: relative; margin: 0 17px; aspect-ratio: 16/10; border-radius: 16px; overflow: hidden; border: 1px dashed rgba(244,223,170,.38); background: linear-gradient(135deg, rgba(125,38,56,.22), rgba(255,255,255,.045)); display: grid; place-items: center; text-align: center; padding: 18px; }
-    .photo-main img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .photo-placeholder { color: rgba(246,241,232,.52); font-size: 12px; line-height: 1.8; }
-    .photo-placeholder b { display: block; color: var(--gold2); font-size: 14px; margin-bottom: 5px; font-weight: 600; }
-    .photo-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 10px 17px 0; }
-    .photo-thumb { aspect-ratio: 1/1; border-radius: 12px; overflow: hidden; border: 1px dashed rgba(244,223,170,.28); background: rgba(255,255,255,.04); display: grid; place-items: center; color: rgba(246,241,232,.38); font-size: 10px; text-align: center; padding: 5px; }
-    .photo-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .event-body { padding: 14px 17px 17px; }
-    .event-meta { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; }
-    .tag { border: 1px solid rgba(244,223,170,.2); color: rgba(244,223,170,.82); background: rgba(216,181,109,.07); border-radius: 999px; padding: 5px 9px; font-size: 11px; }
-    .event-note { border-left: 2px solid var(--gold); padding: 10px 13px; background: rgba(216,181,109,.08); color: rgba(246,241,232,.82); font-size: 13px; line-height: 1.85; border-radius: 0 12px 12px 0; }
-    .event-toggle { width: 100%; border: 0; border-top: 1px solid rgba(244,223,170,.14); background: rgba(255,255,255,.035); color: var(--gold2); padding: 12px; font-size: 12px; letter-spacing: .08em; cursor: pointer; }
-    .event-more { display: none; }
-    .event-card.open .event-more { display: block; }
-    .event-card.open .event-toggle { background: rgba(216,181,109,.1); }
-    .album-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 22px; }
-    .album { aspect-ratio: 1/1.15; border-radius: 18px; overflow: hidden; position: relative; border: 1px solid var(--line); background: linear-gradient(145deg, rgba(125,38,56,.75), rgba(20,24,48,.95)); padding: 16px; display: flex; flex-direction: column; justify-content: flex-end; box-shadow: var(--shadow); }
-    .album:nth-child(2) { background: linear-gradient(145deg, rgba(184,139,69,.65), rgba(20,24,48,.95)); }
-    .album:nth-child(3) { background: linear-gradient(145deg, rgba(54,83,126,.75), rgba(12,14,29,.95)); }
-    .album:nth-child(4) { background: linear-gradient(145deg, rgba(91,47,88,.72), rgba(12,14,29,.95)); }
-    .album::before { content: ""; position: absolute; width: 92px; height: 92px; border-radius: 50%; right: -24px; top: -24px; border: 1px solid rgba(255,255,255,.22); box-shadow: 0 0 0 12px rgba(255,255,255,.04); }
-    .album b { font-size: 14px; line-height: 1.5; }
-    .album span { color: var(--muted); font-size: 11px; margin-top: 6px; line-height: 1.5; }
+    .month-card { position: relative; width: 100%; padding: 22px 4px 18px; background: transparent; border: 0; box-shadow: none; }
+    .month-card::before, .month-card::after { content: ""; position: absolute; left: 0; right: 0; height: 1px; transform-origin: left center; animation: lineDraw .9s cubic-bezier(.22,.8,.24,1) both; }
+    .month-card::before { top: 0; background: linear-gradient(90deg, transparent, rgba(216,181,109,.72), transparent); }
+    .month-card::after { bottom: 0; background: linear-gradient(90deg, transparent, rgba(216,181,109,.32), transparent); animation-delay: .12s; }
+    .month-card-head { position: relative; display: grid; grid-template-columns: 112px 1fr; align-items: end; gap: 18px; padding: 0 0 18px; margin-bottom: 10px; border-bottom: 1px solid rgba(244,223,170,.18); animation: monthRise .65s cubic-bezier(.22,.8,.24,1) both; }
+    .month-card-head::after { content: ""; position: absolute; left: 112px; bottom: -4px; width: 7px; height: 7px; border-radius: 50%; background: var(--gold2); box-shadow: 0 0 0 5px rgba(216,181,109,.1); animation: nodePulse 2.4s ease-in-out .8s infinite; }
+    .month-card-head .month-big { position: relative; font-family: Georgia, serif; font-size: 62px; line-height: .82; color: transparent; -webkit-text-stroke: 1px rgba(244,223,170,.72); letter-spacing: -.08em; }
+    .month-card-head .month-big::after { content: ""; position: absolute; left: 0; bottom: -12px; width: 42px; height: 2px; background: linear-gradient(90deg, var(--gold2), transparent); transform-origin: left; animation: lineDraw .7s .25s cubic-bezier(.22,.8,.24,1) both; }
+    .month-card-head .month-meta { text-align: left; color: var(--muted); font-size: 12px; line-height: 1.7; padding-bottom: 2px; }
+    .month-card-head .month-meta b { display: block; color: var(--text); font-family: "Songti SC", "STSong", serif; font-size: 19px; font-weight: 600; margin-bottom: 4px; letter-spacing: .04em; }
+    .month-list { position: relative; padding-left: 22px; }
+    .month-list::before { content: ""; position: absolute; left: 4px; top: 8px; bottom: 10px; width: 1px; background: linear-gradient(180deg, rgba(216,181,109,.72), rgba(216,181,109,.12)); transform-origin: top; animation: verticalDraw 1s .18s cubic-bezier(.22,.8,.24,1) both; }
+    .month-row { position: relative; display: grid; grid-template-columns: 64px 1fr; gap: 12px; padding: 14px 0; border-bottom: 1px solid rgba(244,223,170,.1); animation: rowIn .58s cubic-bezier(.22,.8,.24,1) both; }
+    .month-row:nth-child(1) { animation-delay: .22s; }
+    .month-row:nth-child(2) { animation-delay: .29s; }
+    .month-row:nth-child(3) { animation-delay: .36s; }
+    .month-row:nth-child(4) { animation-delay: .43s; }
+    .month-row:nth-child(5) { animation-delay: .50s; }
+    .month-row:nth-child(6) { animation-delay: .57s; }
+    .month-row:nth-child(7) { animation-delay: .64s; }
+    .month-row:nth-child(8) { animation-delay: .71s; }
+    .month-row:nth-child(n+9) { animation-delay: .78s; }
+    .month-row:last-child { border-bottom: 0; padding-bottom: 4px; }
+    .month-row::before { content: ""; position: absolute; left: -22px; top: 21px; width: 9px; height: 9px; border: 1px solid var(--gold2); border-radius: 50%; background: #0d0f1c; box-shadow: 0 0 0 4px rgba(216,181,109,.08); animation: nodePop .45s cubic-bezier(.2,1.4,.4,1) both; }
+    .month-row:nth-child(1)::before { animation-delay: .28s; }
+    .month-row:nth-child(2)::before { animation-delay: .35s; }
+    .month-row:nth-child(3)::before { animation-delay: .42s; }
+    .month-row:nth-child(4)::before { animation-delay: .49s; }
+    .month-row:nth-child(5)::before { animation-delay: .56s; }
+    .month-row:nth-child(6)::before { animation-delay: .63s; }
+    .month-row:nth-child(7)::before { animation-delay: .70s; }
+    .month-row:nth-child(8)::before { animation-delay: .77s; }
+    .month-row:nth-child(n+9)::before { animation-delay: .84s; }
+    .month-row:hover { transform: translateX(3px); transition: transform .25s ease; }
+    .month-row:hover::before { background: var(--gold2); box-shadow: 0 0 0 6px rgba(216,181,109,.12), 0 0 18px rgba(216,181,109,.35); }
+    .month-row .date { color: var(--gold); font-family: Georgia, serif; font-size: 12px; line-height: 1.5; padding-top: 2px; }
+    .month-row .name { font-family: "Songti SC", "STSong", serif; font-size: 16px; line-height: 1.55; }
+    .month-row .tag { display: inline-block; margin-top: 8px; color: rgba(244,223,170,.76); font-size: 11px; letter-spacing: .08em; }
+    .month-row .tag::before { content: "— "; color: var(--gold); }
+    .month-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 20px; animation: monthRise .55s .72s cubic-bezier(.22,.8,.24,1) both; }
+    .month-switch button { position: relative; border: 0; border-top: 1px solid rgba(244,223,170,.28); border-bottom: 1px solid rgba(244,223,170,.28); border-radius: 0; padding: 13px 8px; color: var(--text); background: transparent; font: inherit; font-size: 13px; letter-spacing: .06em; cursor: pointer; transition: color .2s, border-color .2s, background .2s, transform .2s; }
+    .month-switch button:hover:not(:disabled) { color: var(--gold2); border-color: var(--gold2); background: linear-gradient(90deg, rgba(216,181,109,.08), transparent); transform: translateY(-1px); }
+    .month-switch button.primary { color: var(--gold2); font-weight: 700; }
+    .month-switch button:disabled { opacity: .28; cursor: default; }
+    .month-dots { display: flex; justify-content: center; gap: 8px; margin-top: 18px; }
+    .month-dot { width: 18px; height: 1px; background: rgba(244,223,170,.22); transition: width .25s, background .25s; }
+    .month-dot.active { width: 34px; background: var(--gold2); box-shadow: 0 0 10px rgba(216,181,109,.35); }
+    @keyframes lineDraw { from { transform: scaleX(0); opacity: 0; } to { transform: scaleX(1); opacity: 1; } }
+    @keyframes verticalDraw { from { transform: scaleY(0); opacity: 0; } to { transform: scaleY(1); opacity: 1; } }
+    @keyframes monthRise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes rowIn { from { opacity: 0; transform: translateX(-12px); } to { opacity: 1; transform: translateX(0); } }
+    @keyframes nodePop { 0% { opacity: 0; transform: scale(.2); } 70% { opacity: 1; transform: scale(1.25); } 100% { opacity: 1; transform: scale(1); } }
+    @keyframes nodePulse { 0%, 100% { box-shadow: 0 0 0 5px rgba(216,181,109,.1); } 50% { box-shadow: 0 0 0 9px rgba(216,181,109,.04), 0 0 18px rgba(216,181,109,.3); } }
+    @media (prefers-reduced-motion: reduce) {
+      .month-card::before, .month-card::after, .month-card-head, .month-card-head::after, .month-card-head .month-big::after, .month-list::before, .month-row, .month-row::before, .month-switch { animation: none !important; }
+      .month-row:hover { transform: none; }
+    }
+    .gallery-page { background:
+      radial-gradient(circle at 50% 0%, rgba(125,38,56,.28), transparent 38%),
+      linear-gradient(180deg, rgba(4,5,12,.18), rgba(4,5,12,.72));
+      border-radius: 28px;
+      overflow: hidden;
+    }
+    .gallery-page::before { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(0,0,0,.38), transparent 18%, transparent 82%, rgba(0,0,0,.42)); z-index: 0; }
+    .gallery-page > * { position: relative; z-index: 1; }
+    .gallery-page .eyebrow { letter-spacing: .34em; }
+    .gallery-page h2 { font-family: "STSong", "Songti SC", serif; font-weight: 500; letter-spacing: .08em; }
+    .gallery-page .lead { color: rgba(246,241,232,.72); font-size: 13px; line-height: 1.9; }
+    .gallery-page .lead::after { content: ''; display: block; width: 54px; height: 1px; margin-top: 16px; background: linear-gradient(90deg, var(--gold), transparent); }
+    .gallery-page .gallery-footer { border-top: 1px solid rgba(244,223,170,.14); padding-top: 14px; }
+    .gallery-page .gallery-page-label { font-family: Georgia, serif; letter-spacing: .24em; }
+    .gallery-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; margin-top: 24px; }
+    .gallery-item { position: relative; min-height: 0; overflow: visible; background: transparent; cursor: zoom-in; }
+    .gallery-item img { width: 100%; height: auto; object-fit: contain; display: block; }
+    .gallery-item::after { display: none; }
+    .gallery-grid.count-empty .gallery-item { aspect-ratio: 16 / 9; }
+    .gallery-placeholder { color: rgba(246,241,232,.48); font-size: 10px; line-height: 1.7; }
+    .gallery-placeholder b { display: block; color: var(--gold2); font-size: 12px; margin-bottom: 4px; }
+    .gallery-footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 16px; }
+    .gallery-page-label { color: var(--gold2); font-size: 12px; letter-spacing: .18em; }
+    .gallery-nav { display: flex; gap: 8px; }
+    .gallery-nav button { border: 1px solid var(--line); background: rgba(255,255,255,.055); color: var(--text); border-radius: 999px; padding: 8px 14px; font-size: 12px; cursor: pointer; }
+    .gallery-nav button:disabled { opacity: .28; cursor: default; }
+    .photo-lightbox { position: fixed; inset: 0; z-index: 99; display: none; align-items: center; justify-content: center; padding: 28px; background: rgba(4,5,12,.86); backdrop-filter: blur(12px); }
+    .photo-lightbox.open { display: flex; }
+    .photo-lightbox img { max-width: min(92vw, 720px); max-height: 82vh; border-radius: 18px; border: 1px solid rgba(244,223,170,.38); box-shadow: 0 30px 90px rgba(0,0,0,.6); }
+    .photo-lightbox-close { position: absolute; top: 22px; right: 24px; width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(244,223,170,.35); background: rgba(255,255,255,.08); color: var(--text); font-size: 20px; cursor: pointer; }
     .player { margin-top: 24px; border: 1px solid var(--line); border-radius: 24px; padding: 22px 18px; background: rgba(255,255,255,.07); box-shadow: var(--shadow); }
     .comments { margin-top: 18px; display: grid; gap: 10px; }
     .comment { border-radius: 16px; padding: 13px 14px; background: rgba(255,255,255,.055); border: 1px solid rgba(255,255,255,.08); }
@@ -165,7 +234,7 @@
         <div class="record fade-up"></div>
         <p class="eyebrow fade-up">ANNUAL MUSIC REPORT</p>
         <h1 class="fade-up">这一年，<br>我们把热爱唱成了舞台。</h1>
-        <p class="lead fade-up">上海电力大学四季音乐剧团 2026 下半年年度音乐报告。<br>从九月的第一声问候，到十二月的最后一次谢幕。</p>
+        <p class="lead fade-up">上海电力大学四季音乐剧团 2026 年度音乐报告。<br>从初春的第一声排练，到岁末的最后一次谢幕。</p>
         <div class="btn-row fade-up">
           <button class="btn" data-next>开启这一年的旋律</button>
         </div>
@@ -174,66 +243,65 @@
 
       <article class="page" data-title="年度数据">
         <p class="eyebrow fade-up">YOUR STAGE FOOTPRINT</p>
-        <h2 class="fade-up">19 次舞台足迹，<br>每一次都有回响。</h2>
-        <p class="lead fade-up">从迎新晚会到年终表彰，从校园舞台到跨校交流，我们把歌声留在了不同的现场。</p>
+        <h2 class="fade-up">30 次舞台足迹，<br>每一次都有回响。</h2>
+        <p class="lead fade-up">从春日的舞台到岁末的谢幕，从校园晚会到跨校交流，我们把歌声留在了不同的现场。</p>
         <div class="stats fade-up">
-          <div class="stat"><div class="num" data-count="19">0</div><b>场舞台足迹</b><span>覆盖晚会、仪式、赛事、表彰等场景</span></div>
-          <div class="stat"><div class="num" data-count="6">0</div><b>类演出场景</b><span>晚会、快闪、党课、校庆、赛事、表彰</span></div>
-          <div class="stat"><div class="num" data-count="4">0</div><b>个月份陪伴</b><span>九月启航，十二月圆满收官</span></div>
+          <div class="stat"><div class="num" data-count="30">0</div><b>场舞台足迹</b><span>覆盖晚会、仪式、赛事、表彰等场景</span></div>
+          <div class="stat"><div class="num" data-count="7">0</div><b>段月份篇章</b><span>3 月至 12 月，合并月份翻阅</span></div>
+          <div class="stat"><div class="num" data-count="3">0</div><b>次期末展演</b><span>歌舞专场、流行组与音乐剧组</span></div>
           <div class="stat"><div class="num">∞</div><b>次排练与坚持</b><span>聚光灯之外，是反复磨合的日常</span></div>
         </div>
         <div class="hint">继续向上，查看月度记忆</div>
       </article>
 
-      <article class="page tall" data-title="月度时间轴">
-        <p class="eyebrow fade-up">MONTHLY MEMORIES</p>
-        <h2 class="fade-up">每个月，都有一段旋律。</h2>
-        <div class="month-tabs fade-up" id="monthTabs">
-          <button class="month-tab active" data-month="9">9 月</button>
-          <button class="month-tab" data-month="10">10 月</button>
-          <button class="month-tab" data-month="11">11 月</button>
-          <button class="month-tab" data-month="12">12 月</button>
-        </div>
-        <div class="events fade-up" id="eventList"></div>
-        <div class="hint">点击活动，查看照片与详细回顾</div>
+      <article class="page tall" data-title="月度时间线">
+        <p class="eyebrow fade-up">MONTHLY MEMORY</p>
+        <h2 class="fade-up">这一年，<br>每个月都有回响。</h2>
+        <div id="monthCard" class="month-card fade-up"></div>
+        <div id="monthDots" class="month-dots" aria-label="月份切换"></div>
       </article>
 
-      <article class="page" data-title="年度高光">
-        <p class="eyebrow fade-up">HIGHLIGHT MOMENTS</p>
-        <h2 class="fade-up">有些瞬间，<br>会被反复想起。</h2>
-        <p class="lead fade-up">可能是校庆舞台上的一次合唱，可能是比赛前的最后一次合练，也可能是谢幕时响起的掌声。</p>
-        <div class="album-grid fade-up">
-          <div class="album"><b>75 周年校庆</b><span>与学校荣光同频的舞台</span></div>
-          <div class="album"><b>临港文艺党课</b><span>用旋律讲述初心与信仰</span></div>
-          <div class="album"><b>大艺展舞台</b><span>在更专业的平台上成长</span></div>
-          <div class="album"><b>五校戏剧大赛</b><span>跨校交流，以艺会友</span></div>
+      <article class="page tall gallery-page" data-title="年度影像展">
+        <p class="eyebrow fade-up">MOMENTS IN FRAME</p>
+        <h2 class="fade-up">舞台之外，<br>也有被定格的热爱。</h2>
+        <p class="lead fade-up">把舞台、排练、合影和幕后瞬间收进同一本相册，慢慢翻阅。</p>
+        <div class="gallery-grid fade-up" id="galleryGrid"></div>
+        <div class="gallery-footer fade-up">
+          <span class="gallery-page-label" id="galleryPageLabel">年度瞬间 01</span>
+          <div class="gallery-nav">
+            <button id="galleryPrev" type="button">上一组</button>
+            <button id="galleryNext" type="button">下一组</button>
+          </div>
         </div>
-        <div class="hint">继续向上，读一封写给你的信</div>
+        <div class="photo-lightbox" id="photoLightbox" aria-label="照片放大查看">
+          <button class="photo-lightbox-close" id="photoLightboxClose" type="button" aria-label="关闭">×</button>
+          <img id="photoLightboxImg" src="" alt="年度瞬间">
+        </div>
+        <div class="hint">继续向下，读一封写给你的信</div>
       </article>
 
       <article class="page tall" data-title="老师的信">
         <p class="eyebrow fade-up">A LETTER FROM OUR TEACHER</p>
         <h2 class="fade-up">写给每一位<br>认真发光的你。</h2>
         <div class="letter fade-up">
-          <div class="letter-kicker">致上海电力大学四季音乐剧团的各位“舞台搭子”</div>
-          <h3>这一年，我们一起把热爱唱成了舞台。</h3>
-          <p>亲爱的同学们：</p>
-          <p>这一年，我们一起经历了很多“第一次”：第一次紧张到忘词，第一次在后台疯狂找话筒，第一次灯光亮起时，大家突然安静，然后一起把歌唱完。</p>
-          <p>你们一边赶课、赶作业、赶排练，一边还能把一场又一场活动认真完成，真的很厉害。</p>
-          <p>剧团最珍贵的，不只是台上的高光，还有幕后的那些瞬间：有人反复调伴奏，有人整理服装，有人默默数时间，也有人明明很累，却还是笑着说“再来一遍”。</p>
-          <p>谢谢你们把热爱交给这里，也谢谢你们让“我们”变成了更有力量的词。毕竟，能把热爱坚持到现在的人，本身就已经很会发光了。</p>
-          <p>舞台会落幕，但你们的勇敢、默契和坚持不会消失。希望以后继续大胆唱、尽情演，允许自己偶尔紧张，也允许自己慢慢成长。</p>
-          <p>下一个四季，我们继续一起打怪升级，把好听的歌、好看的舞台和难忘的回忆，统统留在四季。</p>
+          <div class="letter-kicker">致我最亲爱的“舞台搭子”们：</div>
+          <p>这一年，我们一起经历了很多“第一次”：新生第一次上台表演，第一次在后台疯狂找话筒；老成员也第一次在新的舞台上重新出发，第一次学着把经验交给身边的人。当灯光亮起时，我们共同感受到了舞台的温度，是那样的炙热，恰如我们聆听音乐时的心。</p>
+          <p>当看着你们一边赶课、赶作业、赶排练，一边还能把一场又一场活动认真完成，我想很骄傲地说一句：你们，真的很厉害！</p>
+          <p>其实，剧团最珍贵的，不只是台上的高光，还有幕后的那些瞬间：有人反复调伴奏，有人整理服装，有人默默数时间，有人熬夜设计海报和互动页面，也有人明明很累，却还是笑着说“再来一遍”。感谢我们的宣传组老师和后控老师们默默地守护。</p>
+          <p>谢谢所有四季成员们把热爱交给这里，也谢谢你们，让“我们”变成了更有力量的词。毕竟，能把热爱坚持到现在的人，本身就已经很会发光了。</p>
+          <p>也许，舞台会落幕，但你们的勇敢、默契和坚持不会消失。继续大胆歌唱吧，人生本来就值得被歌颂，允许自己偶尔紧张，也允许自己慢慢成长，这是青春，也是我们共同的美好回忆。</p>
+          <p>心之所向，步履所往。</p>
+          <p>愿 2027 年的我们，依旧能让歌声穿过四季，让所有热爱都有回响。</p>
           <div class="sign">
-            四季 NPC 黛姐
-            <span>2026 年 12 月</span>
+            四季 NPC
+            <span>2026 年 12 月 31 日</span>
           </div>
         </div>
       </article>
 
       <article class="page" data-title="音乐人格">
         <p class="eyebrow fade-up">YOUR STAGE IDENTITY</p>
-        <h2 class="fade-up">如果把下半年写成一首歌，<br>你是哪一种角色？</h2>
+        <h2 class="fade-up">如果把这一年写成一首歌，<br>你是哪一种角色？</h2>
         <div class="quiz-card fade-up" id="quizCard"></div>
       </article>
 
@@ -244,23 +312,11 @@
           <div class="small">上海电力大学四季音乐剧团 · 2026</div>
           <h3 id="posterTitle">年度合唱者</h3>
           <p id="posterText">你让声音汇聚成河，也让每一次合唱都有了温度。</p>
-          <p>19 场舞台足迹 · 从九月到十二月<br>热爱不停，旋律不止。</p>
-          <div class="qr" aria-label="二维码占位">
-            <svg viewBox="0 0 100 100" shape-rendering="crispEdges">
-              <rect width="100" height="100" fill="#fff"/>
-              <g fill="#111">
-                <rect x="6" y="6" width="24" height="24"/><rect x="12" y="12" width="12" height="12" fill="#fff"/>
-                <rect x="70" y="6" width="24" height="24"/><rect x="76" y="12" width="12" height="12" fill="#fff"/>
-                <rect x="6" y="70" width="24" height="24"/><rect x="12" y="76" width="12" height="12" fill="#fff"/>
-                <rect x="38" y="8" width="6" height="6"/><rect x="50" y="8" width="6" height="6"/><rect x="38" y="20" width="12" height="6"/>
-                <rect x="58" y="20" width="6" height="12"/><rect x="36" y="38" width="8" height="8"/><rect x="50" y="38" width="6" height="14"/>
-                <rect x="64" y="40" width="12" height="6"/><rect x="82" y="38" width="6" height="12"/><rect x="38" y="56" width="6" height="6"/>
-                <rect x="50" y="58" width="14" height="6"/><rect x="72" y="56" width="6" height="14"/><rect x="84" y="62" width="8" height="8"/>
-                <rect x="38" y="74" width="8" height="8"/><rect x="52" y="76" width="6" height="18"/><rect x="64" y="82" width="12" height="6"/><rect x="82" y="82" width="8" height="12"/>
-              </g>
-            </svg>
+          <p>我们的舞台足迹，从春到冬<br>热爱不停，旋律不止。</p>
+          <div class="qr" aria-label="上海电力大学四季音乐剧团二维码">
+            <img src="./media/ZLGACfATzD.png" alt="上海电力大学四季音乐剧团二维码" style="width:100%;height:100%;object-fit:contain;display:block;" />
           </div>
-          <p style="text-align:center;font-size:11px;">替换为剧团公众号 / 招新二维码</p>
+          <p style="text-align:center;font-size:11px;color:rgba(246,241,232,.62);">关注上海电力大学四季音乐剧团</p>
         </div>
         <div class="btn-row fade-up">
           <button class="btn" id="savePoster">保存年度海报</button>
@@ -282,7 +338,6 @@
             <button class="btn" id="sendWish">发射弹幕</button>
             <button class="btn ghost" id="clearWish">清空输入</button>
           </div>
-          <p class="wish-tip">Demo 中留言仅保存在当前浏览器；正式上线后可接入留言接口、审核和云端展示。</p>
         </div>
       </article>
 
@@ -300,9 +355,8 @@
     </section>
   </main>
 
-  <audio id="bgm" preload="none" loop>
-    <source src="seasons-of-love.mp3" type="audio/mpeg">
-    <source src="seasons-of-love.m4a" type="audio/mp4">
+  <audio id="bgm" preload="metadata" loop>
+    <source src="./seasons-of-love.mp3" type="audio/mpeg">
     您的浏览器不支持音频播放。
   </audio>
 
@@ -312,164 +366,257 @@
     const progress = document.getElementById('progress');
 
     const events = {
+      '3-4': [
+        { date: '3.26', title: '上海电力大学十大歌手决赛', tags: ['歌手比赛'] },
+        { date: '4.14', title: '上海电力大学社团文化节开幕表演', tags: ['社团文化节'] }
+      ],
+      5: [
+        { date: '5.21', title: '“七十五载追光路·且歌且舞共来电”——校舞蹈团、音乐剧团歌舞专场', tags: ['歌舞专场'] },
+        { date: '5.26', title: '上海电力大学环境与化学工程学部毕业歌会', tags: ['毕业歌会'] },
+        { date: '5.27', title: '上海电力大学人工智能学部毕业歌会', tags: ['毕业歌会'] },
+        { date: '5.29', title: '上海电力大学文科学部毕业歌会', tags: ['毕业歌会'] },
+        { date: '5.31', title: '2026 年百事校园最强音上海赛区决赛', tags: ['音乐比赛'] }
+      ],
+      6: [
+        { date: '6.4', title: '音符漫游计划——校四季音乐剧团期末展演', tags: ['期末展演'] }
+      ],
+      7: [
+        { date: '7.1—7.5', title: '上海电力大学人文艺术暑期夏令营', tags: ['暑期夏令营'] }
+      ],
       9: [
-        {
-          date: '9.14', title: '文科迎新晚会', summary: '为新声开场，唱响新学期。',
-          tags: ['迎新晚会', '舞台演出', '新生见面'],
-          detail: '这里补充演出曲目、参演人数、现场氛围和幕后故事。建议照片：全体合影、舞台全景、演员特写、观众互动。',
-          photos: []
-        },
-        {
-          date: '9.21', title: '学校快闪视频录制', summary: '用旋律定格校园里的美好瞬间。',
-          tags: ['校园快闪', '视频录制', '青春氛围'],
-          detail: '这里补充拍摄地点、曲目安排、拍摄花絮和团队配合。建议照片：快闪现场、拍摄花絮、成员合影、视频截图。',
-          photos: []
-        },
-        {
-          date: '9.23', title: '第八届邻里节启动仪式', summary: '走出校园，把歌声唱给更多人听。',
-          tags: ['邻里节', '校外舞台', '社会服务'],
-          detail: '这里补充活动地点、演出曲目、观众反馈和参演感受。建议照片：仪式现场、演出全景、与观众互动、集体合影。',
-          photos: []
-        }
+        { date: '9.14', title: '上海电力大学迎新晚会', tags: ['迎新晚会'] },
+        { date: '9.21', title: '上海电力大学庆祝建国 77 周年主题快闪活动', tags: ['主题快闪'] },
+        { date: '9.23', title: '“同心向党庆华诞 情满申港睦万家”第八届邻里节启动仪式', tags: ['邻里节'] }
       ],
       10: [
-        {
-          date: '10.16', title: '临港文艺党课竞演', summary: '奏响初心旋律，谱写临港颂歌。',
-          tags: ['文艺党课', '主题演出', '竞演'],
-          detail: '这里补充节目名称、演出形式、排练过程、评委反馈和演出意义。建议照片：舞台全景、合唱特写、候场花絮、证书或现场画面。',
-          photos: []
-        },
-        {
-          date: '10.17', title: '校庆 Live 与 75 周年校庆', summary: '双舞台连唱，见证学校荣光。',
-          tags: ['75 周年校庆', '校庆 Live', '重点演出'],
-          detail: '这里补充校庆当天的演出安排、曲目顺序、舞台点位和难忘瞬间。建议照片：校庆主舞台、Live 现场、灯光全景、演员与校徽同框。',
-          photos: []
-        },
-        {
-          date: '10.18', title: '滴水湖活动', summary: '湖畔的歌声，吹进每一个人的心里。',
-          tags: ['滴水湖', '户外演出', '城市文化'],
-          detail: '这里补充活动主题、演出曲目、户外舞台情况和现场反响。建议照片：湖畔舞台、演员侧影、观众席、活动合影。',
-          photos: []
-        }
+        { date: '10.16', title: '“奏响初心旋律 谱写临港颂歌”临港新片区区域化文艺党课竞演活动', tags: ['文艺党课'] },
+        { date: '10.17 下午', title: '上海电力大学 75 周年校庆 live 音乐节', tags: ['校庆 Live'] },
+        { date: '10.17 晚上', title: '上海电力大学 75 周年校庆晚会', tags: ['校庆晚会'] },
+        { date: '10.18', title: '“舞韵新风·艺耀临港”——滴水湖新时代文明实践带歌舞专场', tags: ['滴水湖专场'] },
+        { date: '10.20', title: '上海电力大学社团纳新主舞台表演', tags: ['社团纳新'] }
       ],
       11: [
-        {
-          date: '11.10—11', title: '运动会开幕式', summary: '用音乐为运动健儿加油。',
-          tags: ['运动会', '开幕式', '氛围表演'],
-          detail: '这里补充演出形式、排练周期、现场节奏和师生反响。建议照片：开幕式全景、方阵表演、舞台特写、后台准备。',
-          photos: []
-        },
-        {
-          date: '11.15', title: '大艺展', summary: '登台竞技，展现剧团实力。',
-          tags: ['大学生艺术展演', '比赛', '专业舞台'],
-          detail: '这里补充参赛作品、节目时长、成员分工、备赛过程和最终成绩。建议照片：比赛现场、节目剧照、候场合影、获奖或证书画面。',
-          photos: []
-        },
-        {
-          date: '11.26', title: '曼语声声配音大赛', summary: '用声音塑造更多可能。',
-          tags: ['配音大赛', '声音表演', '跨界尝试'],
-          detail: '这里补充参赛片段、角色分配、配音排练和舞台呈现。建议照片：配音现场、话筒特写、团队合影、比赛海报。',
-          photos: []
-        },
-        {
-          date: '11.27', title: '艺术团联合展演', summary: '与伙伴们同台，共赴艺术之约。',
-          tags: ['联合展演', '艺术团', '协作舞台'],
-          detail: '这里补充联合演出节目、跨团队协作、舞台调度和演出亮点。建议照片：联合舞台、谢幕合影、后台交流、节目剧照。',
-          photos: []
-        }
+        { date: '11.10', title: '上海电力大学校运动会开幕式', tags: ['运动会'] },
+        { date: '11.15', title: '全国大学生艺术展演比赛上海赛区决赛', tags: ['艺术展演'] },
+        { date: '11.26', title: '上海电力大学文科学部第四届“曼语声声”配音大赛决赛', tags: ['配音大赛'] },
+        { date: '11.27', title: '上海电力大学“音画时空”美育教学成果展', tags: ['美育成果展'] }
       ],
       12: [
-        {
-          date: '12.1', title: '社团文化节闭幕式', summary: '为社团年度画上圆满句号。',
-          tags: ['社团文化节', '闭幕式', '年度收官'],
-          detail: '这里补充演出曲目、节目编排、现场反响和年度回顾。建议照片：闭幕式全景、演员谢幕、观众席、社团合影。',
-          photos: []
-        },
-        {
-          date: '12.3', title: '临港团工活动、经管表彰大会', summary: '舞台之上，亦有荣光。',
-          tags: ['团工活动', '表彰大会', '演出保障'],
-          detail: '这里补充两场活动的演出内容、时间安排、团队分工和现场反馈。建议照片：活动现场、表彰环节、舞台表演、工作人员合影。',
-          photos: []
-        },
-        {
-          date: '12.11', title: '“水成杯”高校外文歌曲大赛', summary: '以歌会友，在交流中成长。',
-          tags: ['水成杯', '外文歌曲', '跨校交流'],
-          detail: '这里补充参赛曲目、语言风格、参赛成员、获奖情况和交流收获。建议照片：比赛舞台、选手特写、颁奖画面、跨校合影。',
-          photos: []
-        },
-        {
-          date: '12.17', title: '五校戏剧大赛', summary: '跨校竞技，让舞台连接更多热爱。',
-          tags: ['五校戏剧大赛', '戏剧舞台', '跨校交流'],
-          detail: '这里补充剧目名称、角色安排、排练故事、舞台呈现和比赛结果。建议照片：剧目剧照、后台准备、演员特写、集体谢幕。',
-          photos: []
-        },
-        {
-          date: '12.23 / 28', title: '学部表彰大会', summary: '用歌声致敬每一份努力。',
-          tags: ['学部表彰', '年终演出', '致敬成长'],
-          detail: '这里补充演出曲目、表彰主题、参演人员和年终感受。建议照片：表彰现场、合唱画面、颁奖瞬间、演员与师生合影。',
-          photos: []
-        }
+        { date: '12.1', title: '上海电力大学社团文化节闭幕式', tags: ['社团文化节'] },
+        { date: '12.3', title: '“滴水聚微光·志愿暖新城”临港新片区国际志愿者日主题活动', tags: ['志愿主题活动'] },
+        { date: '12.3', title: '上海电力大学经济与管理学部表彰大会', tags: ['表彰大会'] },
+        { date: '12.11', title: '第七届“水成杯”高校外文歌曲大赛决赛', tags: ['外文歌曲大赛'] },
+        { date: '12.17', title: '2026 年临港五校英语戏剧大赛决赛', tags: ['英语戏剧大赛'] },
+        { date: '12.17', title: '声浪失重乐园——校四季音乐剧团流行组期末展演', tags: ['流行组展演'] },
+        { date: '12.23', title: '上海电力大学人工智能学部表彰大会', tags: ['表彰大会'] },
+        { date: '12.24', title: '第二人生剧场——校四季音乐剧团音乐剧组期末展演', tags: ['音乐剧组展演'] },
+        { date: '12.28', title: '上海电力大学文科学部表彰大会', tags: ['表彰大会'] }
       ]
     };
 
-    function photoBlock(src, label, className = '') {
-      if (src) {
-        return `<div class="${className}"><img src="${src}" alt="${label}"></div>`;
-      }
-      return `<div class="${className}"><div class="photo-placeholder"><b>${label}</b>照片位置<br>可替换为现场图、剧照或合影</div></div>`;
+    const monthOrder = ['3-4', 5, '6-7', 9, 10, 11, 12];
+    const monthNames = {
+      '3-4': '春日的开场',
+      5: '毕业季的回声',
+      '6-7': '期末与夏日的相遇',
+      9: '新学期的开场',
+      10: '校庆月的高光',
+      11: '赛场与美育成果展',
+      12: '岁末的谢幕'
+    };
+
+    let currentMonthIndex = 0;
+
+    function monthLabel(monthKey) {
+      if (monthKey === '3-4') return '3—4 月';
+      if (monthKey === '6-7') return '6—7 月';
+      return `${monthKey} 月`;
     }
 
-    function renderMonth(month) {
-      const list = document.getElementById('eventList');
-      list.innerHTML = events[month].map((item, i) => {
-        const mainPhoto = item.photos[0] || '';
-        const thumbs = [1, 2, 3].map(index => item.photos[index] || '');
-        return `
-          <article class="event-card" data-event="${i}">
-            <div class="event-head">
+    function monthBigLabel(monthKey) {
+      if (monthKey === '3-4') return '03—04';
+      if (monthKey === '6-7') return '06—07';
+      return String(monthKey).padStart(2, '0');
+    }
+
+    function getMonthItems(monthKey) {
+      if (monthKey === '6-7') return [...events[6], ...events[7]];
+      return events[monthKey];
+    }
+
+    function renderMonthCard() {
+      const month = monthOrder[currentMonthIndex];
+      const items = getMonthItems(month);
+      const prev = currentMonthIndex > 0 ? monthOrder[currentMonthIndex - 1] : null;
+      const next = currentMonthIndex < monthOrder.length - 1 ? monthOrder[currentMonthIndex + 1] : null;
+      const monthLabelText = monthLabel(month);
+      const prevLabel = prev ? monthLabel(prev) : '';
+      const nextLabel = next ? `下一月 · ${monthLabel(next)}` : '前往年度影像展';
+
+      document.getElementById('monthCard').innerHTML = `
+        <div class="month-card-head">
+          <div class="month-big">${monthBigLabel(month)}</div>
+          <div class="month-meta">
+            <b>${monthLabelText} · ${monthNames[month]}</b>
+            ${items.length} 场活动
+          </div>
+        </div>
+        <div class="month-list">
+          ${items.map(item => `
+            <div class="month-row">
               <div class="date">${item.date}</div>
-              <div>
-                <h3 class="event-title">${item.title}</h3>
-                <p class="event-summary">${item.summary}</p>
-              </div>
+              <div class="name">${item.title}</div>
+              <span class="tag">${item.tags[0]}</span>
             </div>
-            ${photoBlock(mainPhoto, '主图位置')}
-            <div class="photo-grid">
-              ${thumbs.map((src, index) => photoBlock(src, `照片 ${index + 1}`, 'photo-thumb')).join('')}
+          `).join('')}
+        </div>
+        <div class="month-switch">
+          ${prev ? `<button type="button" data-month-step="-1">← ${prevLabel}</button>` : '<button type="button" disabled>已是首月</button>'}
+          <button class="primary" type="button" data-month-step="1">${nextLabel} →</button>
+        </div>
+      `;
+
+      document.getElementById('monthDots').innerHTML = monthOrder.map((m, i) =>
+        `<span class="month-dot ${i === currentMonthIndex ? 'active' : ''}" title="${monthLabel(m)}"></span>`
+      ).join('');
+    }
+
+    const galleryPhotos = [
+      { src: './media/VyLPjs77WV.jpg' },
+      { src: './media/LOFpI9Kn4b.jpg' },
+      { src: './media/Bw0YIv3wG1.jpg' },
+      { src: './media/GYm0WPMsXQ.jpg' },
+      { src: './media/01xLFdhq9T.jpg' },
+      { src: './media/VaBbJZFDwy.jpg' },
+      { src: './media/bX2a2ouXMu.jpg' },
+      { src: './media/5fZxzKvXxf.jpg' },
+      { src: './media/UyiFXRgoUK.jpg' },
+      { src: './media/YaVT4qpnMr.jpg' },
+      { src: './media/22VUGGFkOV.jpg' },
+      { src: './media/zCCOjU5WPV.jpg' },
+      { src: './media/Hw7KctOUUe.jpg' },
+      { src: './media/54aJ6Qb4lI.jpg' },
+      { src: './media/6O1fQkbjOC.jpg' },
+      { src: './media/Op3pG95emw.jpg' },
+      { src: './media/VNmRQQDMlU.jpg' },
+      { src: './media/DxSdPH1nPd.jpg' },
+      { src: './media/tgc5gogUn5.jpg' },
+      { src: './media/0WSzSkHOD2.jpg' },
+      { src: './media/gudB8oUDzv.jpg' },
+      { src: './media/mS2aZ66z7P.jpg' },
+      { src: './media/2StdT1Xgc0.jpg' },
+      { src: './media/B5igvYsyXu.jpg' },
+      { src: './media/GIUXDbL2K7.jpg' },
+      { src: './media/1wquWyDVsF.jpg' },
+      { src: './media/xsMGEydbsy.jpg' },
+      { src: './media/fqAc2SNxe2.jpg' },
+      { src: './media/Xqg86bmldo.jpg' },
+      { src: './media/7FFUxR5r4A.jpg' },
+      { src: './media/GIF22cU92Q.jpg' },
+      { src: './media/ZesZJIInZT.jpg' },
+      { src: './media/GZIo4Kk9k5.jpg' },
+      { src: './media/OQ1vmmGqPV.jpg' },
+      { src: './media/XHYDjy0xj0.jpg' },
+      { src: './media/3183BFtphm.jpg' },
+      { src: './media/whXThWL5YU.jpg' },
+      { src: './media/opPVnwBxsk.jpg' },
+      { src: './media/zffJryffzV.jpg' },
+      { src: './media/fK8Rh4zurJ.jpg' }
+    ];
+    const galleryPageSize = 2;
+    let galleryPage = 0;
+
+    function galleryPageCount() {
+      return Math.max(1, Math.ceil(galleryPhotos.length / galleryPageSize));
+    }
+
+    function renderGallery() {
+      const grid = document.getElementById('galleryGrid');
+      const totalPages = galleryPageCount();
+      if (galleryPage >= totalPages) galleryPage = totalPages - 1;
+      const start = galleryPage * galleryPageSize;
+      const pagePhotos = galleryPhotos.slice(start, start + galleryPageSize);
+      const slots = pagePhotos.length ? pagePhotos : [null];
+      grid.classList.toggle('count-3', pagePhotos.length === 3);
+      grid.classList.toggle('count-empty', pagePhotos.length === 0);
+
+      grid.innerHTML = slots.map((photo, index) => {
+        if (photo && photo.src) {
+          return `
+            <figure class="gallery-item" data-photo="${photo.src}">
+              <img src="${photo.src}" alt="年度瞬间 ${start + index + 1}">
+            </figure>
+          `;
+        }
+        return `
+          <div class="gallery-item">
+            <div class="gallery-placeholder">
+              <b>年度瞬间</b>
+              照片待补充
             </div>
-            <div class="event-more">
-              <div class="event-body">
-                <div class="event-meta">${item.tags.map(tag => `<span class="tag">${tag}</span>`).join('')}</div>
-                <div class="event-note">${item.detail}</div>
-              </div>
-            </div>
-            <button class="event-toggle" type="button">展开详细回顾</button>
-          </article>
+          </div>
         `;
       }).join('');
 
-      list.querySelectorAll('.event-card').forEach(card => {
-        const toggle = card.querySelector('.event-toggle');
-        toggle.addEventListener('click', () => {
-          const open = card.classList.toggle('open');
-          toggle.textContent = open ? '收起详细回顾' : '展开详细回顾';
-        });
-      });
+      document.getElementById('galleryPageLabel').textContent = `年度瞬间 · ${String(galleryPage + 1).padStart(2, '0')} / ${String(totalPages).padStart(2, '0')}`;
+      document.getElementById('galleryPrev').disabled = galleryPage === 0;
+      document.getElementById('galleryNext').disabled = galleryPage >= totalPages - 1;
     }
-    renderMonth(9);
 
-    document.querySelectorAll('.month-tab').forEach(tab => {
-      tab.addEventListener('click', () => {
-        document.querySelectorAll('.month-tab').forEach(t => t.classList.remove('active'));
-        tab.classList.add('active');
-        renderMonth(tab.dataset.month);
-      });
+    document.getElementById('galleryPrev').addEventListener('click', () => {
+      if (galleryPage > 0) {
+        galleryPage -= 1;
+        renderGallery();
+      }
+    });
+
+    document.getElementById('galleryNext').addEventListener('click', () => {
+      if (galleryPage < galleryPageCount() - 1) {
+        galleryPage += 1;
+        renderGallery();
+      }
+    });
+
+    const photoLightbox = document.getElementById('photoLightbox');
+    const photoLightboxImg = document.getElementById('photoLightboxImg');
+    document.getElementById('galleryGrid').addEventListener('click', event => {
+      const item = event.target.closest('[data-photo]');
+      if (!item) return;
+      photoLightboxImg.src = item.dataset.photo;
+      photoLightbox.classList.add('open');
+    });
+    document.getElementById('photoLightboxClose').addEventListener('click', () => {
+      photoLightbox.classList.remove('open');
+      photoLightboxImg.src = '';
+    });
+    photoLightbox.addEventListener('click', event => {
+      if (event.target === photoLightbox) {
+        photoLightbox.classList.remove('open');
+        photoLightboxImg.src = '';
+      }
+    });
+
+    renderMonthCard();
+    renderGallery();
+
+    document.getElementById('monthCard').addEventListener('click', event => {
+      const button = event.target.closest('[data-month-step]');
+      if (!button || button.disabled) return;
+      const step = Number(button.dataset.monthStep);
+      const nextIndex = currentMonthIndex + step;
+      if (nextIndex >= 0 && nextIndex < monthOrder.length) {
+        currentMonthIndex = nextIndex;
+        renderMonthCard();
+      } else if (nextIndex >= monthOrder.length) {
+        const target = [...document.querySelectorAll('.page')].find(p => p.dataset.title === '年度影像展');
+        if (target) stage.scrollTo({ top: target.offsetTop, behavior: 'smooth' });
+      }
     });
 
     const quiz = [
       {
-        q: '你最难忘的舞台是？',
-        options: ['迎新晚会', '校庆 Live', '大艺展或比赛', '表彰大会'],
+        q: '排练和演出之间，你最珍惜的是哪一种时刻？',
+        options: ['第一次合排的默契', '上台前的紧张与期待', '谢幕时的掌声', '幕后一起扛过的疲惫'],
         scores: [2, 3, 4, 1]
       },
       {
@@ -606,28 +753,39 @@
 
     function goToPage(index) {
       const target = pages[Math.max(0, Math.min(index, pages.length - 1))];
-      const top = target.offsetTop - stage.scrollTop;
-      stage.scrollBy({ top, behavior: 'smooth' });
+      const top = target.offsetTop;
+      stage.scrollTo({ top, behavior: 'smooth' });
     }
 
+    let userMutedBgm = false;
     document.querySelectorAll('[data-next]').forEach(btn => {
       btn.addEventListener('click', () => {
         const current = pages.findIndex(p => p.classList.contains('active'));
+        if (current === 0 && bgm.paused && !userMutedBgm) {
+          bgm.play().catch(() => {});
+        }
         goToPage(current >= 0 ? current + 1 : 0);
       });
     });
 
-    const observer = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (!entry.isIntersecting) return;
-        pages.forEach(p => p.classList.remove('active'));
-        entry.target.classList.add('active');
-        const index = pages.indexOf(entry.target);
-        progress.style.width = `${((index + 1) / pages.length) * 100}%`;
-        if (index === 1) animateCounters();
+    let activePageIndex = 0;
+    function updateActivePage() {
+      const stageRect = stage.getBoundingClientRect();
+      const anchor = stageRect.top + Math.min(120, stageRect.height * 0.18);
+      let nextIndex = 0;
+      pages.forEach((page, index) => {
+        const rect = page.getBoundingClientRect();
+        if (rect.top <= anchor && rect.bottom > anchor) nextIndex = index;
       });
-    }, { root: stage, threshold: .55 });
-    pages.forEach(p => observer.observe(p));
+      if (nextIndex === activePageIndex) return;
+      activePageIndex = nextIndex;
+      pages.forEach((p, i) => p.classList.toggle('active', i === nextIndex));
+      progress.style.width = `${((nextIndex + 1) / pages.length) * 100}%`;
+      if (nextIndex === 1) animateCounters();
+    }
+    stage.addEventListener('scroll', updateActivePage, { passive: true });
+    window.addEventListener('resize', updateActivePage);
+    updateActivePage();
 
     let counted = false;
     function animateCounters() {
@@ -660,7 +818,7 @@
     });
 
     document.getElementById('savePoster').addEventListener('click', () => {
-      alert('Demo 中可先截图保存海报；正式版可接入 html2canvas 生成图片下载。');
+      alert('请直接截图保存这张专属年度音乐海报，分享给你的舞台搭子吧～');
     });
 
     const bgm = document.getElementById('bgm');
@@ -677,9 +835,10 @@
           await bgm.play();
         } catch (error) {
           soundBtn.textContent = '♪ 点击播放';
-          alert('背景音乐还未加载成功。请把《Seasons of Love》音频文件命名为 seasons-of-love.mp3，放在 index.html 同一文件夹中。');
+          alert('音频加载受限，请轻点右上角「♪ 音乐」重试播放。');
         }
       } else {
+        userMutedBgm = true;
         bgm.pause();
       }
     }
