@@ -1335,78 +1335,455 @@
         inset 0 0 0 5px rgba(244, 223, 170, .09);
     }
 
-    /* Page 7: Collector Annual Poster Card (with harmonized midnight-wine QR) */
-    .poster {
-      margin-top: 18px;
-      border-radius: 22px;
-      padding: 28px 22px 24px;
-      background:
-        radial-gradient(circle at 50% 0%, rgba(216, 181, 109, .14), transparent 52%),
-        linear-gradient(155deg, #1b1730 0%, #5a2031 56%, #130c18 100%);
-      border: 1px solid rgba(244, 223, 170, .4);
-      box-shadow:
-        0 26px 70px rgba(0, 0, 0, .5),
-        inset 0 1px 0 rgba(244, 223, 170, .2);
-      position: relative;
-      overflow: hidden;
-      text-align: center;
+    /* Page 9: Collector Annual Poster Studio (3 Art Templates × 5 Curated Palettes × Dual QR) */
+    .poster-studio-page {
+      padding-bottom: calc(48px + env(safe-area-inset-bottom, 0px));
     }
 
+    .poster-controls {
+      margin: 10px 0 14px;
+      display: grid;
+      gap: 9px;
+      flex-shrink: 0;
+    }
+
+    .poster-studio-page .btn-row {
+      flex-shrink: 0;
+    }
+
+    .poster-ctrl-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .poster-ctrl-label {
+      font-size: 11px;
+      letter-spacing: .12em;
+      color: rgba(244, 223, 170, .72);
+      flex-shrink: 0;
+    }
+
+    .poster-tpl-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .poster-tpl-btn {
+      appearance: none;
+      border: 1px solid rgba(244, 223, 170, .24);
+      background: rgba(255, 255, 255, .045);
+      color: rgba(246, 241, 232, .8);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 11.5px;
+      font-family: var(--font-serif);
+      letter-spacing: .04em;
+      cursor: pointer;
+      transition: border-color .22s ease, background-color .22s ease, color .22s ease, transform .2s ease;
+    }
+
+    .poster-tpl-btn.active {
+      border-color: var(--gold2);
+      background: rgba(132, 38, 58, .55);
+      color: #fff8ea;
+      box-shadow: 0 4px 14px rgba(125, 38, 56, .35);
+    }
+
+    .poster-palette-swatches {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .palette-swatch {
+      appearance: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(244, 223, 170, .4);
+      padding: 0;
+      cursor: pointer;
+      position: relative;
+      transition: transform .22s var(--ease-expo), box-shadow .22s ease, border-color .22s ease;
+    }
+
+    .palette-swatch.active {
+      transform: scale(1.16);
+      border-color: #fff4d8;
+      box-shadow: 0 0 0 2px rgba(244, 223, 170, .42), 0 4px 12px rgba(0, 0, 0, .45);
+    }
+
+    .palette-swatch--burgundy { background: linear-gradient(135deg, #251531, #6b2238 58%, #1d0d1a); }
+    .palette-swatch--midnight { background: linear-gradient(135deg, #101d3b, #233b66 58%, #0a1020); }
+    .palette-swatch--amber    { background: linear-gradient(135deg, #241812, #633b22 58%, #170f0b); }
+    .palette-swatch--rose     { background: linear-gradient(135deg, #2b1726, #6b384c 58%, #1d101b); }
+    .palette-swatch--parchment { background: linear-gradient(135deg, #f3e9d6, #e1d0b4 62%, #d4be9b); }
+
+    .poster {
+      --p-bg: radial-gradient(circle at 50% 0%, rgba(216, 181, 109, .16), transparent 52%), linear-gradient(155deg, #1b1730 0%, #5a2031 54%, #130c18 100%);
+      --p-border: rgba(244, 223, 170, .44);
+      --p-inner-border: rgba(244, 223, 170, .2);
+      --p-accent: #f4dfaa;
+      --p-accent-soft: rgba(244, 223, 170, .74);
+      --p-ink: #fff8ea;
+      --p-muted: rgba(246, 241, 232, .82);
+      --p-card: rgba(11, 8, 18, .34);
+      --p-card-border: rgba(244, 223, 170, .24);
+      --p-sprocket: rgba(10, 6, 14, .76);
+      margin-top: 2px;
+      border-radius: 20px;
+      padding: 22px 20px 18px;
+      background: var(--p-bg);
+      border: 1px solid var(--p-border);
+      box-shadow:
+        0 24px 66px rgba(0, 0, 0, .52),
+        inset 0 1px 0 rgba(255, 255, 255, .14);
+      position: relative;
+      overflow: hidden;
+      flex-shrink: 0;
+      text-align: center;
+      color: var(--p-ink);
+      transition: background .4s ease, border-color .35s ease, color .35s ease;
+    }
+
+    /* 5 Curated Palettes */
+    .poster[data-palette="midnight"] {
+      --p-bg: radial-gradient(circle at 50% 0%, rgba(186, 210, 246, .16), transparent 52%), linear-gradient(155deg, #0d162c 0%, #1e355e 52%, #090e1c 100%);
+      --p-border: rgba(226, 207, 166, .44);
+      --p-inner-border: rgba(212, 224, 245, .2);
+      --p-accent: #eddab0;
+      --p-accent-soft: rgba(237, 218, 176, .78);
+      --p-ink: #f8f5ee;
+      --p-muted: rgba(232, 238, 248, .82);
+      --p-card: rgba(7, 12, 26, .38);
+      --p-card-border: rgba(237, 218, 176, .24);
+    }
+
+    .poster[data-palette="amber"] {
+      --p-bg: radial-gradient(circle at 50% 0%, rgba(236, 193, 126, .18), transparent 52%), linear-gradient(155deg, #1f140f 0%, #56321e 52%, #130b08 100%);
+      --p-border: rgba(242, 210, 152, .45);
+      --p-inner-border: rgba(242, 210, 152, .22);
+      --p-accent: #f3d79e;
+      --p-accent-soft: rgba(243, 215, 158, .78);
+      --p-ink: #fff6e6;
+      --p-muted: rgba(246, 235, 218, .82);
+      --p-card: rgba(18, 10, 6, .38);
+      --p-card-border: rgba(243, 215, 158, .26);
+    }
+
+    .poster[data-palette="rose"] {
+      --p-bg: radial-gradient(circle at 50% 0%, rgba(245, 214, 206, .16), transparent 52%), linear-gradient(155deg, #271525 0%, #613044 52%, #190d18 100%);
+      --p-border: rgba(243, 218, 194, .44);
+      --p-inner-border: rgba(243, 218, 194, .2);
+      --p-accent: #f3dac2;
+      --p-accent-soft: rgba(243, 218, 194, .78);
+      --p-ink: #fff6f1;
+      --p-muted: rgba(248, 236, 234, .82);
+      --p-card: rgba(20, 9, 18, .36);
+      --p-card-border: rgba(243, 218, 194, .24);
+    }
+
+    .poster[data-palette="parchment"] {
+      --p-bg:
+        radial-gradient(circle at 50% 0%, rgba(255, 252, 244, .65), transparent 54%),
+        repeating-linear-gradient(0deg, rgba(114, 35, 55, .022) 0 2px, transparent 2px 6px),
+        linear-gradient(155deg, #f3ead8 0%, #e7d8be 55%, #dcc6a3 100%);
+      --p-border: rgba(118, 34, 56, .48);
+      --p-inner-border: rgba(118, 34, 56, .22);
+      --p-accent: #7a2238;
+      --p-accent-soft: rgba(102, 34, 52, .8);
+      --p-ink: #2c101b;
+      --p-muted: rgba(58, 26, 37, .82);
+      --p-card: rgba(255, 250, 240, .54);
+      --p-card-border: rgba(118, 34, 56, .24);
+      --p-sprocket: rgba(74, 24, 39, .72);
+      box-shadow:
+        0 24px 60px rgba(0, 0, 0, .42),
+        inset 0 1px 0 rgba(255, 255, 255, .65);
+    }
+
+    /* Decorative frame overlay */
     .poster::before {
       content: "";
       position: absolute;
-      inset: 9px;
-      border: 1px solid rgba(244, 223, 170, .2);
-      border-radius: 15px;
+      inset: 8px;
+      border: 1px solid var(--p-inner-border);
+      border-radius: 13px;
       pointer-events: none;
+      z-index: 1;
     }
 
-    .poster::after {
-      content: "♪";
+    /* Template 1: Vinyl Playbill — subtle grooved vinyl arc at top */
+    .poster-vinyl-arc {
+      display: none;
       position: absolute;
-      right: -14px;
-      bottom: -34px;
-      font-size: 148px;
-      color: rgba(244, 223, 170, .065);
+      top: -64px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 170px;
+      height: 170px;
+      border-radius: 50%;
+      background: repeating-radial-gradient(circle, rgba(255, 255, 255, .04) 0 1px, transparent 2px 5px);
+      border: 1px solid var(--p-inner-border);
+      opacity: .65;
       pointer-events: none;
+      z-index: 0;
     }
 
-    .poster .small {
-      font-family: var(--font-en-display);
-      color: var(--gold2);
-      letter-spacing: .2em;
-      font-size: 10.5px;
+    .poster[data-template="vinyl"] .poster-vinyl-arc { display: block; }
+
+    /* Template 2: 35mm Cinema Film — left & right film sprockets + left-aligned editorial layout */
+    .poster-film-strip {
+      display: none;
+      position: absolute;
+      top: 12px;
+      bottom: 12px;
+      width: 10px;
+      background-image: repeating-linear-gradient(
+        180deg,
+        var(--p-sprocket) 0 9px,
+        transparent 9px 18px
+      );
+      border-radius: 2px;
+      pointer-events: none;
+      z-index: 2;
+      opacity: .85;
+    }
+    .poster-film-strip--l { left: 6px; }
+    .poster-film-strip--r { right: 6px; }
+
+    .poster[data-template="film"] {
+      padding: 20px 26px 18px;
+      text-align: left;
+    }
+    .poster[data-template="film"]::before {
+      left: 20px;
+      right: 20px;
+      border-radius: 6px;
+    }
+    .poster[data-template="film"] .poster-film-strip { display: block; }
+    .poster[data-template="film"] .poster-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+    }
+    .poster[data-template="film"] .ornament-rule { display: none; }
+    .poster[data-template="film"] .poster-identity-title {
+      font-size: 29px;
+      margin: 6px 0 6px;
+    }
+    .poster[data-template="film"] .poster-wish-box {
+      border-left: 2.5px solid var(--p-accent);
+      border-radius: 6px 12px 12px 6px;
     }
 
-    .poster h3 {
+    /* Template 3: Gilded Letterpress — wax seal stamp + stationery note box */
+    .poster-wax-stamp {
+      display: none;
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1.2px solid var(--p-accent);
+      background: radial-gradient(circle at 35% 30%, rgba(164, 48, 72, .88), rgba(86, 20, 38, .92));
+      color: #fae8be;
       font-family: var(--font-serif);
-      font-size: 32px;
-      line-height: 1.32;
-      margin: 14px 0 12px;
-      color: #fff8ea;
+      font-size: 10px;
+      line-height: 1.15;
+      letter-spacing: .06em;
+      place-items: center;
+      text-align: center;
+      transform: rotate(10deg);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, .34), inset 0 0 0 3px rgba(244, 223, 170, .18);
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .poster[data-template="letterpress"] .poster-wax-stamp { display: grid; }
+    .poster[data-template="letterpress"] .poster-wish-box {
+      border-style: dashed;
+      border-radius: 10px;
+    }
+
+    .poster > *:not(.poster-vinyl-arc):not(.poster-film-strip):not(.poster-wax-stamp) {
+      position: relative;
+      z-index: 2;
+    }
+
+    .poster-head .small {
+      font-family: var(--font-en-display);
+      color: var(--p-accent);
+      letter-spacing: .18em;
+      font-size: 9.5px;
+    }
+
+    .poster-head .org {
+      font-family: var(--font-serif);
+      font-size: 11px;
+      color: var(--p-accent-soft);
+      letter-spacing: .12em;
+      margin-top: 3px;
+    }
+
+    /* Hero section (largest visual weight): Identity + 2027 Wish Danmaku */
+    .poster-hero {
+      margin: 10px 0 11px;
+    }
+
+    .poster-hero-kicker {
+      font-family: var(--font-en-display);
+      font-size: 9px;
+      letter-spacing: .2em;
+      color: var(--p-accent-soft);
+      margin-bottom: 3px;
+    }
+
+    .poster-identity-title {
+      font-family: var(--font-serif);
+      font-size: 31px;
+      line-height: 1.24;
+      margin: 4px 0 6px;
+      color: var(--p-ink);
+      letter-spacing: .08em;
+      font-weight: 600;
+    }
+
+    .poster-identity-desc {
+      font-family: var(--font-kaiti);
+      color: var(--p-muted);
+      font-size: 13px;
+      line-height: 1.68;
+      margin: 0 0 11px;
+    }
+
+    .poster-wish-box {
+      background: var(--p-card);
+      border: 1px solid var(--p-card-border);
+      border-radius: 13px;
+      padding: 11px 13px 10px;
+      text-align: left;
+    }
+
+    .poster-wish-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-en-display);
+      font-size: 9px;
+      letter-spacing: .16em;
+      color: var(--p-accent);
+      margin-bottom: 5px;
+    }
+
+    .poster-wish-edit {
+      appearance: none;
+      background: none;
+      border: 0;
+      padding: 0;
+      color: var(--p-accent);
+      font-family: var(--font-sans);
+      font-size: 10.5px;
+      letter-spacing: .04em;
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      opacity: .88;
+    }
+
+    .poster-wish-quote {
+      font-family: var(--font-kaiti);
+      font-size: 14px;
+      line-height: 1.65;
+      color: var(--p-ink);
+      margin: 0;
+      word-break: break-word;
+    }
+
+    .poster-wish-author {
+      margin-top: 5px;
+      text-align: right;
+      font-family: var(--font-serif);
+      font-size: 11px;
+      color: var(--p-accent-soft);
       letter-spacing: .06em;
     }
 
-    .poster p {
-      color: rgba(246, 241, 232, .8);
-      font-size: 13px;
-      line-height: 1.88;
-      margin-bottom: 10px;
+    /* Compact recap summary strip from previous pages */
+    .poster-recap {
+      margin: 10px 0 12px;
+      padding: 9px 10px 8px;
+      border-top: 1px solid var(--p-inner-border);
+      border-bottom: 1px solid var(--p-inner-border);
+    }
+
+    .poster-recap-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      text-align: center;
+      margin-bottom: 7px;
+    }
+
+    .poster-recap-stat strong {
+      display: block;
+      font-family: var(--font-en-editorial);
+      font-size: 20px;
+      line-height: 1.05;
+      color: var(--p-accent);
+      font-weight: 600;
+    }
+
+    .poster-recap-stat span {
+      font-size: 10px;
+      color: var(--p-muted);
+      letter-spacing: .04em;
+    }
+
+    .poster-recap-line {
+      font-family: var(--font-serif);
+      font-size: 11px;
+      line-height: 1.62;
+      color: var(--p-muted);
+      margin: 0;
+      text-align: center;
+    }
+
+    /* Dual QR codes side by side at bottom */
+    .poster-qrs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      align-items: start;
+      margin-top: 10px;
+    }
+
+    .poster-qr-unit {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
     }
 
     .qr {
-      width: 122px;
-      height: 122px;
-      margin: 16px auto 10px;
-      border-radius: 14px;
+      width: 86px;
+      height: 86px;
+      margin: 0;
+      border-radius: 11px;
       background: #2b0f1d;
       padding: 0;
       display: grid;
       place-items: center;
       overflow: hidden;
       box-shadow:
-        0 14px 34px rgba(0, 0, 0, .46),
-        0 0 0 1px rgba(244, 223, 170, .34);
+        0 10px 24px rgba(0, 0, 0, .36),
+        0 0 0 1px var(--p-border);
     }
 
     .qr img {
@@ -1414,6 +1791,24 @@
       height: 100%;
       object-fit: contain;
       display: block;
+    }
+
+    .poster-qr-cap {
+      font-size: 10px;
+      line-height: 1.35;
+      color: var(--p-accent-soft);
+      letter-spacing: .04em;
+      text-align: center;
+    }
+
+    .poster-foot-url {
+      margin-top: 8px;
+      font-family: var(--font-en-editorial);
+      font-size: 10px;
+      letter-spacing: .12em;
+      color: var(--p-accent-soft);
+      opacity: .72;
+      text-align: center;
     }
 
     /* Downloadable Poster Preview Modal */
@@ -1698,9 +2093,10 @@
       .month-row .name { font-size: 14px; }
       .month-switch { margin-top: 12px; }
       .month-switch button { padding: 10px 6px; }
-      .poster { padding: 24px 20px 22px; }
-      .poster .badge { font-size: 28px; margin: 12px 0 6px; }
-      .qr { width: 100px; height: 100px; margin: 14px auto 8px; }
+      .poster { padding: 18px 16px 15px; }
+      .poster[data-template="film"] { padding: 18px 23px 15px; }
+      .poster-identity-title { font-size: 27px; }
+      .qr { width: 78px; height: 78px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -1891,27 +2287,7 @@
         <div class="quiz-card fade-up" id="quizCard"></div>
       </article>
 
-      <article class="page" data-title="年度海报" data-num="07">
-        <p class="eyebrow fade-up">YOUR ANNUAL POSTER</p>
-        <h2 class="fade-up">这是属于你的<br>年度音乐记忆。</h2>
-        <div class="poster fade-up" id="poster">
-          <div class="small">FOUR SEASONS MUSICAL · 2026</div>
-          <div class="ornament-rule" aria-hidden="true"><span>✦</span></div>
-          <h3 id="posterTitle">年度合唱者</h3>
-          <p id="posterText">你让声音汇聚成河，也让每一次合唱都有了温度。</p>
-          <p>我们的舞台足迹，从春到冬<br>热爱不停，旋律不止。</p>
-          <div class="qr" aria-label="上海电力大学四季音乐剧团二维码">
-            <img id="posterQrImg" src="./media/qr-fourseasons-2026.png" alt="上海电力大学四季音乐剧团二维码" />
-          </div>
-          <p style="text-align:center;font-size:11px;color:rgba(244,223,170,.72);margin-bottom:0;letter-spacing:.08em;">关注上海电力大学四季音乐剧团</p>
-        </div>
-        <div class="btn-row fade-up">
-          <button class="btn" id="savePoster" type="button">保存年度海报</button>
-          <button class="btn ghost" data-next type="button">继续写下愿望</button>
-        </div>
-      </article>
-
-      <article class="page tall wish-page" data-title="写给2027" data-num="08">
+      <article class="page tall wish-page" data-title="写给2027" data-num="07">
         <p class="eyebrow fade-up">TO 2027 · LEAVE A WISH</p>
         <h2 class="fade-up">送给 2027 年的自己。</h2>
         <p class="lead fade-up">把此刻的期待写成一条弹幕，让它穿过时间，在下一个四季再次响起。</p>
@@ -1930,6 +2306,9 @@
             <button class="btn" id="sendWish" type="button">发射弹幕</button>
             <button class="btn ghost" id="clearWish" type="button">清空输入</button>
           </div>
+          <div style="margin-top:10px;text-align:center;">
+            <button class="poster-wish-edit" id="wishToPosterBtn" type="button" style="font-size:12px;color:rgba(244,223,170,.76);">发射后将自动印入终章年度海报 · 立即前往 →</button>
+          </div>
           <div class="admin-panel" id="adminPanel">
             <div style="display:flex;gap:8px;">
               <input class="wish-input" id="adminTokenInput" type="password" placeholder="管理员口令" style="min-height:38px;padding:6px 10px;font-size:16px;" />
@@ -1940,17 +2319,101 @@
         </div>
       </article>
 
-      <article class="page" data-title="收尾" data-num="09">
+      <article class="page" data-title="收尾" data-num="08">
         <div class="end-mark fade-up">♪</div>
         <p class="eyebrow fade-up">TO NEXT SEASON</p>
         <h2 class="fade-up">这一年的旋律暂时落幕，<br>但热爱不会停。</h2>
         <div class="ornament-rule fade-up" aria-hidden="true" style="max-width:180px;"><span>✦</span></div>
         <p class="lead fade-up" style="margin-top:14px;">下一个四季，我们继续以声为伴，艺路同行。</p>
         <div class="btn-row fade-up">
-          <button class="btn" id="restart" type="button">重新回顾</button>
+          <button class="btn" data-next type="button">领取专属年度海报</button>
           <button class="btn ghost" id="shareBtn" type="button">分享年报</button>
         </div>
-        <div class="hint">上海电力大学四季音乐剧团 · 2026 年度音乐报告</div>
+        <div class="hint">向上滑动，定制并珍藏你的 2026 年度海报</div>
+      </article>
+
+      <article class="page tall poster-studio-page" data-title="年度海报" data-num="09">
+        <p class="eyebrow fade-up">YOUR ANNUAL POSTER</p>
+        <h2 class="fade-up" style="margin-bottom:8px;">这是属于你的<br>年度音乐记忆。</h2>
+
+        <div class="poster-controls fade-up" aria-label="自定义海报风格与配色">
+          <div class="poster-ctrl-row">
+            <span class="poster-ctrl-label">风格</span>
+            <div class="poster-tpl-pills" id="posterTplPills">
+              <button type="button" class="poster-tpl-btn active" data-tpl="vinyl">黑胶典藏</button>
+              <button type="button" class="poster-tpl-btn" data-tpl="film">35mm 胶片</button>
+              <button type="button" class="poster-tpl-btn" data-tpl="letterpress">岁末信笺</button>
+            </div>
+          </div>
+          <div class="poster-ctrl-row">
+            <span class="poster-ctrl-label">配色</span>
+            <div class="poster-palette-swatches" id="posterPaletteSwatches">
+              <button type="button" class="palette-swatch palette-swatch--burgundy active" data-palette="burgundy" title="勃艮第丝绒" aria-label="勃艮第丝绒"></button>
+              <button type="button" class="palette-swatch palette-swatch--midnight" data-palette="midnight" title="午夜蓝调" aria-label="午夜蓝调"></button>
+              <button type="button" class="palette-swatch palette-swatch--amber" data-palette="amber" title="琥珀黑胶" aria-label="琥珀黑胶"></button>
+              <button type="button" class="palette-swatch palette-swatch--rose" data-palette="rose" title="暮玫瑰雾" aria-label="暮玫瑰雾"></button>
+              <button type="button" class="palette-swatch palette-swatch--parchment" data-palette="parchment" title="古卷宣纸" aria-label="古卷宣纸"></button>
+            </div>
+          </div>
+        </div>
+
+        <div class="poster fade-up" id="poster" data-template="vinyl" data-palette="burgundy">
+          <div class="poster-vinyl-arc" aria-hidden="true"></div>
+          <div class="poster-film-strip poster-film-strip--l" aria-hidden="true"></div>
+          <div class="poster-film-strip poster-film-strip--r" aria-hidden="true"></div>
+          <div class="poster-wax-stamp" aria-hidden="true"><span>四季<br>2026</span></div>
+
+          <div class="poster-head">
+            <div class="small">FOUR SEASONS MUSICAL · 2026</div>
+            <div class="org">上海电力大学 · 校四季音乐剧团</div>
+          </div>
+          <div class="ornament-rule" aria-hidden="true" style="margin:9px 0 4px;"><span>✦</span></div>
+
+          <div class="poster-hero">
+            <div class="poster-hero-kicker">MY 2026 STAGE IDENTITY</div>
+            <h3 class="poster-identity-title" id="posterTitle">年度合唱者</h3>
+            <p class="poster-identity-desc" id="posterText">你让声音汇聚成河，也让每一次合唱都有了温度。</p>
+
+            <div class="poster-wish-box">
+              <div class="poster-wish-label">
+                <span>✦ TO 2027 · MY WISH</span>
+                <button type="button" class="poster-wish-edit" id="editWishLink">去写弹幕</button>
+              </div>
+              <p class="poster-wish-quote" id="posterWishText">“愿 2027 年的我们，依旧能让歌声穿过四季，让所有热爱都有回响。”</p>
+              <div class="poster-wish-author" id="posterWishAuthor">—— 四季舞台搭子</div>
+            </div>
+          </div>
+
+          <div class="poster-recap">
+            <div class="poster-recap-stats">
+              <div class="poster-recap-stat"><strong>30</strong><span>场舞台足迹</span></div>
+              <div class="poster-recap-stat"><strong>3</strong><span>场期末展演</span></div>
+              <div class="poster-recap-stat"><strong>3–12月</strong><span>全年热爱</span></div>
+            </div>
+            <p class="poster-recap-line">从五四春日舞台到《失重声波乐园》《第二人生剧场》<br>40 帧定格瞬间 · 心之所向，步履所往</p>
+          </div>
+
+          <div class="poster-qrs">
+            <div class="poster-qr-unit">
+              <div class="qr" aria-label="上海电力大学四季音乐剧团公众号二维码">
+                <img id="posterQrImg" src="./media/qr-fourseasons-2026.png" alt="上海电力大学四季音乐剧团公众号二维码" />
+              </div>
+              <span class="poster-qr-cap">四季音乐剧团公众号</span>
+            </div>
+            <div class="poster-qr-unit">
+              <div class="qr" aria-label="2026年度音乐报告网站二维码">
+                <img id="posterSiteQrImg" src="./media/qr-report-site-2026.png" alt="2026年度音乐报告网站二维码" />
+              </div>
+              <span class="poster-qr-cap">扫码重温年度报告</span>
+            </div>
+          </div>
+          <div class="poster-foot-url">2026report.season-musical.com.cn</div>
+        </div>
+
+        <div class="btn-row fade-up" style="margin-top:14px;">
+          <button class="btn" id="savePoster" type="button">保存高清年度海报</button>
+          <button class="btn ghost" id="restart" type="button">重新回顾</button>
+        </div>
       </article>
     </section>
     <div class="stage-toast" id="stageToast" role="status" aria-live="polite"></div>
@@ -1978,7 +2441,7 @@
     </div>
   </div>
 
-  <audio id="bgm" preload="metadata" loop>
+  <audio id="bgm" preload="auto" loop playsinline webkit-playsinline autoplay>
     <source src="./seasons-of-love.mp3" type="audio/mpeg">
     您的浏览器不支持音频播放。
   </audio>
@@ -2412,7 +2875,7 @@
         railDots.forEach((d, i) => d.classList.toggle('active', i === nextIndex));
 
         if (nextIndex === 1) animateCounters();
-        if (nextIndex === 7) startDanmakuLoop();
+        if (nextIndex === 6) startDanmakuLoop();
         else stopDanmakuLoop();
       }
 
@@ -2735,6 +3198,72 @@
       }, 170);
     }
 
+    const identityKey = 'four-seasons-identity-2026';
+    const myWishKey = 'four-seasons-my-wish-2027';
+    let userIdentity = {
+      title: '年度合唱者',
+      text: '你让声音汇聚成河，也让每一次合唱都有了温度。'
+    };
+    let userMyWish = null;
+
+    try {
+      const savedId = JSON.parse(localStorage.getItem(identityKey) || 'null');
+      if (savedId && savedId.title && savedId.text) userIdentity = savedId;
+    } catch {}
+    try {
+      const savedW = JSON.parse(localStorage.getItem(myWishKey) || 'null');
+      if (savedW && savedW.text) userMyWish = savedW;
+    } catch {}
+
+    const posterEl = document.getElementById('poster');
+    const posterTitleEl = document.getElementById('posterTitle');
+    const posterTextEl = document.getElementById('posterText');
+    const posterWishTextEl = document.getElementById('posterWishText');
+    const posterWishAuthorEl = document.getElementById('posterWishAuthor');
+    const editWishLink = document.getElementById('editWishLink');
+    let posterTemplate = 'vinyl';
+    let posterPalette = 'burgundy';
+
+    function syncPosterPreview() {
+      if (posterTitleEl) posterTitleEl.textContent = userIdentity.title;
+      if (posterTextEl) posterTextEl.textContent = userIdentity.text;
+      if (posterWishTextEl && posterWishAuthorEl) {
+        if (userMyWish && userMyWish.text) {
+          posterWishTextEl.textContent = `“${userMyWish.text}”`;
+          posterWishAuthorEl.textContent = `—— ${userMyWish.name || '四季舞台搭子'}`;
+          if (editWishLink) editWishLink.textContent = '修改弹幕';
+        } else {
+          posterWishTextEl.textContent = '“愿 2027 年的我们，依旧能让歌声穿过四季，让所有热爱都有回响。”';
+          posterWishAuthorEl.textContent = '—— 四季舞台搭子';
+          if (editWishLink) editWishLink.textContent = '去写弹幕';
+        }
+      }
+      if (posterEl) {
+        posterEl.dataset.template = posterTemplate;
+        posterEl.dataset.palette = posterPalette;
+      }
+    }
+
+    document.getElementById('posterTplPills').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-tpl]');
+      if (!btn) return;
+      posterTemplate = btn.dataset.tpl;
+      document.querySelectorAll('#posterTplPills .poster-tpl-btn').forEach(b => b.classList.toggle('active', b === btn));
+      syncPosterPreview();
+    });
+
+    document.getElementById('posterPaletteSwatches').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-palette]');
+      if (!btn) return;
+      posterPalette = btn.dataset.palette;
+      document.querySelectorAll('#posterPaletteSwatches .palette-swatch').forEach(b => b.classList.toggle('active', b === btn));
+      syncPosterPreview();
+    });
+
+    if (editWishLink) editWishLink.addEventListener('click', () => goToPage(6));
+    const wishToPosterBtn = document.getElementById('wishToPosterBtn');
+    if (wishToPosterBtn) wishToPosterBtn.addEventListener('click', () => goToPage(8));
+
     function renderResult() {
       let title = '年度合唱者';
       let text = '你让声音汇聚成河，也让每一次合唱都有了温度。';
@@ -2748,8 +3277,10 @@
         title = '成长新星';
         text = '从第一次紧张，到下一次从容，你一直在发光。';
       }
-      document.getElementById('posterTitle').textContent = title;
-      document.getElementById('posterText').textContent = text;
+      userIdentity = { title, text };
+      try { localStorage.setItem(identityKey, JSON.stringify(userIdentity)); } catch {}
+      syncPosterPreview();
+
       quizCard.classList.add('is-switching');
       setTimeout(() => {
         quizCard.innerHTML = `
@@ -2757,14 +3288,18 @@
             <div class="result-badge">${title}</div>
             <div class="q-title">你的年度音乐人格已生成</div>
             <p class="lead">${text}</p>
-            <button type="button" class="btn" id="goPoster">查看年度海报</button>
+            <div class="btn-row" style="justify-content:center;margin-top:14px;">
+              <button type="button" class="btn" id="goWishFromQuiz">去写 2027 愿望</button>
+              <button type="button" class="btn ghost" id="goPosterFromQuiz">直达年度海报</button>
+            </div>
           </div>
         `;
-        // Fixed index: Page 6 is 年度海报 (0-indexed)!
-        document.getElementById('goPoster').addEventListener('click', () => goToPage(6));
+        document.getElementById('goWishFromQuiz').addEventListener('click', () => goToPage(6));
+        document.getElementById('goPosterFromQuiz').addEventListener('click', () => goToPage(8));
         requestAnimationFrame(() => quizCard.classList.remove('is-switching'));
       }, 170);
     }
+    syncPosterPreview();
     renderQuestion();
 
     // Native high-res Canvas collector poster generator (0 external CDN dependencies)
@@ -2817,17 +3352,18 @@
       });
     }
 
-    function wrapPosterText(ctx, text, maxW) {
+    function wrapPosterText(ctx, text, maxW, maxLines = 3) {
       const trimmed = String(text || '').trim();
       if (!trimmed) return [];
       if (ctx.measureText(trimmed).width <= maxW) return [trimmed];
-      // Prefer balanced split at Chinese comma / pause so no orphan characters occur
-      const commaIdx = trimmed.indexOf('，');
-      if (commaIdx > 2 && commaIdx < trimmed.length - 3) {
-        const a = trimmed.slice(0, commaIdx + 1);
-        const b = trimmed.slice(commaIdx + 1);
-        if (ctx.measureText(a).width <= maxW && ctx.measureText(b).width <= maxW) {
-          return [a, b];
+      if (maxLines === 2) {
+        const commaIdx = trimmed.indexOf('，');
+        if (commaIdx > 2 && commaIdx < trimmed.length - 3) {
+          const a = trimmed.slice(0, commaIdx + 1);
+          const b = trimmed.slice(commaIdx + 1);
+          if (ctx.measureText(a).width <= maxW && ctx.measureText(b).width <= maxW) {
+            return [a, b];
+          }
         }
       }
       const forbiddenStart = new Set(['，', '。', '、', '！', '？', '：', '；', '）', '》', '”']);
@@ -2848,137 +3384,400 @@
         }
       }
       if (cur) lines.push(cur);
-      return lines.slice(0, 3);
+      if (lines.length > maxLines) {
+        const clipped = lines.slice(0, maxLines);
+        clipped[maxLines - 1] = clipped[maxLines - 1].slice(0, -1) + '…';
+        return clipped;
+      }
+      return lines;
     }
 
+    const POSTER_PALETTES = {
+      burgundy: {
+        bgStops: ['#1b1730', '#5a2031', '#130c18'],
+        glow: 'rgba(244, 223, 170, 0.22)',
+        border: 'rgba(244, 223, 170, 0.54)',
+        innerBorder: 'rgba(244, 223, 170, 0.24)',
+        accent: '#f4dfaa',
+        accentSoft: 'rgba(244, 223, 170, 0.78)',
+        ink: '#fff8ea',
+        muted: 'rgba(246, 241, 232, 0.84)',
+        cardFill: 'rgba(11, 8, 18, 0.38)',
+        cardBorder: 'rgba(244, 223, 170, 0.28)',
+        sprocket: 'rgba(10, 6, 14, 0.78)',
+        qrBg: '#2b0f1d',
+        light: false
+      },
+      midnight: {
+        bgStops: ['#0d162c', '#1e355e', '#090e1c'],
+        glow: 'rgba(186, 210, 246, 0.22)',
+        border: 'rgba(237, 218, 176, 0.52)',
+        innerBorder: 'rgba(212, 224, 245, 0.24)',
+        accent: '#eddab0',
+        accentSoft: 'rgba(237, 218, 176, 0.8)',
+        ink: '#f8f5ee',
+        muted: 'rgba(232, 238, 248, 0.85)',
+        cardFill: 'rgba(7, 12, 26, 0.44)',
+        cardBorder: 'rgba(237, 218, 176, 0.28)',
+        sprocket: 'rgba(5, 9, 18, 0.82)',
+        qrBg: '#1c1226',
+        light: false
+      },
+      amber: {
+        bgStops: ['#1f140f', '#56321e', '#130b08'],
+        glow: 'rgba(236, 193, 126, 0.24)',
+        border: 'rgba(243, 215, 158, 0.54)',
+        innerBorder: 'rgba(243, 215, 158, 0.24)',
+        accent: '#f3d79e',
+        accentSoft: 'rgba(243, 215, 158, 0.8)',
+        ink: '#fff6e6',
+        muted: 'rgba(246, 235, 218, 0.85)',
+        cardFill: 'rgba(18, 10, 6, 0.42)',
+        cardBorder: 'rgba(243, 215, 158, 0.3)',
+        sprocket: 'rgba(12, 6, 3, 0.82)',
+        qrBg: '#2b0f1d',
+        light: false
+      },
+      rose: {
+        bgStops: ['#271525', '#613044', '#190d18'],
+        glow: 'rgba(245, 214, 206, 0.22)',
+        border: 'rgba(243, 218, 194, 0.52)',
+        innerBorder: 'rgba(243, 218, 194, 0.24)',
+        accent: '#f3dac2',
+        accentSoft: 'rgba(243, 218, 194, 0.8)',
+        ink: '#fff6f1',
+        muted: 'rgba(248, 236, 234, 0.84)',
+        cardFill: 'rgba(20, 9, 18, 0.4)',
+        cardBorder: 'rgba(243, 218, 194, 0.28)',
+        sprocket: 'rgba(14, 6, 13, 0.8)',
+        qrBg: '#2b0f1d',
+        light: false
+      },
+      parchment: {
+        bgStops: ['#f4ecdb', '#e7d8be', '#dcc6a3'],
+        glow: 'rgba(255, 252, 245, 0.72)',
+        border: 'rgba(118, 34, 56, 0.58)',
+        innerBorder: 'rgba(118, 34, 56, 0.26)',
+        accent: '#7a2238',
+        accentSoft: 'rgba(102, 34, 52, 0.84)',
+        ink: '#2b101b',
+        muted: 'rgba(58, 26, 37, 0.84)',
+        cardFill: 'rgba(255, 250, 240, 0.62)',
+        cardBorder: 'rgba(118, 34, 56, 0.28)',
+        sprocket: 'rgba(74, 24, 39, 0.78)',
+        qrBg: '#2b0f1d',
+        light: true
+      }
+    };
+
     async function renderCollectorPosterPng() {
-      const qrImg = document.getElementById('posterQrImg');
+      const qrOfficial = document.getElementById('posterQrImg');
+      const qrSite = document.getElementById('posterSiteQrImg');
       await Promise.allSettled([
         document.fonts ? document.fonts.ready : Promise.resolve(),
-        ensureImageLoaded(qrImg),
+        ensureImageLoaded(qrOfficial),
+        ensureImageLoaded(qrSite),
       ]);
 
+      const pal = POSTER_PALETTES[posterPalette] || POSTER_PALETTES.burgundy;
+      const tpl = posterTemplate || 'vinyl';
+
       const W = 900;
-      const H = 1360;
+      const H = 1560;
       const canvas = document.createElement('canvas');
       canvas.width = W;
       canvas.height = H;
       const ctx = canvas.getContext('2d');
 
-      const bg = ctx.createLinearGradient(0, 0, W * 0.45, H);
-      bg.addColorStop(0, '#18152c');
-      bg.addColorStop(0.52, '#5a1e30');
-      bg.addColorStop(1, '#110b16');
+      // 1. Base gradient + spotlight glow
+      const bg = ctx.createLinearGradient(0, 0, W * 0.42, H);
+      bg.addColorStop(0, pal.bgStops[0]);
+      bg.addColorStop(0.54, pal.bgStops[1]);
+      bg.addColorStop(1, pal.bgStops[2]);
       ctx.fillStyle = bg;
       ctx.fillRect(0, 0, W, H);
 
-      const glow = ctx.createRadialGradient(W * 0.5, H * 0.24, 30, W * 0.5, H * 0.24, 460);
-      glow.addColorStop(0, 'rgba(244, 223, 170, 0.22)');
+      const glow = ctx.createRadialGradient(W * 0.5, H * 0.18, 30, W * 0.5, H * 0.18, 520);
+      glow.addColorStop(0, pal.glow);
       glow.addColorStop(1, 'transparent');
       ctx.fillStyle = glow;
       ctx.fillRect(0, 0, W, H);
 
-      ctx.strokeStyle = 'rgba(244, 223, 170, 0.55)';
-      ctx.lineWidth = 2;
-      ctx.strokeRect(42, 42, W - 84, H - 84);
-      ctx.strokeStyle = 'rgba(244, 223, 170, 0.24)';
-      ctx.lineWidth = 1;
-      ctx.strokeRect(56, 56, W - 112, H - 112);
-
-      [[76, 76], [W - 76, 76], [76, H - 76], [W - 76, H - 76]].forEach(([x, y]) => {
-        drawStar(ctx, x, y, 8, 2.5, '#f4dfaa');
-      });
-
+      // Subtle paper fiber lines for parchment / editorial grain
       ctx.save();
-      ctx.fillStyle = 'rgba(244, 223, 170, 0.06)';
-      ctx.font = '320px Georgia, serif';
-      ctx.textAlign = 'right';
-      ctx.fillText('♪', W - 54, H - 86);
+      ctx.strokeStyle = pal.light ? 'rgba(114, 35, 55, 0.032)' : 'rgba(255, 255, 255, 0.016)';
+      ctx.lineWidth = 1;
+      for (let y = 0; y < H; y += 8) {
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(W, y);
+        ctx.stroke();
+      }
       ctx.restore();
 
-      ctx.textAlign = 'center';
-      ctx.fillStyle = '#e6c590';
-      ctx.font = '600 22px "Cinzel", Georgia, serif';
-      ctx.fillText('ANNUAL MUSIC REPORT  ·  2026', W / 2, 134);
+      // 2. Template-specific theatrical ornaments & borders
+      const isFilm = tpl === 'film';
+      const frameX = isFilm ? 68 : 38;
+      const frameW = W - frameX * 2;
 
-      ctx.fillStyle = 'rgba(246, 241, 232, 0.82)';
-      ctx.font = '500 26px "Songti SC", "STSong", serif';
-      ctx.fillText('上海电力大学 · 校四季音乐剧团', W / 2, 184);
+      if (tpl === 'vinyl') {
+        // Grooved vinyl disc arc peeking from top center
+        ctx.save();
+        const vx = W / 2, vy = -120;
+        for (let rad = 160; rad <= 320; rad += 14) {
+          ctx.beginPath();
+          ctx.arc(vx, vy, rad, 0, Math.PI * 2);
+          ctx.strokeStyle = pal.light ? 'rgba(118, 34, 56, 0.08)' : 'rgba(244, 223, 170, 0.08)';
+          ctx.lineWidth = 1.5;
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
 
-      ctx.strokeStyle = 'rgba(244, 223, 170, 0.36)';
-      ctx.lineWidth = 1;
-      ctx.beginPath();
-      ctx.moveTo(160, 226);
-      ctx.lineTo(W / 2 - 22, 226);
-      ctx.moveTo(W / 2 + 22, 226);
-      ctx.lineTo(W - 160, 226);
+      if (isFilm) {
+        // 35mm Cinema film sprocket holes down both left & right edges
+        ctx.save();
+        ctx.fillStyle = pal.sprocket;
+        for (let sy = 44; sy < H - 56; sy += 66) {
+          roundedRectPath(ctx, 20, sy, 28, 40, 6);
+          ctx.fill();
+          roundedRectPath(ctx, W - 48, sy, 28, 40, 6);
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+
+      // Outer & inner theatrical frames
+      ctx.strokeStyle = pal.border;
+      ctx.lineWidth = 2;
+      roundedRectPath(ctx, frameX, 38, frameW, H - 76, isFilm ? 12 : 26);
       ctx.stroke();
-      drawStar(ctx, W / 2, 226, 8, 2.4, '#f4dfaa');
 
-      const title = document.getElementById('posterTitle').textContent || '年度合唱者';
-      const desc = document.getElementById('posterText').textContent || '';
+      ctx.strokeStyle = pal.innerBorder;
+      ctx.lineWidth = 1;
+      roundedRectPath(ctx, frameX + 14, 52, frameW - 28, H - 104, isFilm ? 8 : 18);
+      ctx.stroke();
 
-      ctx.fillStyle = '#d8b56d';
+      if (!isFilm) {
+        [[72, 72], [W - 72, 72], [72, H - 72], [W - 72, H - 72]].forEach(([x, y]) => {
+          drawStar(ctx, x, y, 8, 2.5, pal.accent);
+        });
+      }
+
+      if (tpl === 'letterpress') {
+        // Circular wax seal stamp in top-right corner
+        ctx.save();
+        ctx.translate(W - 126, 136);
+        ctx.rotate(0.16);
+        const sg = ctx.createRadialGradient(-12, -14, 6, 0, 0, 56);
+        sg.addColorStop(0, '#b33652');
+        sg.addColorStop(1, '#581529');
+        ctx.fillStyle = sg;
+        ctx.beginPath();
+        ctx.arc(0, 0, 52, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = '#f4dfaa';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+        ctx.strokeStyle = 'rgba(244, 223, 170, 0.42)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.arc(0, 0, 42, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.fillStyle = '#fae8be';
+        ctx.textAlign = 'center';
+        ctx.font = '600 22px "Songti SC", "STSong", serif';
+        ctx.fillText('四季', 0, -3);
+        ctx.font = '600 18px "Cormorant Garamond", Georgia, serif';
+        ctx.fillText('2026', 0, 22);
+        ctx.restore();
+      }
+
+      // 3. Header
+      const leftPad = isFilm ? 108 : 96;
+      const contentW = W - leftPad * 2;
+      ctx.textAlign = isFilm ? 'left' : 'center';
+      const anchorX = isFilm ? leftPad : W / 2;
+
+      ctx.fillStyle = pal.accent;
       ctx.font = '600 20px "Cinzel", Georgia, serif';
-      ctx.fillText('YOUR STAGE IDENTITY', W / 2, 316);
+      ctx.fillText(isFilm ? '35MM ANNUAL PLAYBILL  ·  REEL 2026' : 'ANNUAL MUSIC REPORT  ·  2026', anchorX, 118);
 
-      ctx.fillStyle = '#fff8ea';
-      ctx.font = '600 76px "Songti SC", "STSong", serif';
-      ctx.fillText(title, W / 2, 418);
+      ctx.fillStyle = pal.accentSoft;
+      ctx.font = '500 24px "Songti SC", "STSong", serif';
+      ctx.fillText('上海电力大学 · 校四季音乐剧团', anchorX, 162);
 
-      ctx.fillStyle = 'rgba(246, 241, 232, 0.9)';
-      ctx.font = '400 32px "Kaiti SC", "STKaiti", "Songti SC", serif';
-      const lines = wrapPosterText(ctx, desc, W - 200);
-      lines.forEach((line, i) => {
-        ctx.fillText(line, W / 2, 504 + i * 50);
+      if (!isFilm) {
+        ctx.strokeStyle = pal.innerBorder;
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(150, 198);
+        ctx.lineTo(W / 2 - 22, 198);
+        ctx.moveTo(W / 2 + 22, 198);
+        ctx.lineTo(W - 150, 198);
+        ctx.stroke();
+        drawStar(ctx, W / 2, 198, 7.5, 2.3, pal.accent);
+      } else {
+        ctx.strokeStyle = pal.innerBorder;
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(leftPad, 190);
+        ctx.lineTo(W - leftPad, 190);
+        ctx.stroke();
+      }
+
+      // 4. HERO SECTION (Largest area): Stage Identity + 2027 Wish Danmaku
+      ctx.fillStyle = pal.accentSoft;
+      ctx.font = '600 19px "Cinzel", Georgia, serif';
+      ctx.fillText('MY 2026 STAGE IDENTITY', anchorX, 260);
+
+      ctx.fillStyle = pal.ink;
+      ctx.font = '600 78px "Songti SC", "STSong", serif';
+      ctx.fillText(userIdentity.title, anchorX, 354);
+
+      ctx.fillStyle = pal.muted;
+      ctx.font = '400 31px "Kaiti SC", "STKaiti", "Songti SC", serif';
+      const idLines = wrapPosterText(ctx, userIdentity.text, contentW, 2);
+      idLines.forEach((line, idx) => {
+        ctx.fillText(line, anchorX, 424 + idx * 46);
       });
 
-      ctx.strokeStyle = 'rgba(244, 223, 170, 0.24)';
+      // 2027 Wish Danmaku Featured Card
+      const wishY = 516;
+      const wishH = 296;
+      const wishX = leftPad;
+      const wishW = contentW;
+
+      ctx.save();
+      ctx.fillStyle = pal.cardFill;
+      roundedRectPath(ctx, wishX, wishY, wishW, wishH, 20);
+      ctx.fill();
+      ctx.strokeStyle = pal.cardBorder;
+      ctx.lineWidth = 1.6;
+      if (tpl === 'letterpress') ctx.setLineDash([8, 6]);
+      roundedRectPath(ctx, wishX, wishY, wishW, wishH, 20);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      if (isFilm) {
+        ctx.fillStyle = pal.accent;
+        roundedRectPath(ctx, wishX, wishY + 18, 6, wishH - 36, 3);
+        ctx.fill();
+      }
+      ctx.restore();
+
+      ctx.textAlign = 'left';
+      ctx.fillStyle = pal.accent;
+      ctx.font = '600 19px "Cinzel", Georgia, serif';
+      ctx.fillText('✦  TO 2027  ·  MY WISH DANMAKU', wishX + 34, wishY + 52);
+
+      const rawWishText = (userMyWish && userMyWish.text)
+        ? `“${userMyWish.text}”`
+        : '“愿 2027 年的我们，依旧能让歌声穿过四季，让所有热爱都有回响。”';
+      const rawWishAuthor = (userMyWish && userMyWish.text)
+        ? `—— ${userMyWish.name || '四季舞台搭子'}`
+        : '—— 四季舞台搭子';
+
+      ctx.fillStyle = pal.ink;
+      ctx.font = '400 33px "Kaiti SC", "STKaiti", "Songti SC", serif';
+      const wishLines = wrapPosterText(ctx, rawWishText, wishW - 68, 3);
+      const wishStartY = wishY + (wishLines.length <= 2 ? 124 : 108);
+      wishLines.forEach((line, idx) => {
+        ctx.fillText(line, wishX + 34, wishStartY + idx * 50);
+      });
+
+      ctx.textAlign = 'right';
+      ctx.fillStyle = pal.accentSoft;
+      ctx.font = '500 24px "Songti SC", "STSong", serif';
+      ctx.fillText(rawWishAuthor, wishX + wishW - 34, wishY + wishH - 30);
+
+      // 5. Compact Summary Strip (distilled highlights from previous chapters)
+      const sumTop = 856;
+      ctx.strokeStyle = pal.innerBorder;
+      ctx.lineWidth = 1;
       ctx.beginPath();
-      ctx.moveTo(220, 646);
-      ctx.lineTo(W - 220, 646);
+      ctx.moveTo(leftPad, sumTop);
+      ctx.lineTo(W - leftPad, sumTop);
       ctx.stroke();
 
-      ctx.fillStyle = 'rgba(244, 223, 170, 0.85)';
-      ctx.font = '500 28px "Songti SC", "STSong", serif';
-      ctx.fillText('30 次舞台足迹 · 从春到冬', W / 2, 712);
-      ctx.fillStyle = 'rgba(246, 241, 232, 0.72)';
-      ctx.font = '400 25px "Songti SC", "STSong", serif';
-      ctx.fillText('热爱不停，旋律不止。', W / 2, 762);
+      const stats = [
+        { num: '30', lbl: '场舞台足迹' },
+        { num: '3', lbl: '场期末展演' },
+        { num: '3–12月', lbl: '全年热爱' }
+      ];
+      ctx.textAlign = 'center';
+      const colW = contentW / 3;
+      stats.forEach((s, i) => {
+        const cx = leftPad + colW * (i + 0.5);
+        ctx.fillStyle = pal.accent;
+        ctx.font = '600 44px "Cormorant Garamond", Georgia, serif';
+        ctx.fillText(s.num, cx, sumTop + 62);
+        ctx.fillStyle = pal.muted;
+        ctx.font = '400 21px "Songti SC", "STSong", serif';
+        ctx.fillText(s.lbl, cx, sumTop + 96);
+        if (i < 2) {
+          ctx.strokeStyle = pal.innerBorder;
+          ctx.beginPath();
+          ctx.moveTo(leftPad + colW * (i + 1), sumTop + 26);
+          ctx.lineTo(leftPad + colW * (i + 1), sumTop + 98);
+          ctx.stroke();
+        }
+      });
 
-      // Harmonized WeChat QR code with unclipped drop shadow & Safari-15-safe rounded path
-      if (qrImg && qrImg.complete && qrImg.naturalWidth > 0) {
-        const qSize = 286;
-        const qx = (W - qSize) / 2;
-        const qy = 836;
+      ctx.fillStyle = pal.muted;
+      ctx.font = '400 23px "Songti SC", "STSong", serif';
+      ctx.fillText('从五四春日舞台到《失重声波乐园》《第二人生剧场》', W / 2, sumTop + 148);
+      ctx.fillStyle = pal.accentSoft;
+      ctx.font = '400 21px "Songti SC", "STSong", serif';
+      ctx.fillText('40 帧定格瞬间 · 心之所向，步履所往', W / 2, sumTop + 186);
+
+      ctx.strokeStyle = pal.innerBorder;
+      ctx.beginPath();
+      ctx.moveTo(leftPad, sumTop + 216);
+      ctx.lineTo(W - leftPad, sumTop + 216);
+      ctx.stroke();
+
+      // 6. Dual QR Codes Side-by-Side (Official Account + 2026 Report Site)
+      const qrSize = 216;
+      const qrY = 1122;
+      const gap = 112;
+      const leftQrX = W / 2 - gap / 2 - qrSize;
+      const rightQrX = W / 2 + gap / 2;
+
+      function drawQrBox(imgEl, x, y, caption) {
+        if (!imgEl || !imgEl.complete || imgEl.naturalWidth <= 0) return;
         ctx.save();
-        ctx.shadowColor = 'rgba(0, 0, 0, 0.48)';
-        ctx.shadowBlur = 28;
-        ctx.shadowOffsetY = 10;
-        ctx.fillStyle = '#2b0f1d';
-        roundedRectPath(ctx, qx, qy, qSize, qSize, 24);
+        ctx.shadowColor = 'rgba(0, 0, 0, 0.36)';
+        ctx.shadowBlur = 22;
+        ctx.shadowOffsetY = 8;
+        ctx.fillStyle = pal.qrBg;
+        roundedRectPath(ctx, x, y, qrSize, qrSize, 20);
         ctx.fill();
         ctx.restore();
 
         ctx.save();
-        roundedRectPath(ctx, qx, qy, qSize, qSize, 24);
+        roundedRectPath(ctx, x, y, qrSize, qrSize, 20);
         ctx.clip();
-        ctx.drawImage(qrImg, qx, qy, qSize, qSize);
+        ctx.drawImage(imgEl, x, y, qrSize, qrSize);
         ctx.restore();
 
-        ctx.strokeStyle = 'rgba(244, 223, 170, 0.48)';
+        ctx.strokeStyle = pal.border;
         ctx.lineWidth = 2;
-        roundedRectPath(ctx, qx, qy, qSize, qSize, 24);
+        roundedRectPath(ctx, x, y, qrSize, qrSize, 20);
         ctx.stroke();
+
+        ctx.textAlign = 'center';
+        ctx.fillStyle = pal.accentSoft;
+        ctx.font = '500 22px "Songti SC", "STSong", serif';
+        ctx.fillText(caption, x + qrSize / 2, y + qrSize + 40);
       }
 
-      ctx.fillStyle = 'rgba(244, 223, 170, 0.84)';
-      ctx.font = '500 24px "Songti SC", "STSong", serif';
-      ctx.fillText('微信扫码 · 关注上海电力大学四季音乐剧团', W / 2, 1184);
+      drawQrBox(qrOfficial, leftQrX, qrY, '四季音乐剧团公众号');
+      drawQrBox(qrSite, rightQrX, qrY, '扫码重温年度报告');
 
-      ctx.fillStyle = 'rgba(246, 241, 232, 0.52)';
-      ctx.font = '600 20px "Cormorant Garamond", Georgia, serif';
-      ctx.fillText('2026report.season-musical.com.cn', W / 2, 1236);
+      ctx.textAlign = 'center';
+      ctx.fillStyle = pal.accentSoft;
+      ctx.font = '600 21px "Cormorant Garamond", Georgia, serif';
+      ctx.fillText('2026report.season-musical.com.cn', W / 2, 1456);
 
       return canvas.toDataURL('image/png');
     }
@@ -3151,7 +3950,7 @@
           danmakuCursor++;
         }
         danmakuTimer = window.setInterval(() => {
-          if (document.hidden || activePageIndex !== 7 || !allWishes.length) return;
+          if (document.hidden || activePageIndex !== 6 || !allWishes.length) return;
           launchDanmaku(allWishes[danmakuCursor % allWishes.length], false);
           danmakuCursor++;
         }, 4200);
@@ -3163,11 +3962,11 @@
         const w = allWishes[danmakuCursor % allWishes.length];
         danmakuCursor++;
         setTimeout(() => {
-          if (activePageIndex === 7) launchDanmaku(w, false);
+          if (activePageIndex === 6) launchDanmaku(w, false);
         }, i * 750);
       }
       danmakuTimer = window.setInterval(() => {
-        if (document.hidden || activePageIndex !== 7 || !allWishes.length) return;
+        if (document.hidden || activePageIndex !== 6 || !allWishes.length) return;
         const w = allWishes[danmakuCursor % allWishes.length];
         danmakuCursor++;
         launchDanmaku(w, false);
@@ -3224,6 +4023,9 @@
       }
 
       if (submittedOk) {
+        userMyWish = { name: created.name || name, text: created.text || text };
+        try { localStorage.setItem(myWishKey, JSON.stringify(userMyWish)); } catch {}
+        syncPosterPreview();
         launchDanmaku(created, true);
         wishText.value = '';
         // Dismiss mobile keyboard so the newly launched wish is immediately visible
@@ -3323,7 +4125,7 @@
     fetchCloudWishes();
 
     /* =========================================================================
-       7. Opening CTA, BGM Audio Sync, Restart & Share
+       7. Default Auto-On BGM (WeChat + Mobile + Desktop Unlock), Restart & Share
        ========================================================================= */
     const bgm = document.getElementById('bgm');
     const soundBtn = document.getElementById('soundBtn');
@@ -3342,17 +4144,49 @@
       }
     }
 
+    async function tryAutoStartBgm() {
+      if (userMutedBgm || !bgm.paused) return true;
+      try {
+        await bgm.play();
+        updateSoundButton();
+        return true;
+      } catch {
+        updateSoundButton();
+        return false;
+      }
+    }
+
+    function detachUnlockListeners() {
+      ['pointerdown', 'touchstart', 'keydown', 'wheel'].forEach(evt => {
+        window.removeEventListener(evt, unlockBgmOnFirstGesture, true);
+      });
+    }
+
+    function unlockBgmOnFirstGesture(e) {
+      if (userMutedBgm || !bgm.paused) {
+        detachUnlockListeners();
+        return;
+      }
+      // If user directly taps the sound button or vinyl, let toggleBgm handle it cleanly
+      if (e && e.target && (e.target.closest('#soundBtn') || e.target.closest('#recordWrap'))) return;
+      tryAutoStartBgm().then((started) => {
+        if (started) detachUnlockListeners();
+      });
+    }
+
     async function toggleBgm() {
       if (bgm.paused) {
         userMutedBgm = false;
+        detachUnlockListeners();
         try {
           await bgm.play();
         } catch {
-          soundLabel.textContent = '点击播放';
-          showToast('音频加载受限，请轻点右上角「音乐」按钮重试');
+          soundLabel.textContent = '音乐关';
+          showToast('请再次轻点「音乐」按钮开启旋律');
         }
       } else {
         userMutedBgm = true;
+        detachUnlockListeners();
         bgm.pause();
       }
     }
@@ -3367,15 +4201,33 @@
         }
       });
     }
-    bgm.addEventListener('play', updateSoundButton);
+    bgm.addEventListener('play', () => {
+      detachUnlockListeners();
+      updateSoundButton();
+    });
     bgm.addEventListener('pause', updateSoundButton);
     bgm.addEventListener('error', updateSoundButton);
+
+    // Attempt immediate playback on entry; hook WeChat bridge & first-gesture fallback if browser blocks autoplay
+    document.addEventListener('WeixinJSBridgeReady', () => {
+      tryAutoStartBgm();
+    }, false);
+    if (window.WeixinJSBridge && typeof window.WeixinJSBridge.invoke === 'function') {
+      try { window.WeixinJSBridge.invoke('getNetworkType', {}, () => tryAutoStartBgm()); } catch {}
+    }
+    tryAutoStartBgm().then((started) => {
+      if (!started && !userMutedBgm) {
+        ['pointerdown', 'touchstart', 'keydown', 'wheel'].forEach(evt => {
+          window.addEventListener(evt, unlockBgmOnFirstGesture, { capture: true, passive: true });
+        });
+      }
+    });
 
     document.querySelectorAll('[data-next]').forEach(btn => {
       btn.addEventListener('click', () => {
         const current = pages.findIndex(p => p.classList.contains('active'));
-        if (current === 0 && bgm.paused && !userMutedBgm) {
-          bgm.play().catch(() => {});
+        if (bgm.paused && !userMutedBgm) {
+          tryAutoStartBgm();
         }
         goToPage(current >= 0 ? current + 1 : 0);
       });
