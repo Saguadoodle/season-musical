@@ -9,8 +9,8 @@
   <meta name="format-detection" content="telephone=no" />
   <meta name="description" content="上海电力大学四季音乐剧团 2026 年度音乐报告：30 次舞台足迹、40 帧年度影像、老师来信、音乐人格测试与 2027 云端愿望弹幕。" />
   <title>上海电力大学四季音乐剧团 2026 年度音乐报告</title>
-  <link rel="icon" type="image/png" href="./favicon.png" />
-  <link rel="apple-touch-icon" href="./favicon.png" />
+  <link rel="icon" type="image/png" href="./media/wax-seal-2026.png" />
+  <link rel="apple-touch-icon" href="./media/wax-seal-2026.png" />
   <style>
     /* Self-hosted OFL Broadway editorial serif fonts (0 external CDN requests) */
     @font-face {
@@ -214,11 +214,11 @@
     }
 
     .topbar-brand img {
-      width: 22px;
-      height: 22px;
-      border-radius: 5px;
+      width: 26px;
+      height: 26px;
+      object-fit: contain;
       flex-shrink: 0;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, .45);
+      filter: drop-shadow(0 2px 5px rgba(0, 0, 0, .5));
     }
 
     .topbar-brand span {
@@ -1242,12 +1242,14 @@
       letter-spacing: .08em;
     }
 
-    .letter-wax-seal {
-      width: 62px;
-      height: 62px;
+    .letter-postmark {
+      width: 118px;
+      height: 74px;
+      color: rgba(138, 30, 50, .82);
       transform: rotate(-8deg);
+      margin-right: -4px;
       flex-shrink: 0;
-      filter: drop-shadow(0 6px 10px rgba(52, 10, 20, .36)) drop-shadow(0 1px 2px rgba(52, 10, 20, .28));
+      filter: drop-shadow(0 1px 1px rgba(138, 30, 50, .14));
       user-select: none;
       pointer-events: none;
     }
@@ -1521,25 +1523,7 @@
       z-index: 0;
     }
 
-    /* Sculpted 3D embossed vintage wax seal in top-right corner */
-    .poster-wax-seal {
-      position: absolute;
-      top: 12px;
-      right: 12px;
-      width: 58px;
-      height: 58px;
-      transform: rotate(9deg);
-      pointer-events: none;
-      user-select: none;
-      z-index: 3;
-      filter: drop-shadow(0 8px 14px rgba(0, 0, 0, .52)) drop-shadow(0 2px 3px rgba(0, 0, 0, .38));
-    }
-
-    .poster[data-palette="parchment"] .poster-wax-seal {
-      filter: drop-shadow(0 6px 11px rgba(64, 14, 26, .34)) drop-shadow(0 1px 2px rgba(64, 14, 26, .24));
-    }
-
-    .poster > *:not(.poster-vinyl-arc):not(.poster-wax-seal) {
+    .poster > *:not(.poster-vinyl-arc) {
       position: relative;
       z-index: 2;
     }
@@ -2070,7 +2054,7 @@
     <div class="progress" id="progress"></div>
     <header class="topbar">
       <div class="topbar-brand">
-        <img src="./favicon.png" alt="" aria-hidden="true" />
+        <img src="./media/wax-seal-2026.png" alt="2026 四季蜡封徽章" />
         <span>上海电力大学四季音乐剧团 · 2026</span>
       </div>
       <button class="sound" id="soundBtn" type="button" aria-label="切换背景音乐">
@@ -2225,50 +2209,32 @@
               四季 NPC
               <span>2026 年 12 月 31 日</span>
             </div>
-            <svg class="letter-wax-seal" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <svg class="letter-postmark" viewBox="0 0 156 96" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
               <defs>
-                <radialGradient id="lwOuter" cx="32%" cy="28%" r="72%">
-                  <stop offset="0%" stop-color="#d24b64" />
-                  <stop offset="32%" stop-color="#9e2038" />
-                  <stop offset="74%" stop-color="#6c1124" />
-                  <stop offset="100%" stop-color="#3c0814" />
-                </radialGradient>
-                <radialGradient id="lwRim" cx="28%" cy="24%" r="76%">
-                  <stop offset="0%" stop-color="#f0899a" stop-opacity="0.62" />
-                  <stop offset="45%" stop-color="#a8253d" stop-opacity="0.2" />
-                  <stop offset="100%" stop-color="#2c040c" stop-opacity="0.72" />
-                </radialGradient>
-                <linearGradient id="lwWell" x1="22%" y1="18%" x2="82%" y2="85%">
-                  <stop offset="0%" stop-color="#3a0712" />
-                  <stop offset="46%" stop-color="#761429" />
-                  <stop offset="100%" stop-color="#b4314a" />
-                </linearGradient>
-                <linearGradient id="lwGold" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="#fff1cf" />
-                  <stop offset="52%" stop-color="#e5c17d" />
-                  <stop offset="100%" stop-color="#b58742" />
-                </linearGradient>
+                <path id="lpTopArc" d="M 75,48 A 31,31 0 1,1 137,48" />
+                <path id="lpBotArc" d="M 73,48 A 33,33 0 1,0 139,48" />
               </defs>
-              <!-- Organic melted wax overflow blob -->
-              <path d="M60,7 C70,6 80,10 89,15 C98,20 105,27 110,37 C115,47 114,57 112,67 C110,78 106,89 98,97 C90,105 79,110 68,113 C57,115 46,113 36,108 C26,103 17,95 12,84 C6,73 6,61 8,49 C10,38 14,27 22,19 C30,11 41,8 51,7 Z" fill="url(#lwOuter)" />
-              <path d="M60,7 C70,6 80,10 89,15 C98,20 105,27 110,37 C115,47 114,57 112,67 C110,78 106,89 98,97 C90,105 79,110 68,113 C57,115 46,113 36,108 C26,103 17,95 12,84 C6,73 6,61 8,49 C10,38 14,27 22,19 C30,11 41,8 51,7 Z" fill="url(#lwRim)" />
-              <!-- Glossy melted wax specular reflections on raised outer lip -->
-              <path d="M26,28 C35,18 48,14 63,14.5" stroke="#ffbec9" stroke-opacity="0.48" stroke-width="3.2" stroke-linecap="round" />
-              <path d="M98,74 C94,86 85,95 73,101" stroke="#2a030b" stroke-opacity="0.42" stroke-width="3" stroke-linecap="round" />
-              <!-- Raised lip bevel around stamped well -->
-              <circle cx="60" cy="60" r="39.5" stroke="#e4788b" stroke-opacity="0.34" stroke-width="2.4" />
-              <!-- Debossed inner copper-stamp well -->
-              <circle cx="60" cy="60" r="36.5" fill="url(#lwWell)" stroke="#3b0612" stroke-width="1.6" />
-              <!-- Inner recessed gold hairline & delicate beaded ring -->
-              <circle cx="60" cy="60" r="32.5" stroke="url(#lwGold)" stroke-opacity="0.72" stroke-width="1.15" />
-              <circle cx="60" cy="60" r="28.5" stroke="url(#lwGold)" stroke-opacity="0.58" stroke-width="1.35" stroke-dasharray="1.6 4.4" stroke-linecap="round" />
-              <!-- Top star ornament -->
-              <text x="60" y="42.5" fill="url(#lwGold)" font-size="8.5" text-anchor="middle" opacity="0.9">✦</text>
-              <!-- Embossed relief typography (dark drop shadow + luminous champagne gold face) -->
-              <text x="60.8" y="65.2" fill="#2d040d" font-family="Songti SC, STSong, serif" font-size="21.5" font-weight="700" letter-spacing="2.5" text-anchor="middle">四季</text>
-              <text x="60" y="64" fill="url(#lwGold)" font-family="Songti SC, STSong, serif" font-size="21.5" font-weight="700" letter-spacing="2.5" text-anchor="middle">四季</text>
-              <text x="60.6" y="80.6" fill="#2d040d" font-family="Cormorant Garamond, Georgia, serif" font-size="11.5" font-weight="700" letter-spacing="1.6" text-anchor="middle">2026</text>
-              <text x="60" y="79.8" fill="url(#lwGold)" font-family="Cormorant Garamond, Georgia, serif" font-size="11.5" font-weight="700" letter-spacing="1.6" text-anchor="middle">2026</text>
+              <g stroke="currentColor" stroke-width="1.35" stroke-linecap="round" opacity="0.72">
+                <path d="M 4 27 Q 15 21 26 27 T 48 27 T 64 27" />
+                <path d="M 10 41 Q 21 35 32 41 T 54 41 T 64 41" />
+                <path d="M 4 55 Q 15 49 26 55 T 48 55 T 64 55" />
+                <path d="M 12 69 Q 23 63 34 69 T 56 69 T 65 69" />
+              </g>
+              <circle cx="106" cy="48" r="41" stroke="currentColor" stroke-width="2.1" />
+              <circle cx="106" cy="48" r="36.5" stroke="currentColor" stroke-width="0.9" opacity="0.82" />
+              <circle cx="106" cy="48" r="24" stroke="currentColor" stroke-width="0.95" stroke-dasharray="2.4 2.4" opacity="0.78" />
+              <text fill="currentColor" font-family="Cinzel, Georgia, serif" font-size="6.8" font-weight="600" letter-spacing="1.45">
+                <textPath href="#lpTopArc" startOffset="50%" text-anchor="middle">FOUR SEASONS · SUEP</textPath>
+              </text>
+              <text fill="currentColor" font-family="Cinzel, Georgia, serif" font-size="6.2" font-weight="600" letter-spacing="1.2">
+                <textPath href="#lpBotArc" startOffset="50%" text-anchor="middle">SHANGHAI · MUSICAL</textPath>
+              </text>
+              <text x="74" y="50.5" fill="currentColor" font-size="6.5" text-anchor="middle">★</text>
+              <text x="138" y="50.5" fill="currentColor" font-size="6.5" text-anchor="middle">★</text>
+              <line x1="83" y1="38.5" x2="129" y2="38.5" stroke="currentColor" stroke-width="1.15" />
+              <line x1="83" y1="57.5" x2="129" y2="57.5" stroke="currentColor" stroke-width="1.15" />
+              <text x="106" y="46.2" fill="currentColor" font-family="Songti SC, STSong, serif" font-size="7.6" font-weight="600" letter-spacing="1.2" text-anchor="middle">四季剧团</text>
+              <text x="106" y="55" fill="currentColor" font-family="Cormorant Garamond, Georgia, serif" font-size="8.6" font-weight="600" letter-spacing="0.6" text-anchor="middle">2026·12·31</text>
             </svg>
           </div>
         </div>
@@ -2355,44 +2321,6 @@
 
         <div class="poster fade-up" id="poster" data-palette="burgundy">
           <div class="poster-vinyl-arc" aria-hidden="true"></div>
-          <svg class="poster-wax-seal" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <defs>
-              <radialGradient id="pwOuter" cx="32%" cy="28%" r="72%">
-                <stop offset="0%" stop-color="#da546d" />
-                <stop offset="32%" stop-color="#a5233c" />
-                <stop offset="74%" stop-color="#6e1125" />
-                <stop offset="100%" stop-color="#3c0713" />
-              </radialGradient>
-              <radialGradient id="pwRim" cx="28%" cy="24%" r="76%">
-                <stop offset="0%" stop-color="#f6a2b1" stop-opacity="0.62" />
-                <stop offset="45%" stop-color="#aa263e" stop-opacity="0.18" />
-                <stop offset="100%" stop-color="#28030b" stop-opacity="0.72" />
-              </radialGradient>
-              <linearGradient id="pwWell" x1="22%" y1="18%" x2="82%" y2="85%">
-                <stop offset="0%" stop-color="#3a0712" />
-                <stop offset="46%" stop-color="#79152b" />
-                <stop offset="100%" stop-color="#ba344e" />
-              </linearGradient>
-              <linearGradient id="pwGold" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#fff3d4" />
-                <stop offset="52%" stop-color="#ebd092" />
-                <stop offset="100%" stop-color="#be914a" />
-              </linearGradient>
-            </defs>
-            <path d="M60,7 C70,6 80,10 89,15 C98,20 105,27 110,37 C115,47 114,57 112,67 C110,78 106,89 98,97 C90,105 79,110 68,113 C57,115 46,113 36,108 C26,103 17,95 12,84 C6,73 6,61 8,49 C10,38 14,27 22,19 C30,11 41,8 51,7 Z" fill="url(#pwOuter)" />
-            <path d="M60,7 C70,6 80,10 89,15 C98,20 105,27 110,37 C115,47 114,57 112,67 C110,78 106,89 98,97 C90,105 79,110 68,113 C57,115 46,113 36,108 C26,103 17,95 12,84 C6,73 6,61 8,49 C10,38 14,27 22,19 C30,11 41,8 51,7 Z" fill="url(#pwRim)" />
-            <path d="M26,28 C35,18 48,14 63,14.5" stroke="#ffcad3" stroke-opacity="0.52" stroke-width="3.2" stroke-linecap="round" />
-            <path d="M98,74 C94,86 85,95 73,101" stroke="#28030a" stroke-opacity="0.45" stroke-width="3" stroke-linecap="round" />
-            <circle cx="60" cy="60" r="39.5" stroke="#f092a3" stroke-opacity="0.38" stroke-width="2.4" />
-            <circle cx="60" cy="60" r="36.5" fill="url(#pwWell)" stroke="#380611" stroke-width="1.6" />
-            <circle cx="60" cy="60" r="32.5" stroke="url(#pwGold)" stroke-opacity="0.78" stroke-width="1.2" />
-            <circle cx="60" cy="60" r="28.5" stroke="url(#pwGold)" stroke-opacity="0.62" stroke-width="1.4" stroke-dasharray="1.6 4.4" stroke-linecap="round" />
-            <text x="60" y="42.5" fill="url(#pwGold)" font-size="8.5" text-anchor="middle" opacity="0.92">✦</text>
-            <text x="60.8" y="65.2" fill="#2d040d" font-family="Songti SC, STSong, serif" font-size="21.5" font-weight="700" letter-spacing="2.5" text-anchor="middle">四季</text>
-            <text x="60" y="64" fill="url(#pwGold)" font-family="Songti SC, STSong, serif" font-size="21.5" font-weight="700" letter-spacing="2.5" text-anchor="middle">四季</text>
-            <text x="60.6" y="80.6" fill="#2d040d" font-family="Cormorant Garamond, Georgia, serif" font-size="11.5" font-weight="700" letter-spacing="1.6" text-anchor="middle">2026</text>
-            <text x="60" y="79.8" fill="url(#pwGold)" font-family="Cormorant Garamond, Georgia, serif" font-size="11.5" font-weight="700" letter-spacing="1.6" text-anchor="middle">2026</text>
-          </svg>
 
           <div class="poster-head">
             <div class="small">FOUR SEASONS MUSICAL · 2026</div>
@@ -3652,127 +3580,6 @@
       [[72, 72], [W - 72, 72], [72, H - 72], [W - 72, H - 72]].forEach(([x, y]) => {
         drawStar(ctx, x, y, 8, 2.5, pal.accent);
       });
-
-      // Sculpted 3D embossed vintage wax seal in top-right corner (organic melted blob + recessed stamp well + beaded gold ring + embossed relief)
-      (function drawCanvasWaxSeal() {
-        ctx.save();
-        ctx.translate(W - 134, 144);
-        ctx.rotate(0.15);
-
-        // Organic melted wax overflow contour (smooth harmonic wave lobes)
-        function waxBlobPath(scale = 1) {
-          const pts = [];
-          const steps = 48;
-          for (let i = 0; i < steps; i++) {
-            const a = (i / steps) * Math.PI * 2;
-            const r = (66 + 4.4 * Math.sin(a * 3 + 0.4) + 3.1 * Math.cos(a * 5 - 0.7) + 1.8 * Math.sin(a * 7 + 1.1)) * scale;
-            pts.push([Math.cos(a) * r, Math.sin(a) * r]);
-          }
-          ctx.beginPath();
-          for (let i = 0; i < steps; i++) {
-            const p0 = pts[i];
-            const p1 = pts[(i + 1) % steps];
-            const mx = (p0[0] + p1[0]) / 2;
-            const my = (p0[1] + p1[1]) / 2;
-            if (i === 0) ctx.moveTo(mx, my);
-            else ctx.quadraticCurveTo(p0[0], p0[1], mx, my);
-          }
-          ctx.closePath();
-        }
-
-        // 1. Thick contact drop shadow + outer melted wax body
-        ctx.save();
-        ctx.shadowColor = pal.light ? 'rgba(62, 12, 24, 0.36)' : 'rgba(0, 0, 0, 0.62)';
-        ctx.shadowBlur = 22;
-        ctx.shadowOffsetX = 4;
-        ctx.shadowOffsetY = 10;
-        const outerGrad = ctx.createRadialGradient(-22, -26, 8, 0, 0, 78);
-        outerGrad.addColorStop(0, '#dd5870');
-        outerGrad.addColorStop(0.32, '#a7243d');
-        outerGrad.addColorStop(0.74, '#6e1125');
-        outerGrad.addColorStop(1, '#3b0713');
-        ctx.fillStyle = outerGrad;
-        waxBlobPath(1);
-        ctx.fill();
-        ctx.restore();
-
-        // 2. Specular melted wax highlights along upper-left raised lip & dark underside rim
-        ctx.save();
-        ctx.strokeStyle = 'rgba(255, 204, 214, 0.48)';
-        ctx.lineWidth = 4.2;
-        ctx.lineCap = 'round';
-        ctx.beginPath();
-        ctx.arc(0, 0, 56, -Math.PI * 0.82, -Math.PI * 0.36);
-        ctx.stroke();
-
-        ctx.strokeStyle = 'rgba(42, 4, 12, 0.46)';
-        ctx.lineWidth = 4;
-        ctx.beginPath();
-        ctx.arc(0, 0, 57, Math.PI * 0.08, Math.PI * 0.44);
-        ctx.stroke();
-        ctx.restore();
-
-        // 3. Raised outer lip bevel + debossed copper-stamp well
-        ctx.strokeStyle = 'rgba(244, 148, 166, 0.34)';
-        ctx.lineWidth = 3.2;
-        ctx.beginPath();
-        ctx.arc(0, 0, 50, 0, Math.PI * 2);
-        ctx.stroke();
-
-        const wellGrad = ctx.createLinearGradient(-34, -36, 36, 38);
-        wellGrad.addColorStop(0, '#380611');
-        wellGrad.addColorStop(0.46, '#79152b');
-        wellGrad.addColorStop(1, '#ba3550');
-        ctx.fillStyle = wellGrad;
-        ctx.beginPath();
-        ctx.arc(0, 0, 46.5, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.strokeStyle = '#380611';
-        ctx.lineWidth = 2;
-        ctx.stroke();
-
-        // 4. Inner champagne-gold hairline & delicate 28-bead ring
-        const goldGrad = ctx.createLinearGradient(-38, -38, 38, 38);
-        goldGrad.addColorStop(0, '#fff3d4');
-        goldGrad.addColorStop(0.52, '#ebd092');
-        goldGrad.addColorStop(1, '#bc8f47');
-
-        ctx.strokeStyle = goldGrad;
-        ctx.globalAlpha = 0.78;
-        ctx.lineWidth = 1.6;
-        ctx.beginPath();
-        ctx.arc(0, 0, 41.5, 0, Math.PI * 2);
-        ctx.stroke();
-
-        ctx.fillStyle = goldGrad;
-        ctx.globalAlpha = 0.68;
-        for (let i = 0; i < 28; i++) {
-          const a = (i / 28) * Math.PI * 2;
-          ctx.beginPath();
-          ctx.arc(Math.cos(a) * 36.2, Math.sin(a) * 36.2, 1.35, 0, Math.PI * 2);
-          ctx.fill();
-        }
-        ctx.globalAlpha = 1;
-
-        // 5. Top star + embossed relief typography
-        drawStar(ctx, 0, -23.5, 4.8, 1.6, '#f6e1ad');
-
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'alphabetic';
-        ctx.font = '700 28px "Songti SC", "STSong", serif';
-        ctx.fillStyle = '#2d040d';
-        ctx.fillText('四季', 1.2, 8.2);
-        ctx.fillStyle = goldGrad;
-        ctx.fillText('四季', 0, 6.8);
-
-        ctx.font = '700 15.5px "Cormorant Garamond", Georgia, serif';
-        ctx.fillStyle = '#2d040d';
-        ctx.fillText('2026', 1, 27.2);
-        ctx.fillStyle = goldGrad;
-        ctx.fillText('2026', 0, 26);
-
-        ctx.restore();
-      })();
 
       // 3. Header
       const leftPad = 96;
