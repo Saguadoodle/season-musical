@@ -352,6 +352,7 @@
       justify-content: center;
       position: relative;
       isolation: isolate;
+      overflow-x: clip;
     }
 
     .page.tall {
@@ -555,18 +556,36 @@
       position: relative;
       width: 214px;
       height: 214px;
-      margin: 6px auto 28px;
+      margin: 8px auto 28px;
       display: grid;
       place-items: center;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    .record-wrap:focus-visible {
+      outline: 2px solid var(--gold2);
+      outline-offset: 8px;
+      border-radius: 50%;
     }
 
     .record-halo {
       position: absolute;
       inset: -14px;
       border-radius: 50%;
-      border: 1px dashed rgba(244, 223, 170, .16);
+      border: 1px dashed rgba(244, 223, 170, .18);
       animation: spin 36s linear infinite reverse;
+      animation-play-state: paused;
+      opacity: .52;
+      transition: opacity .5s ease, border-color .5s ease;
       pointer-events: none;
+    }
+
+    .record-wrap.is-playing .record-halo {
+      animation-play-state: running;
+      opacity: 1;
+      border-color: rgba(244, 223, 170, .28);
     }
 
     .record {
@@ -589,15 +608,18 @@
         0 26px 72px rgba(0, 0, 0, .62),
         0 0 0 1px rgba(244, 223, 170, .16),
         inset 0 0 0 1px rgba(255, 255, 255, .08);
-      animation: spin 16s linear infinite;
+      animation: spin 10.5s linear infinite;
+      animation-play-state: paused;
+      transition: box-shadow .6s ease;
     }
 
-    .record.is-playing {
-      animation-duration: 9.5s;
+    .record.is-playing,
+    .record-wrap.is-playing .record {
+      animation-play-state: running;
       box-shadow:
-        0 26px 76px rgba(125, 38, 56, .35),
-        0 0 0 1px rgba(244, 223, 170, .32),
-        inset 0 0 0 1px rgba(255, 255, 255, .12);
+        0 26px 78px rgba(125, 38, 56, .38),
+        0 0 0 1px rgba(244, 223, 170, .34),
+        inset 0 0 0 1px rgba(255, 255, 255, .14);
     }
 
     .record::before {
@@ -618,6 +640,48 @@
       border-radius: 50%;
       background: #080910;
       box-shadow: 0 0 0 4px rgba(244, 223, 170, .28);
+    }
+
+    /* Vintage Champagne-Gold Turntable Tonearm (pivots onto vinyl when playing, parks outside when paused) */
+    .tonearm {
+      position: absolute;
+      top: -7.5%;
+      right: -20.5%;
+      width: 52.3%;
+      height: 91.6%;
+      pointer-events: none;
+      z-index: 4;
+      overflow: visible;
+    }
+
+    .tonearm-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    .tonearm-arm {
+      transform-origin: 67.86% 15.31%;
+      transform: rotate(-26deg);
+      transition: transform .82s cubic-bezier(0.22, 1, 0.36, 1), filter .55s ease;
+      filter: drop-shadow(0 8px 12px rgba(0, 0, 0, .58));
+      will-change: transform;
+    }
+
+    .record-wrap.is-playing .tonearm-arm {
+      transform: rotate(4deg);
+      filter: drop-shadow(0 5px 8px rgba(0, 0, 0, .46));
+    }
+
+    .tonearm-stylus-glow {
+      opacity: 0;
+      transition: opacity .5s ease .22s;
+    }
+
+    .record-wrap.is-playing .tonearm-stylus-glow {
+      opacity: 1;
     }
 
     @keyframes spin { to { transform: rotate(360deg); } }
@@ -1318,18 +1382,18 @@
     }
 
     .qr {
-      width: 118px;
-      height: 118px;
+      width: 122px;
+      height: 122px;
       margin: 16px auto 10px;
       border-radius: 14px;
-      background: transparent;
+      background: #2b0f1d;
       padding: 0;
       display: grid;
       place-items: center;
       overflow: hidden;
       box-shadow:
-        0 14px 34px rgba(0, 0, 0, .42),
-        0 0 0 1px rgba(244, 223, 170, .35);
+        0 14px 34px rgba(0, 0, 0, .46),
+        0 0 0 1px rgba(244, 223, 170, .34);
     }
 
     .qr img {
@@ -1633,6 +1697,7 @@
         animation: none !important;
         transition: none !important;
       }
+      .tonearm-arm { transition-duration: .01s !important; }
       .fade-up { opacity: 1 !important; transform: none !important; }
     }
   </style>
@@ -1661,9 +1726,85 @@
     <section class="stage" id="stage">
       <article class="page active is-revealed" data-title="开场" data-num="01">
         <div class="spot"></div>
-        <div class="record-wrap fade-up">
+        <div class="record-wrap fade-up" id="recordWrap" role="button" tabindex="0" aria-label="点击黑胶唱片切换背景音乐" aria-pressed="false" title="点击切换背景音乐">
           <div class="record-halo" aria-hidden="true"></div>
           <div class="record" id="vinylRecord"></div>
+          <div class="tonearm" aria-hidden="true">
+            <!-- Fixed pivot pedestal & parking rest -->
+            <svg class="tonearm-layer tonearm-base" viewBox="0 0 112 196" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <radialGradient id="taBaseMetal" cx="35%" cy="30%" r="70%">
+                  <stop offset="0%" stop-color="#f5e3b8" />
+                  <stop offset="46%" stop-color="#b88e4d" />
+                  <stop offset="100%" stop-color="#3c2620" />
+                </radialGradient>
+                <radialGradient id="taSocket" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#2c1522" />
+                  <stop offset="100%" stop-color="#110912" />
+                </radialGradient>
+              </defs>
+              <!-- Parking rest cradle (sits directly under arm when music is off) -->
+              <rect x="100" y="104" width="12" height="6" rx="3" fill="#2b1721" stroke="#d8b56d" stroke-opacity="0.55" stroke-width="1" />
+              <circle cx="106" cy="107" r="1.5" fill="#f4dfaa" fill-opacity="0.85" />
+              <!-- Turntable pivot base plate -->
+              <circle cx="76" cy="30" r="22" fill="url(#taSocket)" stroke="#f4dfaa" stroke-opacity="0.42" stroke-width="1.2" />
+              <circle cx="76" cy="30" r="16.5" fill="none" stroke="#d8b56d" stroke-opacity="0.28" stroke-width="1" stroke-dasharray="2 3" />
+              <circle cx="76" cy="30" r="12.5" fill="url(#taBaseMetal)" stroke="#fff4d8" stroke-opacity="0.55" stroke-width="0.9" />
+              <!-- 4 tiny brass mounting rivets -->
+              <circle cx="76" cy="12" r="1.3" fill="#f4dfaa" fill-opacity="0.65" />
+              <circle cx="76" cy="48" r="1.3" fill="#f4dfaa" fill-opacity="0.65" />
+              <circle cx="58" cy="30" r="1.3" fill="#f4dfaa" fill-opacity="0.65" />
+              <circle cx="94" cy="30" r="1.3" fill="#f4dfaa" fill-opacity="0.65" />
+            </svg>
+            <!-- Pivoting S-curve tonearm + cartridge headshell -->
+            <div class="tonearm-layer tonearm-arm" id="tonearmArm">
+              <svg viewBox="0 0 112 196" width="100%" height="100%" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="taTube" x1="76" y1="16" x2="48" y2="152" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#f7e8c4" />
+                    <stop offset="48%" stop-color="#d2ad68" />
+                    <stop offset="100%" stop-color="#f2ddb0" />
+                  </linearGradient>
+                  <linearGradient id="taShell" x1="56" y1="136" x2="40" y2="164" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#9e354d" />
+                    <stop offset="55%" stop-color="#5d1b2d" />
+                    <stop offset="100%" stop-color="#2b0d18" />
+                  </linearGradient>
+                  <radialGradient id="taGlow" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#ffeab8" stop-opacity="0.9" />
+                    <stop offset="50%" stop-color="#f4dfaa" stop-opacity="0.32" />
+                    <stop offset="100%" stop-color="#f4dfaa" stop-opacity="0" />
+                  </radialGradient>
+                </defs>
+                <!-- Rear counterweight behind pivot -->
+                <rect x="70.5" y="9" width="11" height="12" rx="2.6" fill="#3a2028" stroke="#e4c280" stroke-width="1.1" />
+                <line x1="72" y1="14" x2="80" y2="14" stroke="#f4dfaa" stroke-opacity="0.6" stroke-width="0.9" />
+                <!-- Tonearm metallic rod (under-shadow + brushed gold tube + top highlight) -->
+                <path d="M76 21 L76 36 C76 74 79 98 67 126 L56 142" stroke="#180d14" stroke-opacity="0.55" stroke-width="6.4" stroke-linecap="round" />
+                <path d="M76 21 L76 36 C76 74 79 98 67 126 L56 142" stroke="url(#taTube)" stroke-width="4.4" stroke-linecap="round" />
+                <path d="M75.1 22 L75.1 36 C75.1 74 78.1 98 66.1 126 L55.3 141.4" stroke="#fff7e2" stroke-opacity="0.65" stroke-width="1.1" stroke-linecap="round" />
+                <!-- Pivot cap & gimbal screw -->
+                <circle cx="76" cy="30" r="6.8" fill="#2c1420" stroke="#f4dfaa" stroke-width="1.3" />
+                <circle cx="76" cy="30" r="2.6" fill="#f6e7c2" />
+                <!-- Collar ring above headshell -->
+                <g transform="translate(56 141) rotate(36)">
+                  <rect x="-3.6" y="-4" width="7.2" height="5" rx="1.2" fill="#e5c583" stroke="#533223" stroke-width="0.7" />
+                  <!-- Wine-velvet & gold headshell cartridge -->
+                  <path d="M-5.8 1 L5.8 1 L7 18.5 C7 21 4.6 22.8 0 22.8 C-4.6 22.8 -7 21 -7 18.5 Z" fill="url(#taShell)" stroke="#f4dfaa" stroke-width="1.25" />
+                  <!-- Finger lift lever -->
+                  <path d="M5.8 9 L12.5 11.5" stroke="#f4dfaa" stroke-width="1.6" stroke-linecap="round" />
+                  <!-- Gold trim screws on cartridge -->
+                  <circle cx="-2.4" cy="7.5" r="1.15" fill="#f4dfaa" />
+                  <circle cx="2.4" cy="7.5" r="1.15" fill="#f4dfaa" />
+                  <line x1="-3.5" y1="14" x2="3.5" y2="14" stroke="#f4dfaa" stroke-opacity="0.55" stroke-width="0.9" />
+                  <!-- Silver-gold stylus needle tip -->
+                  <path d="M-1.5 22.5 L0 27.5 L1.5 22.5 Z" fill="#fff4d6" />
+                </g>
+                <!-- Soft warm contact glint at stylus tip when playing -->
+                <circle class="tonearm-stylus-glow" cx="42" cy="160" r="11" fill="url(#taGlow)" />
+              </svg>
+            </div>
+          </div>
         </div>
         <p class="eyebrow fade-up">ANNUAL MUSIC REPORT</p>
         <h1 class="fade-up">这一年，<br>我们把热爱唱成了舞台。</h1>
@@ -1747,7 +1888,7 @@
           <p id="posterText">你让声音汇聚成河，也让每一次合唱都有了温度。</p>
           <p>我们的舞台足迹，从春到冬<br>热爱不停，旋律不止。</p>
           <div class="qr" aria-label="上海电力大学四季音乐剧团二维码">
-            <img id="posterQrImg" src="./media/ZLGACfATzD.png" alt="上海电力大学四季音乐剧团二维码" />
+            <img id="posterQrImg" src="./media/qr-fourseasons-2026.png" alt="上海电力大学四季音乐剧团二维码" />
           </div>
           <p style="text-align:center;font-size:11px;color:rgba(244,223,170,.72);margin-bottom:0;letter-spacing:.08em;">关注上海电力大学四季音乐剧团</p>
         </div>
@@ -1835,6 +1976,7 @@
     const pages = [...document.querySelectorAll('.page')];
     const progress = document.getElementById('progress');
     const pageRail = document.getElementById('pageRail');
+    const recordWrap = document.getElementById('recordWrap');
     const vinylRecord = document.getElementById('vinylRecord');
 
     /* =========================================================================
@@ -2704,7 +2846,7 @@
         ctx.shadowColor = 'rgba(0, 0, 0, 0.48)';
         ctx.shadowBlur = 28;
         ctx.shadowOffsetY = 10;
-        ctx.fillStyle = '#efe3cb';
+        ctx.fillStyle = '#2b0f1d';
         roundedRectPath(ctx, qx, qy, qSize, qSize, 24);
         ctx.fill();
         ctx.restore();
@@ -3085,6 +3227,10 @@
       soundLabel.textContent = playing ? '音乐开' : '音乐关';
       soundBtn.classList.toggle('is-playing', playing);
       vinylRecord.classList.toggle('is-playing', playing);
+      if (recordWrap) {
+        recordWrap.classList.toggle('is-playing', playing);
+        recordWrap.setAttribute('aria-pressed', playing ? 'true' : 'false');
+      }
     }
 
     async function toggleBgm() {
@@ -3103,6 +3249,15 @@
     }
 
     soundBtn.addEventListener('click', toggleBgm);
+    if (recordWrap) {
+      recordWrap.addEventListener('click', toggleBgm);
+      recordWrap.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          toggleBgm();
+        }
+      });
+    }
     bgm.addEventListener('play', updateSoundButton);
     bgm.addEventListener('pause', updateSoundButton);
     bgm.addEventListener('error', updateSoundButton);
