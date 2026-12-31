@@ -1,0 +1,10 @@
+{
+  "name": "four-seasons-2026-annual-report",
+  "version": "1.0.0",
+  "private": true,
+  "description": "上海电力大学四季音乐剧团 2026 年度音乐报告（含 EdgeOne 云端 2027 愿望弹幕 API）",
+  "type": "module",
+  "dependencies": {
+    "@edgeone/pages-blob": "^0.0.21"
+  }
+}
