@@ -413,6 +413,7 @@
     .page > * {
       position: relative;
       z-index: 1;
+      flex-shrink: 0;
     }
 
     /* Typography */
@@ -1335,15 +1336,17 @@
         inset 0 0 0 5px rgba(244, 223, 170, .09);
     }
 
-    /* Page 9: Collector Annual Poster Studio (3 Art Templates × 5 Curated Palettes × Dual QR) */
+    /* Page 9: Collector Annual Poster Studio (Single Classic Theatrical Style × 2 Curated Palettes × Dual QR) */
     .poster-studio-page {
-      padding-bottom: calc(48px + env(safe-area-inset-bottom, 0px));
+      padding-bottom: calc(52px + env(safe-area-inset-bottom, 0px));
     }
 
     .poster-controls {
       margin: 10px 0 14px;
-      display: grid;
-      gap: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
       flex-shrink: 0;
     }
 
@@ -1351,77 +1354,53 @@
       flex-shrink: 0;
     }
 
-    .poster-ctrl-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
     .poster-ctrl-label {
       font-size: 11px;
-      letter-spacing: .12em;
-      color: rgba(244, 223, 170, .72);
+      letter-spacing: .14em;
+      color: rgba(244, 223, 170, .74);
       flex-shrink: 0;
     }
 
-    .poster-tpl-pills {
+    .poster-palette-pills {
       display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-      justify-content: flex-end;
+      align-items: center;
+      gap: 8px;
     }
 
-    .poster-tpl-btn {
+    .palette-pill {
       appearance: none;
-      border: 1px solid rgba(244, 223, 170, .24);
-      background: rgba(255, 255, 255, .045);
-      color: rgba(246, 241, 232, .8);
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      border: 1px solid rgba(244, 223, 170, .28);
+      background: rgba(255, 255, 255, .048);
+      color: rgba(246, 241, 232, .84);
       border-radius: 999px;
-      padding: 5px 11px;
-      font-size: 11.5px;
+      padding: 6px 13px 6px 9px;
+      font-size: 12px;
       font-family: var(--font-serif);
-      letter-spacing: .04em;
+      letter-spacing: .05em;
       cursor: pointer;
-      transition: border-color .22s ease, background-color .22s ease, color .22s ease, transform .2s ease;
+      transition: border-color .24s ease, background-color .24s ease, color .24s ease, box-shadow .24s ease;
     }
 
-    .poster-tpl-btn.active {
+    .palette-pill.active {
       border-color: var(--gold2);
       background: rgba(132, 38, 58, .55);
       color: #fff8ea;
-      box-shadow: 0 4px 14px rgba(125, 38, 56, .35);
+      box-shadow: 0 4px 16px rgba(125, 38, 56, .35);
     }
 
-    .poster-palette-swatches {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-    }
-
-    .palette-swatch {
-      appearance: none;
-      width: 24px;
-      height: 24px;
+    .palette-dot {
+      width: 14px;
+      height: 14px;
       border-radius: 50%;
-      border: 1.5px solid rgba(244, 223, 170, .4);
-      padding: 0;
-      cursor: pointer;
-      position: relative;
-      transition: transform .22s var(--ease-expo), box-shadow .22s ease, border-color .22s ease;
+      border: 1px solid rgba(244, 223, 170, .58);
+      flex-shrink: 0;
     }
 
-    .palette-swatch.active {
-      transform: scale(1.16);
-      border-color: #fff4d8;
-      box-shadow: 0 0 0 2px rgba(244, 223, 170, .42), 0 4px 12px rgba(0, 0, 0, .45);
-    }
-
-    .palette-swatch--burgundy { background: linear-gradient(135deg, #251531, #6b2238 58%, #1d0d1a); }
-    .palette-swatch--midnight { background: linear-gradient(135deg, #101d3b, #233b66 58%, #0a1020); }
-    .palette-swatch--amber    { background: linear-gradient(135deg, #241812, #633b22 58%, #170f0b); }
-    .palette-swatch--rose     { background: linear-gradient(135deg, #2b1726, #6b384c 58%, #1d101b); }
-    .palette-swatch--parchment { background: linear-gradient(135deg, #f3e9d6, #e1d0b4 62%, #d4be9b); }
+    .palette-dot--burgundy { background: linear-gradient(135deg, #251531, #6b2238 58%, #1d0d1a); }
+    .palette-dot--parchment { background: linear-gradient(135deg, #f3e9d6, #e1d0b4 62%, #d4be9b); }
 
     .poster {
       --p-bg: radial-gradient(circle at 50% 0%, rgba(216, 181, 109, .16), transparent 52%), linear-gradient(155deg, #1b1730 0%, #5a2031 54%, #130c18 100%);
@@ -1433,7 +1412,6 @@
       --p-muted: rgba(246, 241, 232, .82);
       --p-card: rgba(11, 8, 18, .34);
       --p-card-border: rgba(244, 223, 170, .24);
-      --p-sprocket: rgba(10, 6, 14, .76);
       margin-top: 2px;
       border-radius: 20px;
       padding: 22px 20px 18px;
@@ -1450,43 +1428,6 @@
       transition: background .4s ease, border-color .35s ease, color .35s ease;
     }
 
-    /* 5 Curated Palettes */
-    .poster[data-palette="midnight"] {
-      --p-bg: radial-gradient(circle at 50% 0%, rgba(186, 210, 246, .16), transparent 52%), linear-gradient(155deg, #0d162c 0%, #1e355e 52%, #090e1c 100%);
-      --p-border: rgba(226, 207, 166, .44);
-      --p-inner-border: rgba(212, 224, 245, .2);
-      --p-accent: #eddab0;
-      --p-accent-soft: rgba(237, 218, 176, .78);
-      --p-ink: #f8f5ee;
-      --p-muted: rgba(232, 238, 248, .82);
-      --p-card: rgba(7, 12, 26, .38);
-      --p-card-border: rgba(237, 218, 176, .24);
-    }
-
-    .poster[data-palette="amber"] {
-      --p-bg: radial-gradient(circle at 50% 0%, rgba(236, 193, 126, .18), transparent 52%), linear-gradient(155deg, #1f140f 0%, #56321e 52%, #130b08 100%);
-      --p-border: rgba(242, 210, 152, .45);
-      --p-inner-border: rgba(242, 210, 152, .22);
-      --p-accent: #f3d79e;
-      --p-accent-soft: rgba(243, 215, 158, .78);
-      --p-ink: #fff6e6;
-      --p-muted: rgba(246, 235, 218, .82);
-      --p-card: rgba(18, 10, 6, .38);
-      --p-card-border: rgba(243, 215, 158, .26);
-    }
-
-    .poster[data-palette="rose"] {
-      --p-bg: radial-gradient(circle at 50% 0%, rgba(245, 214, 206, .16), transparent 52%), linear-gradient(155deg, #271525 0%, #613044 52%, #190d18 100%);
-      --p-border: rgba(243, 218, 194, .44);
-      --p-inner-border: rgba(243, 218, 194, .2);
-      --p-accent: #f3dac2;
-      --p-accent-soft: rgba(243, 218, 194, .78);
-      --p-ink: #fff6f1;
-      --p-muted: rgba(248, 236, 234, .82);
-      --p-card: rgba(20, 9, 18, .36);
-      --p-card-border: rgba(243, 218, 194, .24);
-    }
-
     .poster[data-palette="parchment"] {
       --p-bg:
         radial-gradient(circle at 50% 0%, rgba(255, 252, 244, .65), transparent 54%),
@@ -1500,7 +1441,6 @@
       --p-muted: rgba(58, 26, 37, .82);
       --p-card: rgba(255, 250, 240, .54);
       --p-card-border: rgba(118, 34, 56, .24);
-      --p-sprocket: rgba(74, 24, 39, .72);
       box-shadow:
         0 24px 60px rgba(0, 0, 0, .42),
         inset 0 1px 0 rgba(255, 255, 255, .65);
@@ -1517,9 +1457,8 @@
       z-index: 1;
     }
 
-    /* Template 1: Vinyl Playbill — subtle grooved vinyl arc at top */
+    /* Subtle grooved vinyl arc at top */
     .poster-vinyl-arc {
-      display: none;
       position: absolute;
       top: -64px;
       left: 50%;
@@ -1529,75 +1468,27 @@
       border-radius: 50%;
       background: repeating-radial-gradient(circle, rgba(255, 255, 255, .04) 0 1px, transparent 2px 5px);
       border: 1px solid var(--p-inner-border);
-      opacity: .65;
+      opacity: .62;
       pointer-events: none;
       z-index: 0;
     }
 
-    .poster[data-template="vinyl"] .poster-vinyl-arc { display: block; }
-
-    /* Template 2: 35mm Cinema Film — left & right film sprockets + left-aligned editorial layout */
-    .poster-film-strip {
-      display: none;
-      position: absolute;
-      top: 12px;
-      bottom: 12px;
-      width: 10px;
-      background-image: repeating-linear-gradient(
-        180deg,
-        var(--p-sprocket) 0 9px,
-        transparent 9px 18px
-      );
-      border-radius: 2px;
-      pointer-events: none;
-      z-index: 2;
-      opacity: .85;
-    }
-    .poster-film-strip--l { left: 6px; }
-    .poster-film-strip--r { right: 6px; }
-
-    .poster[data-template="film"] {
-      padding: 20px 26px 18px;
-      text-align: left;
-    }
-    .poster[data-template="film"]::before {
-      left: 20px;
-      right: 20px;
-      border-radius: 6px;
-    }
-    .poster[data-template="film"] .poster-film-strip { display: block; }
-    .poster[data-template="film"] .poster-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 8px;
-    }
-    .poster[data-template="film"] .ornament-rule { display: none; }
-    .poster[data-template="film"] .poster-identity-title {
-      font-size: 29px;
-      margin: 6px 0 6px;
-    }
-    .poster[data-template="film"] .poster-wish-box {
-      border-left: 2.5px solid var(--p-accent);
-      border-radius: 6px 12px 12px 6px;
-    }
-
-    /* Template 3: Gilded Letterpress — wax seal stamp + stationery note box */
+    /* Wax seal stamp in top-right corner */
     .poster-wax-stamp {
-      display: none;
       position: absolute;
       top: 14px;
       right: 14px;
-      width: 44px;
-      height: 44px;
+      width: 42px;
+      height: 42px;
       border-radius: 50%;
       border: 1.2px solid var(--p-accent);
       background: radial-gradient(circle at 35% 30%, rgba(164, 48, 72, .88), rgba(86, 20, 38, .92));
       color: #fae8be;
       font-family: var(--font-serif);
-      font-size: 10px;
+      font-size: 9.5px;
       line-height: 1.15;
       letter-spacing: .06em;
+      display: grid;
       place-items: center;
       text-align: center;
       transform: rotate(10deg);
@@ -1606,13 +1497,7 @@
       z-index: 2;
     }
 
-    .poster[data-template="letterpress"] .poster-wax-stamp { display: grid; }
-    .poster[data-template="letterpress"] .poster-wish-box {
-      border-style: dashed;
-      border-radius: 10px;
-    }
-
-    .poster > *:not(.poster-vinyl-arc):not(.poster-film-strip):not(.poster-wax-stamp) {
+    .poster > *:not(.poster-vinyl-arc):not(.poster-wax-stamp) {
       position: relative;
       z-index: 2;
     }
@@ -2094,7 +1979,6 @@
       .month-switch { margin-top: 12px; }
       .month-switch button { padding: 10px 6px; }
       .poster { padding: 18px 16px 15px; }
-      .poster[data-template="film"] { padding: 18px 23px 15px; }
       .poster-identity-title { font-size: 27px; }
       .qr { width: 78px; height: 78px; }
     }
@@ -2279,6 +2163,7 @@
             <div class="letter-seal" aria-hidden="true">四季</div>
           </div>
         </div>
+        <div class="hint" style="margin-top:16px;">向下读完信笺，继续翻阅下一页</div>
       </article>
 
       <article class="page" data-title="音乐人格" data-num="06">
@@ -2336,31 +2221,22 @@
         <p class="eyebrow fade-up">YOUR ANNUAL POSTER</p>
         <h2 class="fade-up" style="margin-bottom:8px;">这是属于你的<br>年度音乐记忆。</h2>
 
-        <div class="poster-controls fade-up" aria-label="自定义海报风格与配色">
-          <div class="poster-ctrl-row">
-            <span class="poster-ctrl-label">风格</span>
-            <div class="poster-tpl-pills" id="posterTplPills">
-              <button type="button" class="poster-tpl-btn active" data-tpl="vinyl">黑胶典藏</button>
-              <button type="button" class="poster-tpl-btn" data-tpl="film">35mm 胶片</button>
-              <button type="button" class="poster-tpl-btn" data-tpl="letterpress">岁末信笺</button>
-            </div>
-          </div>
-          <div class="poster-ctrl-row">
-            <span class="poster-ctrl-label">配色</span>
-            <div class="poster-palette-swatches" id="posterPaletteSwatches">
-              <button type="button" class="palette-swatch palette-swatch--burgundy active" data-palette="burgundy" title="勃艮第丝绒" aria-label="勃艮第丝绒"></button>
-              <button type="button" class="palette-swatch palette-swatch--midnight" data-palette="midnight" title="午夜蓝调" aria-label="午夜蓝调"></button>
-              <button type="button" class="palette-swatch palette-swatch--amber" data-palette="amber" title="琥珀黑胶" aria-label="琥珀黑胶"></button>
-              <button type="button" class="palette-swatch palette-swatch--rose" data-palette="rose" title="暮玫瑰雾" aria-label="暮玫瑰雾"></button>
-              <button type="button" class="palette-swatch palette-swatch--parchment" data-palette="parchment" title="古卷宣纸" aria-label="古卷宣纸"></button>
-            </div>
+        <div class="poster-controls fade-up" aria-label="切换海报配色">
+          <span class="poster-ctrl-label">海报配色</span>
+          <div class="poster-palette-pills" id="posterPaletteSwatches">
+            <button type="button" class="palette-pill active" data-palette="burgundy">
+              <span class="palette-dot palette-dot--burgundy" aria-hidden="true"></span>
+              <span>勃艮第丝绒</span>
+            </button>
+            <button type="button" class="palette-pill" data-palette="parchment">
+              <span class="palette-dot palette-dot--parchment" aria-hidden="true"></span>
+              <span>古卷宣纸</span>
+            </button>
           </div>
         </div>
 
-        <div class="poster fade-up" id="poster" data-template="vinyl" data-palette="burgundy">
+        <div class="poster fade-up" id="poster" data-palette="burgundy">
           <div class="poster-vinyl-arc" aria-hidden="true"></div>
-          <div class="poster-film-strip poster-film-strip--l" aria-hidden="true"></div>
-          <div class="poster-film-strip poster-film-strip--r" aria-hidden="true"></div>
           <div class="poster-wax-stamp" aria-hidden="true"><span>四季<br>2026</span></div>
 
           <div class="poster-head">
@@ -3221,7 +3097,6 @@
     const posterWishTextEl = document.getElementById('posterWishText');
     const posterWishAuthorEl = document.getElementById('posterWishAuthor');
     const editWishLink = document.getElementById('editWishLink');
-    let posterTemplate = 'vinyl';
     let posterPalette = 'burgundy';
 
     function syncPosterPreview() {
@@ -3239,24 +3114,15 @@
         }
       }
       if (posterEl) {
-        posterEl.dataset.template = posterTemplate;
         posterEl.dataset.palette = posterPalette;
       }
     }
-
-    document.getElementById('posterTplPills').addEventListener('click', (e) => {
-      const btn = e.target.closest('[data-tpl]');
-      if (!btn) return;
-      posterTemplate = btn.dataset.tpl;
-      document.querySelectorAll('#posterTplPills .poster-tpl-btn').forEach(b => b.classList.toggle('active', b === btn));
-      syncPosterPreview();
-    });
 
     document.getElementById('posterPaletteSwatches').addEventListener('click', (e) => {
       const btn = e.target.closest('[data-palette]');
       if (!btn) return;
       posterPalette = btn.dataset.palette;
-      document.querySelectorAll('#posterPaletteSwatches .palette-swatch').forEach(b => b.classList.toggle('active', b === btn));
+      document.querySelectorAll('#posterPaletteSwatches .palette-pill').forEach(b => b.classList.toggle('active', b === btn));
       syncPosterPreview();
     });
 
@@ -3404,52 +3270,6 @@
         muted: 'rgba(246, 241, 232, 0.84)',
         cardFill: 'rgba(11, 8, 18, 0.38)',
         cardBorder: 'rgba(244, 223, 170, 0.28)',
-        sprocket: 'rgba(10, 6, 14, 0.78)',
-        qrBg: '#2b0f1d',
-        light: false
-      },
-      midnight: {
-        bgStops: ['#0d162c', '#1e355e', '#090e1c'],
-        glow: 'rgba(186, 210, 246, 0.22)',
-        border: 'rgba(237, 218, 176, 0.52)',
-        innerBorder: 'rgba(212, 224, 245, 0.24)',
-        accent: '#eddab0',
-        accentSoft: 'rgba(237, 218, 176, 0.8)',
-        ink: '#f8f5ee',
-        muted: 'rgba(232, 238, 248, 0.85)',
-        cardFill: 'rgba(7, 12, 26, 0.44)',
-        cardBorder: 'rgba(237, 218, 176, 0.28)',
-        sprocket: 'rgba(5, 9, 18, 0.82)',
-        qrBg: '#1c1226',
-        light: false
-      },
-      amber: {
-        bgStops: ['#1f140f', '#56321e', '#130b08'],
-        glow: 'rgba(236, 193, 126, 0.24)',
-        border: 'rgba(243, 215, 158, 0.54)',
-        innerBorder: 'rgba(243, 215, 158, 0.24)',
-        accent: '#f3d79e',
-        accentSoft: 'rgba(243, 215, 158, 0.8)',
-        ink: '#fff6e6',
-        muted: 'rgba(246, 235, 218, 0.85)',
-        cardFill: 'rgba(18, 10, 6, 0.42)',
-        cardBorder: 'rgba(243, 215, 158, 0.3)',
-        sprocket: 'rgba(12, 6, 3, 0.82)',
-        qrBg: '#2b0f1d',
-        light: false
-      },
-      rose: {
-        bgStops: ['#271525', '#613044', '#190d18'],
-        glow: 'rgba(245, 214, 206, 0.22)',
-        border: 'rgba(243, 218, 194, 0.52)',
-        innerBorder: 'rgba(243, 218, 194, 0.24)',
-        accent: '#f3dac2',
-        accentSoft: 'rgba(243, 218, 194, 0.8)',
-        ink: '#fff6f1',
-        muted: 'rgba(248, 236, 234, 0.84)',
-        cardFill: 'rgba(20, 9, 18, 0.4)',
-        cardBorder: 'rgba(243, 218, 194, 0.28)',
-        sprocket: 'rgba(14, 6, 13, 0.8)',
         qrBg: '#2b0f1d',
         light: false
       },
@@ -3464,7 +3284,6 @@
         muted: 'rgba(58, 26, 37, 0.84)',
         cardFill: 'rgba(255, 250, 240, 0.62)',
         cardBorder: 'rgba(118, 34, 56, 0.28)',
-        sprocket: 'rgba(74, 24, 39, 0.78)',
         qrBg: '#2b0f1d',
         light: true
       }
@@ -3480,7 +3299,6 @@
       ]);
 
       const pal = POSTER_PALETTES[posterPalette] || POSTER_PALETTES.burgundy;
-      const tpl = posterTemplate || 'vinyl';
 
       const W = 900;
       const H = 1560;
@@ -3503,7 +3321,7 @@
       ctx.fillStyle = glow;
       ctx.fillRect(0, 0, W, H);
 
-      // Subtle paper fiber lines for parchment / editorial grain
+      // Subtle paper fiber lines for editorial texture
       ctx.save();
       ctx.strokeStyle = pal.light ? 'rgba(114, 35, 55, 0.032)' : 'rgba(255, 255, 255, 0.016)';
       ctx.lineWidth = 1;
@@ -3515,116 +3333,85 @@
       }
       ctx.restore();
 
-      // 2. Template-specific theatrical ornaments & borders
-      const isFilm = tpl === 'film';
-      const frameX = isFilm ? 68 : 38;
+      // 2. Classic centered theatrical borders + subtle top vinyl grooves + corner stars + wax seal
+      const frameX = 38;
       const frameW = W - frameX * 2;
 
-      if (tpl === 'vinyl') {
-        // Grooved vinyl disc arc peeking from top center
-        ctx.save();
-        const vx = W / 2, vy = -120;
-        for (let rad = 160; rad <= 320; rad += 14) {
-          ctx.beginPath();
-          ctx.arc(vx, vy, rad, 0, Math.PI * 2);
-          ctx.strokeStyle = pal.light ? 'rgba(118, 34, 56, 0.08)' : 'rgba(244, 223, 170, 0.08)';
-          ctx.lineWidth = 1.5;
-          ctx.stroke();
-        }
-        ctx.restore();
+      ctx.save();
+      const vx = W / 2, vy = -120;
+      for (let rad = 160; rad <= 320; rad += 14) {
+        ctx.beginPath();
+        ctx.arc(vx, vy, rad, 0, Math.PI * 2);
+        ctx.strokeStyle = pal.light ? 'rgba(118, 34, 56, 0.06)' : 'rgba(244, 223, 170, 0.075)';
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
       }
+      ctx.restore();
 
-      if (isFilm) {
-        // 35mm Cinema film sprocket holes down both left & right edges
-        ctx.save();
-        ctx.fillStyle = pal.sprocket;
-        for (let sy = 44; sy < H - 56; sy += 66) {
-          roundedRectPath(ctx, 20, sy, 28, 40, 6);
-          ctx.fill();
-          roundedRectPath(ctx, W - 48, sy, 28, 40, 6);
-          ctx.fill();
-        }
-        ctx.restore();
-      }
-
-      // Outer & inner theatrical frames
       ctx.strokeStyle = pal.border;
       ctx.lineWidth = 2;
-      roundedRectPath(ctx, frameX, 38, frameW, H - 76, isFilm ? 12 : 26);
+      roundedRectPath(ctx, frameX, 38, frameW, H - 76, 26);
       ctx.stroke();
 
       ctx.strokeStyle = pal.innerBorder;
       ctx.lineWidth = 1;
-      roundedRectPath(ctx, frameX + 14, 52, frameW - 28, H - 104, isFilm ? 8 : 18);
+      roundedRectPath(ctx, frameX + 14, 52, frameW - 28, H - 104, 18);
       ctx.stroke();
 
-      if (!isFilm) {
-        [[72, 72], [W - 72, 72], [72, H - 72], [W - 72, H - 72]].forEach(([x, y]) => {
-          drawStar(ctx, x, y, 8, 2.5, pal.accent);
-        });
-      }
+      [[72, 72], [W - 72, 72], [72, H - 72], [W - 72, H - 72]].forEach(([x, y]) => {
+        drawStar(ctx, x, y, 8, 2.5, pal.accent);
+      });
 
-      if (tpl === 'letterpress') {
-        // Circular wax seal stamp in top-right corner
-        ctx.save();
-        ctx.translate(W - 126, 136);
-        ctx.rotate(0.16);
-        const sg = ctx.createRadialGradient(-12, -14, 6, 0, 0, 56);
-        sg.addColorStop(0, '#b33652');
-        sg.addColorStop(1, '#581529');
-        ctx.fillStyle = sg;
-        ctx.beginPath();
-        ctx.arc(0, 0, 52, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.strokeStyle = '#f4dfaa';
-        ctx.lineWidth = 2;
-        ctx.stroke();
-        ctx.strokeStyle = 'rgba(244, 223, 170, 0.42)';
-        ctx.lineWidth = 1;
-        ctx.beginPath();
-        ctx.arc(0, 0, 42, 0, Math.PI * 2);
-        ctx.stroke();
-        ctx.fillStyle = '#fae8be';
-        ctx.textAlign = 'center';
-        ctx.font = '600 22px "Songti SC", "STSong", serif';
-        ctx.fillText('四季', 0, -3);
-        ctx.font = '600 18px "Cormorant Garamond", Georgia, serif';
-        ctx.fillText('2026', 0, 22);
-        ctx.restore();
-      }
+      // Circular wax seal stamp in top-right corner
+      ctx.save();
+      ctx.translate(W - 124, 134);
+      ctx.rotate(0.16);
+      const sg = ctx.createRadialGradient(-12, -14, 6, 0, 0, 54);
+      sg.addColorStop(0, '#b33652');
+      sg.addColorStop(1, '#581529');
+      ctx.fillStyle = sg;
+      ctx.beginPath();
+      ctx.arc(0, 0, 50, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = '#f4dfaa';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      ctx.strokeStyle = 'rgba(244, 223, 170, 0.42)';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.arc(0, 0, 40, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.fillStyle = '#fae8be';
+      ctx.textAlign = 'center';
+      ctx.font = '600 22px "Songti SC", "STSong", serif';
+      ctx.fillText('四季', 0, -3);
+      ctx.font = '600 18px "Cormorant Garamond", Georgia, serif';
+      ctx.fillText('2026', 0, 21);
+      ctx.restore();
 
       // 3. Header
-      const leftPad = isFilm ? 108 : 96;
+      const leftPad = 96;
       const contentW = W - leftPad * 2;
-      ctx.textAlign = isFilm ? 'left' : 'center';
-      const anchorX = isFilm ? leftPad : W / 2;
+      ctx.textAlign = 'center';
+      const anchorX = W / 2;
 
       ctx.fillStyle = pal.accent;
       ctx.font = '600 20px "Cinzel", Georgia, serif';
-      ctx.fillText(isFilm ? '35MM ANNUAL PLAYBILL  ·  REEL 2026' : 'ANNUAL MUSIC REPORT  ·  2026', anchorX, 118);
+      ctx.fillText('ANNUAL MUSIC REPORT  ·  2026', anchorX, 118);
 
       ctx.fillStyle = pal.accentSoft;
       ctx.font = '500 24px "Songti SC", "STSong", serif';
       ctx.fillText('上海电力大学 · 校四季音乐剧团', anchorX, 162);
 
-      if (!isFilm) {
-        ctx.strokeStyle = pal.innerBorder;
-        ctx.lineWidth = 1;
-        ctx.beginPath();
-        ctx.moveTo(150, 198);
-        ctx.lineTo(W / 2 - 22, 198);
-        ctx.moveTo(W / 2 + 22, 198);
-        ctx.lineTo(W - 150, 198);
-        ctx.stroke();
-        drawStar(ctx, W / 2, 198, 7.5, 2.3, pal.accent);
-      } else {
-        ctx.strokeStyle = pal.innerBorder;
-        ctx.lineWidth = 1;
-        ctx.beginPath();
-        ctx.moveTo(leftPad, 190);
-        ctx.lineTo(W - leftPad, 190);
-        ctx.stroke();
-      }
+      ctx.strokeStyle = pal.innerBorder;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(150, 198);
+      ctx.lineTo(W / 2 - 22, 198);
+      ctx.moveTo(W / 2 + 22, 198);
+      ctx.lineTo(W - 150, 198);
+      ctx.stroke();
+      drawStar(ctx, W / 2, 198, 7.5, 2.3, pal.accent);
 
       // 4. HERO SECTION (Largest area): Stage Identity + 2027 Wish Danmaku
       ctx.fillStyle = pal.accentSoft;
@@ -3654,15 +3441,8 @@
       ctx.fill();
       ctx.strokeStyle = pal.cardBorder;
       ctx.lineWidth = 1.6;
-      if (tpl === 'letterpress') ctx.setLineDash([8, 6]);
       roundedRectPath(ctx, wishX, wishY, wishW, wishH, 20);
       ctx.stroke();
-      ctx.setLineDash([]);
-      if (isFilm) {
-        ctx.fillStyle = pal.accent;
-        roundedRectPath(ctx, wishX, wishY + 18, 6, wishH - 36, 3);
-        ctx.fill();
-      }
       ctx.restore();
 
       ctx.textAlign = 'left';
