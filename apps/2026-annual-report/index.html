@@ -279,13 +279,13 @@
       50% { height: 10px; }
     }
 
-    /* Completely hidden native scrollbar — replaced by refined champagne chapter rail */
+    /* Completely hidden native scrollbar — strict full-page mandatory snap */
     .stage {
       position: absolute;
       inset: 0;
       overflow-y: auto;
       overflow-x: hidden;
-      scroll-snap-type: y proximity;
+      scroll-snap-type: y mandatory;
       overscroll-behavior-y: contain;
       -webkit-overflow-scrolling: touch;
       scrollbar-width: none;
@@ -341,9 +341,11 @@
       box-shadow: 0 0 10px rgba(244, 223, 170, .48);
     }
 
-    /* Individual story pages (with safe-area insets + breathing room from right rail) */
+    /* Individual story pages: each locks to 100% viewport so scrolling never stalls between pages */
     .page {
+      height: 100%;
       min-height: 100%;
+      flex: 0 0 100%;
       scroll-snap-align: start;
       scroll-snap-stop: always;
       padding: calc(78px + env(safe-area-inset-top, 0px)) 28px calc(86px + env(safe-area-inset-bottom, 0px)) 24px;
@@ -353,13 +355,24 @@
       position: relative;
       isolation: isolate;
       overflow-x: clip;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior-y: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    .page::-webkit-scrollbar {
+      width: 0;
+      height: 0;
+      display: none;
     }
 
     .page.tall {
       justify-content: flex-start;
       padding-top: calc(76px + env(safe-area-inset-top, 0px));
       padding-bottom: calc(56px + env(safe-area-inset-bottom, 0px));
-      scroll-snap-stop: normal;
+      scroll-snap-stop: always;
     }
 
     @media (max-width: 400px) {
@@ -2150,7 +2163,19 @@
       if (e.pointerType !== 'mouse') stopSmoothScroll();
     }, { passive: true });
 
-    function smoothScrollTo(targetTop, duration = 680) {
+    function pageCanScrollInternally(pageEl) {
+      return !!pageEl && (pageEl.scrollHeight > pageEl.clientHeight + 6);
+    }
+
+    function isAtPageTop(pageEl) {
+      return !pageCanScrollInternally(pageEl) || pageEl.scrollTop <= 3;
+    }
+
+    function isAtPageBottom(pageEl) {
+      return !pageCanScrollInternally(pageEl) || (pageEl.scrollTop + pageEl.clientHeight >= pageEl.scrollHeight - 4);
+    }
+
+    function smoothScrollTo(targetTop, duration = 620) {
       stopSmoothScroll();
       if (prefersReducedMotion) {
         stage.scrollTop = targetTop;
@@ -2160,6 +2185,7 @@
       const startTop = stage.scrollTop;
       const distance = targetTop - startTop;
       if (Math.abs(distance) < 2) {
+        stage.scrollTop = targetTop;
         updateActivePage();
         return;
       }
@@ -2189,24 +2215,36 @@
       const target = pages[clamped];
       if (!target) return;
       target.classList.add('is-revealed');
-      smoothScrollTo(target.offsetTop, 700);
+      if (clamped !== activePageIndex && pageCanScrollInternally(target)) {
+        // Entering from above starts at top; returning from below keeps bottom edge ready for continuous upward reading
+        target.scrollTop = clamped > activePageIndex ? 0 : Math.max(0, target.scrollHeight - target.clientHeight);
+      }
+      smoothScrollTo(target.offsetTop, 620);
     }
 
-    // Desktop mouse/trackpad wheel: inertia-aware silky chapter turn on full-screen pages,
-    // natural internal scroll on tall pages with smooth snap when crossing top/bottom edges!
+    // Desktop mouse/trackpad wheel: crisp mandatory single-page snap, never stalls between pages!
+    let wheelAccum = 0;
+    let wheelAccumDir = 0;
+    let edgeBoundaryDelayUntil = 0;
+
     stage.addEventListener('wheel', (e) => {
       if (e.target && e.target.closest('.admin-list')) return;
       if (photoLightbox.classList.contains('open') || posterModal.classList.contains('open')) return;
 
       const now = performance.now();
-      const absDelta = Math.abs(e.deltaY);
+      const dy = e.deltaY;
+      const absDelta = Math.abs(dy);
+      if (absDelta < 0.5) return;
+
+      const dir = dy > 0 ? 1 : -1;
       const gap = now - lastWheelTime;
 
-      // Unlock trackpad inertia lock once wheel stream goes quiet (>= 180ms)
-      // or clearly re-accelerates as a brand-new flick after cooldown
+      // Unlock previous page-turn inertia lock once the gesture pauses (>= 165ms)
+      // or clearly starts a fresh flick after cooldown
       if (wheelGestureLocked) {
-        if (gap >= 180 || (now >= wheelLockedUntil && absDelta > lastAbsDelta * 1.45 && absDelta >= 18)) {
+        if (gap >= 165 || (now >= wheelLockedUntil && absDelta > lastAbsDelta * 1.45 && absDelta >= 16)) {
           wheelGestureLocked = false;
+          wheelAccum = 0;
         }
       }
       lastWheelTime = now;
@@ -2216,39 +2254,111 @@
         e.preventDefault();
         return;
       }
-      if (absDelta < 12) return;
 
       const current = pages[activePageIndex];
       if (!current) return;
-      const dir = e.deltaY > 0 ? 1 : -1;
-      const pageTop = current.offsetTop;
-      const pageBottom = pageTop + current.offsetHeight;
-      const viewTop = stage.scrollTop;
-      const viewBottom = viewTop + stage.clientHeight;
-      const isTall = current.offsetHeight > stage.clientHeight + 24;
 
-      if (!isTall) {
-        const nextIdx = activePageIndex + dir;
-        if (nextIdx >= 0 && nextIdx < pages.length) {
-          e.preventDefault();
-          wheelGestureLocked = true;
-          wheelLockedUntil = now + 680;
-          goToPage(nextIdx);
+      // Inside a tall page (e.g. Teacher's Letter / 2027 Wishes), allow smooth internal scroll first
+      const canInternal = pageCanScrollInternally(current);
+      if (canInternal) {
+        const atEdge = dir > 0 ? isAtPageBottom(current) : isAtPageTop(current);
+        if (!atEdge) {
+          wheelAccum = 0;
+          edgeBoundaryDelayUntil = now + 140;
+          return;
         }
-      } else {
-        if (dir > 0 && viewBottom >= pageBottom - 16 && activePageIndex < pages.length - 1) {
+        // Brief 140ms cushion right after hitting internal edge so trackpad inertia doesn't accidentally flip page
+        if (now < edgeBoundaryDelayUntil && gap < 120) {
           e.preventDefault();
+          return;
+        }
+      }
+
+      // Always prevent native fractional scrolling on stage so it can NEVER stall halfway between two pages
+      e.preventDefault();
+
+      if (gap > 160 || dir !== wheelAccumDir) {
+        wheelAccum = 0;
+        wheelAccumDir = dir;
+      }
+      wheelAccum += absDelta;
+
+      // Crisp low threshold: a single mouse wheel tick (~100px) or gentle trackpad flick (~26px) snaps immediately
+      if (wheelAccum >= 26) {
+        const nextIdx = activePageIndex + dir;
+        wheelAccum = 0;
+        if (nextIdx >= 0 && nextIdx < pages.length) {
           wheelGestureLocked = true;
-          wheelLockedUntil = now + 680;
-          goToPage(activePageIndex + 1);
-        } else if (dir < 0 && viewTop <= pageTop + 16 && activePageIndex > 0) {
-          e.preventDefault();
-          wheelGestureLocked = true;
-          wheelLockedUntil = now + 680;
-          goToPage(activePageIndex - 1);
+          wheelLockedUntil = now + 620;
+          goToPage(nextIdx);
         }
       }
     }, { passive: false });
+
+    // Mobile touch bridge for tall pages + Snap-Guard ensuring touch never stalls between pages
+    let touchStartY = 0;
+    let touchStartAtTop = false;
+    let touchStartAtBottom = false;
+    let touchActive = false;
+    let snapGuardTimer = 0;
+
+    stage.addEventListener('touchstart', (e) => {
+      if (!e.touches[0]) return;
+      if (e.target && e.target.closest('.admin-list, input, textarea')) return;
+      touchActive = true;
+      clearTimeout(snapGuardTimer);
+      touchStartY = e.touches[0].clientY;
+      const cur = pages[activePageIndex];
+      touchStartAtTop = isAtPageTop(cur);
+      touchStartAtBottom = isAtPageBottom(cur);
+    }, { passive: true });
+
+    stage.addEventListener('touchend', (e) => {
+      touchActive = false;
+      if (!e.changedTouches[0]) return;
+      if (e.target && e.target.closest('.admin-list, input, textarea')) return;
+      const cur = pages[activePageIndex];
+      const deltaY = touchStartY - e.changedTouches[0].clientY; // positive = swipe up (next page)
+
+      // On tall pages, swiping up from the very bottom or down from the very top cleanly snaps to adjacent page
+      if (pageCanScrollInternally(cur)) {
+        if (deltaY > 42 && touchStartAtBottom && isAtPageBottom(cur) && activePageIndex < pages.length - 1) {
+          goToPage(activePageIndex + 1);
+          return;
+        }
+        if (deltaY < -42 && touchStartAtTop && isAtPageTop(cur) && activePageIndex > 0) {
+          goToPage(activePageIndex - 1);
+          return;
+        }
+      }
+
+      // Snap-Guard fallback for WebViews where native mandatory snap settles slightly off-grid
+      clearTimeout(snapGuardTimer);
+      snapGuardTimer = setTimeout(enforcePageSnap, 140);
+    }, { passive: true });
+
+    function findNearestPageIndex() {
+      const top = stage.scrollTop;
+      let nearest = 0;
+      let minDist = Infinity;
+      for (let i = 0; i < pages.length; i++) {
+        const d = Math.abs(pages[i].offsetTop - top);
+        if (d < minDist) {
+          minDist = d;
+          nearest = i;
+        }
+      }
+      return nearest;
+    }
+
+    function enforcePageSnap() {
+      if (isAnimatingScroll || touchActive) return;
+      const nearest = findNearestPageIndex();
+      const targetTop = pages[nearest].offsetTop;
+      if (Math.abs(stage.scrollTop - targetTop) > 2) {
+        smoothScrollTo(targetTop, 360);
+      }
+    }
 
     // Keyboard chapter navigation (desktop convenience)
     window.addEventListener('keydown', (e) => {
@@ -2265,20 +2375,19 @@
         return;
       }
       const curPage = pages[activePageIndex];
-      const isTall = curPage && curPage.scrollHeight > stage.clientHeight + 24;
       if (e.key === 'ArrowDown' || e.key === 'PageDown') {
-        if (isTall) {
-          const rect = curPage.getBoundingClientRect();
-          const stageRect = stage.getBoundingClientRect();
-          if (rect.bottom > stageRect.bottom + 14) return;
+        if (pageCanScrollInternally(curPage) && !isAtPageBottom(curPage)) {
+          curPage.scrollBy({ top: Math.round(curPage.clientHeight * 0.65), behavior: 'smooth' });
+          e.preventDefault();
+          return;
         }
         e.preventDefault();
         goToPage(activePageIndex + 1);
       } else if (e.key === 'ArrowUp' || e.key === 'PageUp') {
-        if (isTall) {
-          const rect = curPage.getBoundingClientRect();
-          const stageRect = stage.getBoundingClientRect();
-          if (rect.top < stageRect.top - 14) return;
+        if (pageCanScrollInternally(curPage) && !isAtPageTop(curPage)) {
+          curPage.scrollBy({ top: -Math.round(curPage.clientHeight * 0.65), behavior: 'smooth' });
+          e.preventDefault();
+          return;
         }
         e.preventDefault();
         goToPage(activePageIndex - 1);
@@ -2286,38 +2395,38 @@
     });
 
     function updateActivePage() {
-      const maxScroll = Math.max(1, stage.scrollHeight - stage.clientHeight);
+      const h = Math.max(1, stage.clientHeight);
+      const maxScroll = Math.max(1, stage.scrollHeight - h);
       const ratio = Math.max(0, Math.min(1, stage.scrollTop / maxScroll));
       phone.style.setProperty('--stage-progress', ratio.toFixed(4));
 
-      const stageRect = stage.getBoundingClientRect();
-      const anchor = stageRect.top + Math.min(140, stageRect.height * 0.24);
-      let nextIndex = 0;
-      if (stage.scrollTop >= maxScroll - 10) {
-        nextIndex = pages.length - 1;
-      } else {
-        pages.forEach((page, index) => {
-          const rect = page.getBoundingClientRect();
-          if (rect.top <= anchor && rect.bottom > anchor) nextIndex = index;
-        });
-      }
+      const nextIndex = findNearestPageIndex();
 
       progress.style.transform = `scaleX(${((nextIndex + 1) / pages.length).toFixed(4)})`;
-      if (nextIndex === activePageIndex) return;
-      activePageIndex = nextIndex;
-      pages.forEach((p, i) => {
-        p.classList.toggle('active', i === nextIndex);
-        if (i === nextIndex) p.classList.add('is-revealed');
-      });
-      railDots.forEach((d, i) => d.classList.toggle('active', i === nextIndex));
+      if (nextIndex !== activePageIndex) {
+        activePageIndex = nextIndex;
+        pages.forEach((p, i) => {
+          p.classList.toggle('active', i === nextIndex);
+          if (i === nextIndex) p.classList.add('is-revealed');
+        });
+        railDots.forEach((d, i) => d.classList.toggle('active', i === nextIndex));
 
-      if (nextIndex === 1) animateCounters();
-      if (nextIndex === 7) startDanmakuLoop();
-      else stopDanmakuLoop();
+        if (nextIndex === 1) animateCounters();
+        if (nextIndex === 7) startDanmakuLoop();
+        else stopDanmakuLoop();
+      }
+
+      if (!isAnimatingScroll && !touchActive) {
+        clearTimeout(snapGuardTimer);
+        snapGuardTimer = setTimeout(enforcePageSnap, 150);
+      }
     }
 
     stage.addEventListener('scroll', updateActivePage, { passive: true });
-    window.addEventListener('resize', updateActivePage);
+    window.addEventListener('resize', () => {
+      updateActivePage();
+      enforcePageSnap();
+    });
 
     let counted = false;
     function animateCounters() {
@@ -2419,8 +2528,8 @@
       if (nextIndex >= 0 && nextIndex < monthOrder.length) {
         currentMonthIndex = nextIndex;
         renderMonthCard(true);
-        if (stage.scrollTop > pages[2].offsetTop + 24) {
-          smoothScrollTo(pages[2].offsetTop, 420);
+        if (pages[2].scrollTop > 12) {
+          pages[2].scrollTo({ top: 0, behavior: 'smooth' });
         }
       } else if (nextIndex >= monthOrder.length) {
         goToPage(3);
@@ -2434,8 +2543,8 @@
       if (idx !== currentMonthIndex) {
         currentMonthIndex = idx;
         renderMonthCard(true);
-        if (stage.scrollTop > pages[2].offsetTop + 24) {
-          smoothScrollTo(pages[2].offsetTop, 420);
+        if (pages[2].scrollTop > 12) {
+          pages[2].scrollTo({ top: 0, behavior: 'smooth' });
         }
       }
     });
@@ -2491,8 +2600,8 @@
       if (galleryPage > 0) {
         galleryPage -= 1;
         renderGallery(true);
-        if (stage.scrollTop > pages[3].offsetTop + 24) {
-          smoothScrollTo(pages[3].offsetTop, 420);
+        if (pages[3].scrollTop > 12) {
+          pages[3].scrollTo({ top: 0, behavior: 'smooth' });
         }
       }
     });
@@ -2501,8 +2610,8 @@
       if (galleryPage < galleryPageCount() - 1) {
         galleryPage += 1;
         renderGallery(true);
-        if (stage.scrollTop > pages[3].offsetTop + 24) {
-          smoothScrollTo(pages[3].offsetTop, 420);
+        if (pages[3].scrollTop > 12) {
+          pages[3].scrollTo({ top: 0, behavior: 'smooth' });
         }
       }
     });
